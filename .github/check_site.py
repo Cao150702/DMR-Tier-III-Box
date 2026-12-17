@@ -8,12 +8,13 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 approved = {
-    "support.png": "f1e628181d2aa889a48f5f26a4c47955a244db81cff35e3ae606a59598a0c0d8",
+    "bh3hov.png": "ca41cd752f72888887be701c5a80b02d8355c63d39dafad0595a373e4b98ca68",
+    "ridge.webp": "0effb680b4234420cabadfdc85551cdfb5fcdbd129973817e1f7a32b50b69839",
     "jp1.jpg": "9fbd4d52943e4fc55731fbb04a609b6817ca58e42b7d91ba17ef55e7cec33c55",
 }
 expected = set(approved) | {
     ".github/check_site.py", ".github/workflows/test.yml", ".nojekyll",
-    "index.html", "style.css", "link.svg", "mark.svg", "README.md",
+    "index.html", "style.css", "mark.svg", "README.md",
 }
 files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
 assert files == expected, "Check release files before publishing"
@@ -55,6 +56,13 @@ for url in site.urls:
         assert not parts.fragment or parts.fragment in site.ids
     else:
         assert parts.scheme == "https" or url in {"http://10.42.0.1/", "http://raspberrypi.local/"}
+assert {"box", "retrofit", "install", "board", "radio", "join"} <= site.ids
+assert {"#box", "#retrofit", "#install", "#join", "bh3hov.png", "ridge.webp",
+        "https://github.com/Cao150702"} <= site.urls
 for text in (html, Path("README.md").read_text()):
-    assert all(term in text for term in ["BG3LKI", "80020900", "组附着", "SSH", "Tailscale", "管理员权限"])
+    assert all(term in text for term in [
+        "BH3HOV", "https://github.com/Cao150702", "bh3hov.png",
+        "盒子软件", "中继台改装", "SLR5300", "80020900", "组附着",
+        "SSH", "Tailscale", "管理员权限",
+    ])
 print("Guide links, images, public file list and support information checked")
