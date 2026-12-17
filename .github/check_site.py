@@ -81,6 +81,8 @@ for text in (html, Path("README.md").read_text()):
         "GPS 定位", "主动位置上拉", "测试中", "开发中", "已实现", "SSH", "Tailscale", "管理员权限",
     ])
 for status, capability in [("next", "手台全双工语音"), ("trial", "手台入网鉴权"),
-                           ("trial", "手台跨站短信"), ("yes", "主动位置上拉")]:
+                           ("yes", "手台跨站短信"), ("yes", "主动位置上拉")]:
     assert re.search(fr'<li class="state {status}">[^\n]*?{capability}</li>', html)
+sms = next(line for line in Path("README.md").read_text().splitlines() if line.startswith("| 短信与调度 |"))
+assert "手台跨站短信" in sms.split("|")[2]
 print("Guide links, images, public file list and support information checked")
