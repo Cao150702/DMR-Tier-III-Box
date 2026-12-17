@@ -78,7 +78,7 @@
   <section id="join" aria-labelledby="apply">
     <h2 id="apply">联系 BH3HOV</h2>
     <div class="contact">
-      <a href="bh3hov.png" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="150" height="150" loading="lazy"></a>
+      <a href="bh3hov.png" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="141" height="141" loading="lazy"></a>
       <div><h3>微信扫码联系</h3>
         <p>申请试用，请附呼号、树莓派型号和板卡照片。<br>咨询改装，请附中继台型号。</p>
         <a class="textlink" href="bh3hov.png">放大二维码 <span aria-hidden="true">↗</span></a>
@@ -127,7 +127,19 @@
 </div>
 </main>
 <footer class="wrap"><span>DMR Tier III</span><a href="https://github.com/Cao150702">项目开发 BH3HOV ↗</a></footer>
+<dialog id="wechat" aria-label="BH3HOV 微信二维码">
+  <form method="dialog"><button type="submit"><img src="bh3hov.png" width="470" height="470" alt="BH3HOV 微信二维码">关闭</button></form>
+</dialog>
 <script>
+const qr = document.getElementById("wechat");
+document.querySelectorAll(".contact a").forEach(link => {
+  link.addEventListener("click", event => {
+    if (typeof qr.showModal !== "function" || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    qr.showModal();
+  });
+});
+qr.addEventListener("click", event => { if (event.target === qr) qr.close(); });
 function openGuide() {
   const item = document.getElementById(location.hash.slice(1));
   if (item instanceof HTMLDetailsElement) {

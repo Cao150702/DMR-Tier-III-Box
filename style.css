@@ -49,7 +49,7 @@ h1{font-weight:750;font-size:clamp(60px,5.65vw,94px);margin:0 0 24px;line-height
 section[id],details{scroll-margin-top:36px}
 #join:target h2{color:#ac400c}
 .contact{display:flex;gap:24px;align-items:center}
-.contact img{width:clamp(110px,10.2vw,156px);display:block;height:auto;padding:6px;border:1px solid var(--line);border-radius:8px}
+.contact img{width:141px;display:block;height:auto;outline:1px solid var(--line);border-radius:8px}
 .contact h3{font-size:18px;letter-spacing:-.01em}
 .contact p,.small,details>div,.download,footer{color:var(--muted)}
 .contact p{font-size:15px;margin:4px 0 9px}
@@ -79,6 +79,10 @@ code{font-size:.95em}
 .board div:after{content:"";box-sizing:border-box;position:absolute;width:7%;aspect-ratio:1.4;border:3px solid #eaff4c;left:40.22%;top:55%;transform:translate(-50%,-50%);border-radius:50%}
 .board div:before{content:"";position:absolute;background:#eaff4c;width:3px;height:13%;left:40.22%;transform:translateX(-50%);top:58.2%}
 .board+p{margin-bottom:12px}
+dialog{border:0;border-radius:12px;max-width:min(470px,92vw);padding:0;color:var(--ink);background:white}
+dialog::backdrop{background:rgba(2,10,21,.74)}
+dialog button{background:white;cursor:pointer;display:block;color:inherit;font:inherit;font-size:15px;border:none;padding:0 0 16px;width:100%}
+dialog img{width:100%;height:auto;display:block}
 footer{border-top:1px solid var(--line);padding-block:22px 34px;font-size:13px;gap:10px}
 footer span:first-child{font-weight:650;font-size:16px;letter-spacing:-.03em}
 @media(min-aspect-ratio:21/10) and (min-width:1280px){.hero{min-height:44vw}}
@@ -96,7 +100,7 @@ nav{gap:26px}
 nav{gap:22px;font-size:14px}
 .headline{padding-block:70px 103px}
 h1{font-size:clamp(48px,6.9vw,66px)}
-.resources{gap:5%}.contact{align-items:flex-start}.contact img{width:100px}.contact h3{font-size:16px}
+.resources{gap:5%}.contact{align-items:flex-start}.contact h3{font-size:16px}
 }
 @media(max-width:740px){
 .wrap{width:88.5%}
@@ -118,7 +122,7 @@ h1{font-size:clamp(41px,12.4vw,66px);margin:0 0 17px;line-height:1.17}
 .kit p{max-width:30em;margin:14px 0 10px}.kit h2{font-size:22px}
 .resources{grid-template-columns:1fr;gap:50px;padding-block:51px}
 .resources h2{margin-bottom:21px;font-size:27px}
-.contact{align-items:center;gap:20px}.contact img{width:clamp(106px,28vw,130px)}
+.contact{align-items:center;gap:20px}
 .contact h3{font-size:17px}.contact p{margin:4px 0;font-size:14px}
 .small{margin-top:21px;padding-top:16px;max-width:none;font-size:13px}
 summary{font-size:17px;padding-block:16px}
@@ -126,8 +130,11 @@ footer{font-size:12px;flex-wrap:wrap}
 }
 @media(max-width:385px){
 nav{gap:13px;font-size:13px}.brand{font-size:18px}.brand img{width:24px}
-.contact{gap:13px}.contact h3{font-size:15px}.contact img{width:95px}
+.contact{gap:13px}.contact h3{font-size:15px}
 .actions{gap:13px}.button,.manual{padding-inline:13px;gap:10px}
+}
+@media(max-width:355px){
+.contact{align-items:start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
