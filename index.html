@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091727">
-<title>DMR Tier III · 盒子软件与中继台改装</title>
-<meta name="description" content="用树莓派和双工板低成本架设 DMR 集群基站，或咨询中继台改装。查看 SLR5300 改装案例与盒子软件试用指南。">
-<meta property="og:title" content="低成本搭建 DMR 集群基站">
-<meta property="og:description" content="盒子软件试用 · SLR5300 改装案例">
+<title>DMR Tier III · MMDVM 盒子软件与中继台改装</title>
+<meta name="description" content="给你现有的双工 MMDVM 数字热点盒子装上我们的软件，低成本搭建 DMR 集群基站。了解软件试用与 SLR5300 改装。">
+<meta property="og:title" content="把 MMDVM 盒子变成 DMR 集群基站">
+<meta property="og:description" content="MMDVM 盒子软件试用 · SLR5300 改装案例">
 <meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/ridge.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -24,15 +24,15 @@
     </nav>
   </header>
   <div class="wrap headline">
-    <h1 id="title">低成本搭建<br><span>DMR</span> 集群基站</h1>
-    <p class="lead">用树莓派和双工板自己搭，<br class="short">或把现有中继台交给我们改装。</p>
+    <h1 id="title">把 <span>MMDVM</span> 盒子<br>变成集群基站</h1>
+    <p class="lead">用你手里的双工数字热点盒子，<br>装上我们的软件就能搭建 DMR 集群站。</p>
     <div class="actions">
-      <a class="button" href="#box">盒子软件<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a class="manual" href="#retrofit">改装服务<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15l7-6.5"/></svg></a>
+      <a class="button" href="#box">软件试用<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="manual" href="#retrofit">中继台改装<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15l7-6.5"/></svg></a>
     </div>
   </div>
 </section>
-<section id="kit" class="kit" aria-label="盒子软件与中继台改装">
+<section id="kit" class="kit" aria-label="MMDVM 盒子软件与中继台改装">
   <div class="wrap">
     <article id="box">
       <svg viewBox="0 0 126 83" aria-hidden="true">
@@ -49,9 +49,9 @@
         </g>
       </svg>
       <div>
-        <h2>盒子软件</h2>
-        <p>自备树莓派和双工板，我们提供试用镜像并协助安装固件。单站可离线，跨站可申请联网。</p>
-        <a class="textlink" href="#join">申请试用镜像 <span aria-hidden="true">↓</span></a>
+        <h2>MMDVM 盒子软件</h2>
+        <p>已有双工 MMDVM 数字热点盒子？发张照片确认型号，我们提供软件，帮你装好固件。单站可离线使用，也能申请跨站联网。</p>
+        <a class="textlink" href="#join">申请试用 <span aria-hidden="true">↓</span></a>
       </div>
     </article>
     <article id="retrofit">
@@ -74,10 +74,50 @@
     </article>
   </div>
 </section>
-<section id="features" class="wrap progress">
-  <h2>功能进展</h2>
-  <div><h3>已实现</h3><p>单站组呼、跨站组呼、分级抢话、网页调度</p></div>
-  <div><h3>开发中</h3><p>全双工语音</p></div>
+<section id="features" class="wrap progress" aria-labelledby="feature-title">
+  <div class="legend">
+    <h2 id="feature-title">功能一览</h2>
+    <p><span class="state yes">已实现</span><span class="state trial">测试中</span><span class="state next">开发中</span></p>
+  </div>
+  <div class="capabilities">
+    <section>
+      <h3>语音通话</h3>
+      <ul>
+        <li class="state yes"><span class="sr">已实现</span>单呼与组呼</li>
+        <li class="state yes"><span class="sr">已实现</span>跨站组呼</li>
+        <li class="state yes"><span class="sr">已实现</span>分级抢话</li>
+        <li class="state next"><span class="sr">开发中</span>手台全双工语音</li>
+      </ul>
+    </section>
+    <section>
+      <h3>短信与调度</h3>
+      <ul>
+        <li class="state yes"><span class="sr">已实现</span>网页语音调度</li>
+        <li class="state yes"><span class="sr">已实现</span>调度短信收发</li>
+        <li class="state yes"><span class="sr">已实现</span>终端点名</li>
+        <li class="state trial"><span class="sr">测试中</span>手台跨站短信</li>
+      </ul>
+    </section>
+    <section>
+      <h3>GPS 定位</h3>
+      <ul>
+        <li class="state yes"><span class="sr">已实现</span>随话位置上报</li>
+        <li class="state yes"><span class="sr">已实现</span>主动位置上拉</li>
+        <li class="state yes"><span class="sr">已实现</span>周期定位</li>
+        <li class="state yes"><span class="sr">已实现</span>地图与轨迹回放</li>
+      </ul>
+    </section>
+    <section>
+      <h3>接入与管理</h3>
+      <ul>
+        <li class="state yes"><span class="sr">已实现</span>登记与组附着</li>
+        <li class="state yes"><span class="sr">已实现</span>终端与话组管理</li>
+        <li class="state yes"><span class="sr">已实现</span>调度权限管理</li>
+        <li class="state trial"><span class="sr">测试中</span>手台入网鉴权</li>
+      </ul>
+    </section>
+  </div>
+  <p class="scope">跨站和网页调度需联网，定位与鉴权需手台支持。</p>
 </section>
 <div class="wrap resources">
   <section id="join" aria-labelledby="apply">
@@ -85,7 +125,7 @@
     <div class="contact">
       <a href="bh3hov.png" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="141" height="141" loading="lazy"></a>
       <div><h3>微信扫码联系</h3>
-        <p>申请试用，请附呼号、树莓派型号和板卡照片。<br>咨询改装，请附中继台型号。</p>
+        <p>试用请发 MMDVM 盒子照片。<br>咨询改装，请附中继台型号。</p>
         <a class="textlink" href="bh3hov.png">放大二维码 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -93,28 +133,28 @@
       <a href="#group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15H7l-4 2 1-4C0 8 3 3 10 3c4 0 7 2 8 5"/><path d="M23 14c0 1.6-.6 3-2 4l.7 3-3.6-1.5c-5 .9-9-1.6-9-5.5C9 6.5 23 6.5 23 14Z"/><path d="M7.2 8h.2m4.3 0h.2m1.8 5.4h.2m4.1 0h.2" stroke-width="2"/></svg>加入微信群</a>
       <a href="#douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3q.4 5 5 5.5V11c-2 .1-4-.8-5-2v6a7 7 0 1 1-8-7v3.7a3.4 3.4 0 1 0 5 3Z"/></svg>抖音 <b>cao150702</b></a>
     </div>
-    <p class="small">盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
+    <p class="small">MMDVM 盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
   </section>
   <section id="guide" aria-labelledby="start">
-    <h2 id="start">盒子上手指南</h2>
+    <h2 id="start">MMDVM 盒子上手指南</h2>
     <details id="install">
-      <summary>硬件要求、写卡与配网</summary>
+      <summary>确认 MMDVM 型号、写卡与配网</summary>
       <div>
-        <p>本轮试用面向树莓派 Zero W、Zero 2 W、3B、3B+，共用一份 32 位镜像。双工板需为 STM32F103、双 ADF7021、14.7456 MHz 晶振。手台需支持 DMR Tier III。此镜像不适用于 Pi 4、Pi 5 或中继台。</p>
+        <p>本轮支持部分双工 MMDVM 数字热点盒子。单工版暂不支持。手台需要支持 DMR Tier III 集群模式。不确定型号？把盒子照片发给 <a href="#join">BH3HOV</a>，确认兼容后再写卡。</p>
         <ol>
           <li>请先确认接受<a href="#join">远程维护权限</a>，保留原卡。使用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>，选择自定义镜像，将 <code>.img.xz</code> 直接写入可清空的备用卡。跳过系统个性化，等校验完成。</li>
           <li>断电装卡。接网线开机，或用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。联网后自动尝试接入维护网，无需补文件或填写密钥。</li>
           <li>手机连回同一局域网，打开 <a href="http://raspberrypi.local/">raspberrypi.local</a> 保存呼号。打不开时可用路由器显示的盒子 IP。</li>
         </ol>
-        <a href="#board">下一步 · 双工板安装 →</a>
+        <a href="#board">下一步 · 安装盒子固件 →</a>
       </div>
     </details>
     <details id="board">
-      <summary>双工板安装与授权</summary>
+      <summary>安装盒子固件</summary>
       <div>
-        <p>请先联系 BH3HOV 核对板型。确认适用后，关机并完全断电，按图准备 JP1。不同板型的触点位置可能不同，找不到相同丝印时请先停下。</p>
-        <figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="双工板背面。白色丝印中两处并排的触点为 JP1。" width="1024" height="768"><span aria-hidden="true">JP1</span></div></figure>
-        <p>重新上电，勾选已准备好板卡，点击「申请刷写固件」。看到「已登记刷板申请」后，将呼号和设备尾号私发给 BH3HOV。申请在本机保留 24 小时。刷写会覆盖原程序，期间保持供电和联网。</p>
+        <p>请 BH3HOV 确认你的盒子适用后，关机并完全断电，按图短接 JP1。不同款式的触点位置可能不同。找不到 JP1 标记时请先停下。</p>
+        <figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="盒子内的电路板背面。白色丝印中两处并排的触点为 JP1。" width="1024" height="768"><span aria-hidden="true">JP1</span></div></figure>
+        <p>重新上电，在管理页确认准备就绪，点击「申请刷写固件」。看到「已登记刷板申请」后，将呼号和设备尾号私发给 BH3HOV。申请在本机保留 24 小时。刷写会覆盖原程序，期间保持供电和联网。</p>
         <a href="#radio">等待时可以先配置手台 →</a>
       </div>
     </details>
@@ -131,7 +171,7 @@
         <p>安装完成后按获准参数启动基站。等手台登记成功，按 PTT 听到允许后再讲话。需要跨站通联时，请另行申请入网。</p>
       </div>
     </details>
-    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/v1.1-beta.2-field.3-r2">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
+    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.2.3">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
   </section>
 </div>
 </main>
@@ -144,7 +184,7 @@
 </dialog>
 <dialog id="group" aria-labelledby="group-title">
   <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
-  <h3 id="group-title">DMR 数字集群｜热点盒子</h3>
+  <h3 id="group-title">DMR 数字集群｜MMDVM 盒子</h3>
   <img id="group-code" hidden alt="用微信扫码加入 DMR 数字集群微信群">
   <p id="group-status" aria-live="polite"></p>
   <a href="#join">需要邀请？联系 BH3HOV</a>

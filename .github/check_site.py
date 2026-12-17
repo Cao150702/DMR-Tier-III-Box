@@ -73,9 +73,14 @@ assert {"features", "box", "retrofit", "install", "board", "radio", "join"} <= s
 assert {"#box", "#retrofit", "#group", "#douyin", "douyin.jpg", "#install", "#join", "bh3hov.png", "ridge.webp",
         "https://github.com/Cao150702"} <= site.urls
 for text in (html, Path("README.md").read_text()):
+    assert all(term not in text for term in ("树莓派", "双工板"))
     assert all(term in text for term in [
         "BH3HOV", "https://github.com/Cao150702", "bh3hov.png",
-        "加入微信群", "cao150702", "盒子软件", "中继台改装", "SLR5300", "80020900", "组附着",
-        "全双工语音", "开发中", "已实现", "SSH", "Tailscale", "管理员权限",
+        "加入微信群", "cao150702", "MMDVM 盒子软件", "数字热点盒子", "中继台改装", "SLR5300", "80020900", "组附着",
+        "手台全双工语音", "手台跨站短信", "手台入网鉴权", "调度短信收发",
+        "GPS 定位", "主动位置上拉", "测试中", "开发中", "已实现", "SSH", "Tailscale", "管理员权限",
     ])
+for status, capability in [("next", "手台全双工语音"), ("trial", "手台入网鉴权"),
+                           ("trial", "手台跨站短信"), ("yes", "主动位置上拉")]:
+    assert re.search(fr'<li class="state {status}">[^\n]*?{capability}</li>', html)
 print("Guide links, images, public file list and support information checked")
