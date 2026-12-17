@@ -3,75 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f7f2">
-<title>DMR Tier III · 树莓派集群盒子</title>
-<meta name="description" content="把树莓派和双工板搭成一座 DMR 集群基站。查看支持机型、试用申请、安装步骤与海能达手台写频要点。">
-<link rel="icon" type="image/svg+xml" href="mark.svg">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#091727">
+<title>DMR Tier III · 盒子软件与中继台改装</title>
+<meta name="description" content="用树莓派和双工板低成本架设 DMR 集群基站，或咨询中继台改装。查看 SLR5300 改装案例与盒子软件试用指南。">
+<meta property="og:title" content="低成本搭建 DMR 集群基站">
+<meta property="og:description" content="盒子软件试用 · SLR5300 改装案例">
+<meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/ridge.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<header><div class="wrap row">
-<a class="word" href="./"><img src="mark.svg" alt="" width="32" height="32">DMR Tier III</a>
-<nav aria-label="主导航"><a href="#install">安装</a><a href="#radio">写频</a><a href="https://github.com/Cao150702/DMR-Tier-III-Box/releases">版本记录 ↗</a></nav>
-</div></header>
 <main>
-<div class="wrap hero">
-<div class="copy">
-<p class="kicker"><span></span> 树莓派集群盒子　/　试用版</p>
-<h1>两地的手台，<br>同一个话组。</h1>
-<p class="intro">用树莓派和双工板搭一座 DMR 集群基站。先在本地通话，再按需要申请跨站联网。</p>
-<div class="buttons"><a class="primary" href="#join">申请试用 <span>↗</span></a><a class="link" href="#install">查看安装教程 ↓</a></div>
-</div>
-<figure class="map">
-<img src="link.svg" alt="两地的手台经各自的基站接入同一话组，跨站通信示意图" width="600" height="470">
-<figcaption><span>跨站示意</span><span>公用组　<b>80020900</b></span></figcaption>
-</figure>
-</div>
-<section class="hardware"><div class="wrap spec">
-<div><h2>手头的设备能用吗？</h2><p>四款机型共用 32 位试用镜像。<br>尚未逐型号完成实机验收。</p></div>
-<dl>
-<div><dt>树莓派</dt><dd>Zero W、Zero 2 W、3B、3B+</dd></div>
-<div><dt>双工板</dt><dd>STM32F103 · 双 ADF7021 · 14.7456 MHz</dd></div>
-<div><dt>手台</dt><dd>支持 DMR Tier III，能用写频软件配置集群</dd></div>
-</dl>
-<p class="fine">本轮暂不适配 Pi 4、Pi 5 和 SLR5300。<br>硬件有疑问，先发板卡照片给技术协助。</p>
-</div></section>
-<section class="wrap section" id="install">
-<p class="sectionno">01　/　首次安装</p>
-<h2>从写卡到第一次通话</h2>
-<div class="steps">
-<div class="step"><h3>写入备用卡</h3>
-<p>向 <a href="#join">BG3LKI</a> 领取试用镜像，保留原卡。打开 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager ↗</a>，选择自定义镜像，选中 <code>.img.xz</code> 和可清空的备用卡。跳过系统个性化，等写入和校验完成。</p></div>
-<div class="step"><h3>连上网络</h3>
-<p>断电装卡后再开机。可以接网线，也可以用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。手机提示没有互联网时，保持连接。</p>
-<p>盒子联网后会自动尝试接入维护网。无需安装 Tailscale、导入文件或填写密钥。</p></div>
-<div class="step"><h3>保存呼号，准备双工板</h3>
-<p>手机连回盒子所在的网络，打开 <a href="http://raspberrypi.local/">raspberrypi.local</a>，保存呼号。打不开时可用路由器显示的盒子 IP。</p>
-<p>请技术协助核对板型。确认适用后，先关机并完全断电，再按管理页图示准备 JP1。不同板子的位置可能不同，找不到相同丝印就先停下。</p>
-<details><summary>查看 JP1 实拍位置</summary><figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="一款双工板背面。JP1 是白色标示内并排的两处触点。" width="1024" height="768"><span aria-hidden="true">JP1</span></div><figcaption>图中标出 JP1。请先核对自己板上的丝印。</figcaption></figure></details></div>
-<div class="step"><h3>申请安装</h3>
-<p>重新上电后，勾选已准备好板卡，点击「申请刷写固件」。看到「已登记刷板申请」后，把呼号和设备尾号私发给 BG3LKI。申请在本机保留 24 小时。刷写会覆盖原程序，期间请保持供电和网络连接。</p>
-<p>等待时可以先<a href="#radio">配置手台</a>。安装完成后按获准的参数启动，等手台登记成功。按下 PTT，听到允许提示后再讲话。</p></div>
-</div>
+<section class="hero" aria-labelledby="title">
+  <div class="scene"><img src="ridge.webp" alt="" width="1860" height="846" fetchpriority="high"></div>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="DMR Tier III 首页"><img src="mark.svg?v=2" alt="" width="38" height="34">DMR Tier III</a>
+    <nav aria-label="主导航">
+      <a href="#install">安装指南</a>
+      <a class="external" href="https://github.com/Cao150702" aria-label="BH3HOV 的 GitHub 主页">GitHub<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </nav>
+  </header>
+  <div class="wrap headline">
+    <h1 id="title">低成本搭建<br><span>DMR</span> 集群基站</h1>
+    <p class="lead">用树莓派和双工板自己搭，<br class="short">或把现有中继台交给我们改装。</p>
+    <div class="actions">
+      <a class="button" href="#box">盒子软件<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="manual" href="#retrofit">改装服务<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15l7-6.5"/></svg></a>
+    </div>
+  </div>
 </section>
-<section id="radio" class="radio"><div class="wrap section">
-<p class="sectionno">02　/　手台写频</p>
-<h2>海能达 CPS 速查</h2>
-<p>先读出并备份手台原配置。以下路径从「DMR 集群设置」开始。具体截图见盒子管理页的「手台写频」。</p>
-<dl class="settings">
-<div><dt>对讲机 ID</dt><dd>在「拨号方案 → 拨号模式」选择 <b>CPS-P3</b>。单站各台用不同的个人号，联网填写本人已登记的个人号。</dd></div>
-<div><dt>话组与附着</dt><dd>在「联系人 → 组呼」添加参与组 <b>80020900</b>。在「组呼 → 增强」勾选<b>组附着</b>。单站可自选组号，同组手台要一致。</dd></div>
-<div><dt>网络与扫描</dt><dd>系统识别码、频率基准、步进和频差与基站一致。手台接收对应基站发射。只用一座站时，在「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。</dd></div>
-<div><dt>功能兼容性</dt><dd>对照机内教程，把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。回到「组呼 → 增强」确认组附着仍已勾选。</dd></div>
-</dl>
-<p class="footnote">写入后，先确认手台已登记，再试一次首呼和续话。跨站业务需要单独申请开通。</p>
-</div></section>
-<section id="join" class="wrap section contact">
-<div><p class="sectionno">03　/　联系与支持</p><h2>申请试用</h2>
-<p>微信联系技术协助 <b>BG3LKI</b>，附上呼号、树莓派型号和双工板照片。试用镜像单独提供，请勿转发镜像或已用的卡。</p>
-<p class="note"><b>写卡前请确认</b>　试用镜像联网后会尝试自动加入项目的 Tailscale 维护网。镜像预装维护公钥，授权维护人员在网络可达时可通过 SSH 以管理员权限操作盒子。接受这项安排后再写卡。请勿将管理端口映射到公网。</p></div>
-<figure class="qr"><a href="support.png" aria-label="放大 BG3LKI 微信二维码"><img src="support.png" width="188" height="188" alt="BG3LKI 的微信二维码"></a><figcaption>技术协助 · BG3LKI</figcaption></figure>
+<section id="kit" class="kit" aria-label="盒子软件与中继台改装">
+  <div class="wrap">
+    <article id="box">
+      <svg viewBox="0 0 126 83" aria-hidden="true">
+        <g stroke-width="1.7">
+          <path fill="#e7eaf0" d="M10 36v15l63 25 43-24V36L53 13Z"/>
+          <path fill="#fcfdfe" d="m10 36 43-23 63 23-43 25Z"/>
+          <path d="M73 61v15m3-8 37-21m-94-2 42 16" stroke-dasharray="1.5 4" stroke-width="2.7"/>
+          <path d="M15 49v-7m54 21v8m41-25v-5" stroke-width="3"/>
+          <path fill="#fcfdfe" d="m10 28 43-23 63 23v7L73 59 10 34Z"/>
+          <path d="M10 28 73 52l43-24M73 52v7"/>
+          <path d="M27 29 66 44M59 11l35 13" stroke-dasharray="1 4" stroke-width="3.7"/>
+          <path d="m35 22 12-7 16 6-12 7zm24 9 12-7 15 6-12 7z" fill="#ff8245"/>
+          <path d="m83 61 9-5v6l-9 5zm16-9 9-5v6l-9 5z" fill="#fff"/>
+        </g>
+      </svg>
+      <div>
+        <h2>盒子软件</h2>
+        <p>自备树莓派和双工板，我们提供试用镜像并协助安装固件。单站可离线，跨站可申请联网。</p>
+        <a class="textlink" href="#join">申请试用镜像 <span aria-hidden="true">↓</span></a>
+      </div>
+    </article>
+    <article id="retrofit">
+      <svg viewBox="0 0 126 83" aria-hidden="true">
+        <g stroke-width="1.65">
+          <path d="M4 37 44 10l77 18v16L85 74 4 53Z" fill="#fafbfd"/>
+          <path d="M4 37 85 58l36-30m-36 30v16" fill="none"/>
+          <path d="M4 37 85 58v16L4 53Z" fill="#e6eaf1"/>
+          <path d="m12 42 12 3m-12 1 12 3m-12 1 12 3m42 3 12 3m-12 1 12 3m-12 1 12 3M9 39v15m71 4v14"/>
+          <path stroke-width="3" stroke-dasharray=".1 5" stroke="#e3541a" d="m34 53 23 6"/>
+          <path d="m93 54 20-17m-20 21 20-17" stroke-dasharray="2 2"/>
+          <path d="M42 18 28 28m20-9L34 29m20-9L40 30m20-9L46 31m20-8L52 33" stroke="#687487" stroke-width="1.25"/>
+        </g>
+      </svg>
+      <div>
+        <h2>中继台改装</h2>
+        <p>我们把一台普通中继台（摩托罗拉 <b>SLR5300</b>）改装成了 DMR 集群基站。</p>
+        <a class="textlink" href="#join">咨询改装 <span aria-hidden="true">↓</span></a>
+      </div>
+    </article>
+  </div>
 </section>
+<section id="features" class="wrap progress">
+  <h2>功能进展</h2>
+  <div><h3>已实现</h3><p>单站组呼、跨站组呼、分级抢话、网页调度</p></div>
+  <div><h3>开发中</h3><p>全双工语音</p></div>
+</section>
+<div class="wrap resources">
+  <section id="join" aria-labelledby="apply">
+    <h2 id="apply">联系 BH3HOV</h2>
+    <div class="contact">
+      <a href="bh3hov.png" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="141" height="141" loading="lazy"></a>
+      <div><h3>微信扫码联系</h3>
+        <p>申请试用，请附呼号、树莓派型号和板卡照片。<br>咨询改装，请附中继台型号。</p>
+        <a class="textlink" href="bh3hov.png">放大二维码 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="channels">
+      <a href="#group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15H7l-4 2 1-4C0 8 3 3 10 3c4 0 7 2 8 5"/><path d="M23 14c0 1.6-.6 3-2 4l.7 3-3.6-1.5c-5 .9-9-1.6-9-5.5C9 6.5 23 6.5 23 14Z"/><path d="M7.2 8h.2m4.3 0h.2m1.8 5.4h.2m4.1 0h.2" stroke-width="2"/></svg>加入微信群</a>
+      <a href="#douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3q.4 5 5 5.5V11c-2 .1-4-.8-5-2v6a7 7 0 1 1-8-7v3.7a3.4 3.4 0 1 0 5 3Z"/></svg>抖音 <b>cao150702</b></a>
+    </div>
+    <p class="small">盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
+  </section>
+  <section id="guide" aria-labelledby="start">
+    <h2 id="start">盒子上手指南</h2>
+    <details id="install">
+      <summary>硬件要求、写卡与配网</summary>
+      <div>
+        <p>本轮试用面向树莓派 Zero W、Zero 2 W、3B、3B+，共用一份 32 位镜像。双工板需为 STM32F103、双 ADF7021、14.7456 MHz 晶振。手台需支持 DMR Tier III。此镜像不适用于 Pi 4、Pi 5 或中继台。</p>
+        <ol>
+          <li>请先确认接受<a href="#join">远程维护权限</a>，保留原卡。使用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>，选择自定义镜像，将 <code>.img.xz</code> 直接写入可清空的备用卡。跳过系统个性化，等校验完成。</li>
+          <li>断电装卡。接网线开机，或用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。联网后自动尝试接入维护网，无需补文件或填写密钥。</li>
+          <li>手机连回同一局域网，打开 <a href="http://raspberrypi.local/">raspberrypi.local</a> 保存呼号。打不开时可用路由器显示的盒子 IP。</li>
+        </ol>
+        <a href="#board">下一步 · 双工板安装 →</a>
+      </div>
+    </details>
+    <details id="board">
+      <summary>双工板安装与授权</summary>
+      <div>
+        <p>请先联系 BH3HOV 核对板型。确认适用后，关机并完全断电，按图准备 JP1。不同板型的触点位置可能不同，找不到相同丝印时请先停下。</p>
+        <figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="双工板背面。白色丝印中两处并排的触点为 JP1。" width="1024" height="768"><span aria-hidden="true">JP1</span></div></figure>
+        <p>重新上电，勾选已准备好板卡，点击「申请刷写固件」。看到「已登记刷板申请」后，将呼号和设备尾号私发给 BH3HOV。申请在本机保留 24 小时。刷写会覆盖原程序，期间保持供电和联网。</p>
+        <a href="#radio">等待时可以先配置手台 →</a>
+      </div>
+    </details>
+    <details id="radio">
+      <summary>海能达手台写频</summary>
+      <div>
+        <p>先读出并备份配置。以下菜单均在「DMR 集群设置」下，截图见盒子管理页「手台写频」。</p>
+        <dl>
+          <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
+          <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
+          <dt>网络与扫描</dt><dd>系统识别码、频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。</dd>
+          <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
+        </dl>
+        <p>安装完成后按获准参数启动基站。等手台登记成功，按 PTT 听到允许后再讲话。需要跨站通联时，请另行申请入网。</p>
+      </div>
+    </details>
+    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/v1.1-beta.2-field.3-r2">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
+  </section>
+</div>
 </main>
-<footer><div class="wrap row"><span>DMR Tier III　/　项目开发 BH3HOV</span><a href="https://github.com/Cao150702/DMR-Tier-III-Box">GitHub ↗</a></div></footer>
-</body></html>
+<footer class="wrap"><span>DMR Tier III</span><a href="https://github.com/Cao150702">项目开发 BH3HOV ↗</a></footer>
+<dialog id="wechat" aria-label="BH3HOV 微信二维码">
+  <form method="dialog"><button type="submit"><img src="bh3hov.png" width="470" height="470" alt="BH3HOV 微信二维码">关闭</button></form>
+</dialog>
+<dialog id="douyin" aria-label="BH3HOV 抖音名片">
+  <form method="dialog"><button type="submit"><img src="douyin.jpg" width="1125" height="1680" loading="lazy" alt="抖音名片，抖音号 cao150702">关闭</button></form>
+</dialog>
+<dialog id="group" aria-labelledby="group-title">
+  <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
+  <h3 id="group-title">DMR 数字集群｜热点盒子</h3>
+  <img id="group-code" hidden alt="用微信扫码加入 DMR 数字集群微信群">
+  <p id="group-status" aria-live="polite"></p>
+  <a href="#join">需要邀请？联系 BH3HOV</a>
+</dialog>
+<script>
+const qr = document.getElementById("wechat");
+document.querySelectorAll(".contact a").forEach(link => {
+  link.addEventListener("click", event => {
+    if (typeof qr.showModal !== "function" || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    qr.showModal();
+  });
+});
+const group = document.getElementById("group");
+const code = document.getElementById("group-code");
+const statusLine = document.getElementById("group-status");
+let rotationTimer;
+function unavailable() {
+  code.hidden = true;
+  code.removeAttribute("src");
+  statusLine.textContent = "群码正在更新，请联系 BH3HOV 邀请入群。";
+}
+async function showGroup() {
+  clearTimeout(rotationTimer);
+  code.hidden = true;
+  statusLine.textContent = "正在获取微信群二维码…";
+  if (!group.open) group.showModal();
+  try {
+    const response = await fetch("group.json", {cache: "no-store"});
+    if (!response.ok) throw Error();
+    const {expires, png} = await response.json();
+    const until = Date.parse(expires + "T00:00:00+08:00");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(expires) || !(until > Date.now())) return unavailable();
+    code.src = "data:image/png;base64," + png;
+    await code.decode();
+    if (!group.open) return;
+    if (until <= Date.now()) return unavailable();
+    code.hidden = false;
+    statusLine.textContent = "微信扫码入群 · " + Number(expires.slice(5,7)) + " 月 " + Number(expires.slice(8)) + " 日换码";
+    rotationTimer = setTimeout(unavailable, Math.min(until - Date.now(), 2147483647));
+  } catch {
+    unavailable();
+  }
+}
+for (const modal of document.querySelectorAll("dialog")) {
+  modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener("close", () => {
+    if (modal === group) clearTimeout(rotationTimer);
+    if (location.hash === "#" + modal.id) history.replaceState(null, "", "#join");
+  });
+}
+group.querySelector("a").addEventListener("click", () => group.close());
+function openGuide() {
+  const item = document.getElementById(location.hash.slice(1));
+  for (const modal of document.querySelectorAll("dialog[open]")) {
+    if (item !== modal) modal.close();
+  }
+  if (item === group) return showGroup();
+  if (item instanceof HTMLDialogElement) {
+    if (!item.open) item.showModal();
+  } else if (item instanceof HTMLDetailsElement) {
+    item.open = true;
+    item.scrollIntoView({block: "start"});
+  }
+}
+window.addEventListener("hashchange", openGuide);
+document.addEventListener("click", event => {
+  const link = event.target.closest("a[href^='#']");
+  if (link && link.hash === location.hash) openGuide();
+});
+openGuide();
+</script>
+</body>
+</html>
