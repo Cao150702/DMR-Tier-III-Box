@@ -32,7 +32,7 @@
 
 ## 联系 [BH3HOV](https://github.com/Cao150702)
 
-[加入微信群](https://cao150702.github.io/DMR-Tier-III-Box/#group)　·　[抖音 cao150702](https://cao150702.github.io/DMR-Tier-III-Box/#douyin)
+[加入微信群](https://cao150702.github.io/DMR-Tier-III-Box/#group)　·　[抖音 cao150702](https://cao150702.github.io/DMR-Tier-III-Box/#douyin)　·　[微信赞赏](https://cao150702.github.io/DMR-Tier-III-Box/#reward)
 
 申请试用请通过微信发一张 MMDVM 盒子照片，我们会帮你核对型号。咨询改装请附中继台型号。
 

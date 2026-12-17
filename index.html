@@ -25,7 +25,7 @@
   </header>
   <div class="wrap headline">
     <h1 id="title">把 <span>MMDVM</span> 盒子<br>变成集群基站</h1>
-    <p class="lead">用你手里的双工数字热点盒子，<br>装上我们的软件就能搭建 DMR 集群站。</p>
+    <p class="lead">手里的双工数字热点盒子只要型号兼容，<br>装上我们的软件就能搭建 DMR 集群站。</p>
     <div class="actions">
       <a class="button" href="#box">软件试用<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <a class="manual" href="#retrofit">中继台改装<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15l7-6.5"/></svg></a>
@@ -132,6 +132,7 @@
     <div class="channels">
       <a href="#group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15H7l-4 2 1-4C0 8 3 3 10 3c4 0 7 2 8 5"/><path d="M23 14c0 1.6-.6 3-2 4l.7 3-3.6-1.5c-5 .9-9-1.6-9-5.5C9 6.5 23 6.5 23 14Z"/><path d="M7.2 8h.2m4.3 0h.2m1.8 5.4h.2m4.1 0h.2" stroke-width="2"/></svg>加入微信群</a>
       <a href="#douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3q.4 5 5 5.5V11c-2 .1-4-.8-5-2v6a7 7 0 1 1-8-7v3.7a3.4 3.4 0 1 0 5 3Z"/></svg>抖音 <b>cao150702</b></a>
+      <a href="#reward" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.7 12.5C-1.4 7.2 6.1-.8 12 5.6 17.9-.8 25.4 7.2 20.3 12.5Z"/></svg>微信赞赏</a>
     </div>
     <p class="small">MMDVM 盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
   </section>
@@ -181,6 +182,12 @@
 </dialog>
 <dialog id="douyin" aria-label="BH3HOV 抖音名片">
   <form method="dialog"><button type="submit"><img src="douyin.jpg" width="1125" height="1680" loading="lazy" alt="抖音名片，抖音号 cao150702">关闭</button></form>
+</dialog>
+<dialog id="reward" aria-labelledby="reward-title">
+  <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
+  <h3 id="reward-title">微信赞赏 · BH3HOV</h3>
+  <img src="reward.jpg" width="1152" height="1152" loading="lazy" alt="BH3HOV 的微信赞赏码">
+  <p>感谢你支持 DMR Tier III 的开发。</p>
 </dialog>
 <dialog id="group" aria-labelledby="group-title">
   <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
@@ -242,8 +249,18 @@ function openGuide() {
   for (const modal of document.querySelectorAll("dialog[open]")) {
     if (item !== modal) modal.close();
   }
+  if (item && item.tagName === "DIALOG" && !item.showModal) {
+    if (item === group) unavailable();
+    item.classList.add("inline");
+    item.querySelector("form").onsubmit = event => {
+      event.preventDefault();
+      location.hash = "join";
+    };
+    item.scrollIntoView({block: "center"});
+    return;
+  }
   if (item === group) return showGroup();
-  if (item instanceof HTMLDialogElement) {
+  if (item && item.tagName === "DIALOG") {
     if (!item.open) item.showModal();
   } else if (item instanceof HTMLDetailsElement) {
     item.open = true;
