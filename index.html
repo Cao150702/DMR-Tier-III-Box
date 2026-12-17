@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091727">
 <title>DMR Tier III · 盒子软件与中继台改装</title>
-<meta name="description" content="用树莓派和双工板低成本架设 DMR 集群基站，或咨询中继台改装。查看 SLR5300 跨站实测与盒子软件试用指南。">
+<meta name="description" content="用树莓派和双工板低成本架设 DMR 集群基站，或咨询中继台改装。查看 SLR5300 改装案例与盒子软件试用指南。">
 <meta property="og:title" content="低成本搭建 DMR 集群基站">
 <meta property="og:description" content="盒子软件试用 · SLR5300 改装案例">
 <meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/ridge.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -68,11 +68,16 @@
       </svg>
       <div>
         <h2>中继台改装</h2>
-        <p>我们把摩托罗拉 <b>SLR5300</b> 改成了集群基站。与盒子跨站实测，双向语音清晰，接话、挂机正常。</p>
+        <p>我们把一台普通中继台（摩托罗拉 <b>SLR5300</b>）改装成了 DMR 集群基站。</p>
         <a class="textlink" href="#join">咨询改装 <span aria-hidden="true">↓</span></a>
       </div>
     </article>
   </div>
+</section>
+<section id="features" class="wrap progress">
+  <h2>功能进展</h2>
+  <div><h3>已实现</h3><p>单站组呼、跨站组呼、分级抢话、网页调度</p></div>
+  <div><h3>开发中</h3><p>全双工语音</p></div>
 </section>
 <div class="wrap resources">
   <section id="join" aria-labelledby="apply">
@@ -84,6 +89,10 @@
         <a class="textlink" href="bh3hov.png">放大二维码 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+    <div class="channels">
+      <a href="#group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 15H7l-4 2 1-4C0 8 3 3 10 3c4 0 7 2 8 5"/><path d="M23 14c0 1.6-.6 3-2 4l.7 3-3.6-1.5c-5 .9-9-1.6-9-5.5C9 6.5 23 6.5 23 14Z"/><path d="M7.2 8h.2m4.3 0h.2m1.8 5.4h.2m4.1 0h.2" stroke-width="2"/></svg>加入微信群</a>
+      <a href="#douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3q.4 5 5 5.5V11c-2 .1-4-.8-5-2v6a7 7 0 1 1-8-7v3.7a3.4 3.4 0 1 0 5 3Z"/></svg>抖音 <b>cao150702</b></a>
+    </div>
     <p class="small">盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
   </section>
   <section id="guide" aria-labelledby="start">
@@ -91,7 +100,7 @@
     <details id="install">
       <summary>硬件要求、写卡与配网</summary>
       <div>
-        <p>树莓派 Zero W、Zero 2 W、3B、3B+ 共用一份 32 位试用镜像，尚未逐型号完成实机验收。双工板需为 STM32F103、双 ADF7021、14.7456 MHz 晶振。手台需支持 DMR Tier III。此镜像不适用于 Pi 4、Pi 5 或中继台。</p>
+        <p>本轮试用面向树莓派 Zero W、Zero 2 W、3B、3B+，共用一份 32 位镜像。双工板需为 STM32F103、双 ADF7021、14.7456 MHz 晶振。手台需支持 DMR Tier III。此镜像不适用于 Pi 4、Pi 5 或中继台。</p>
         <ol>
           <li>请先确认接受<a href="#join">远程维护权限</a>，保留原卡。使用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>，选择自定义镜像，将 <code>.img.xz</code> 直接写入可清空的备用卡。跳过系统个性化，等校验完成。</li>
           <li>断电装卡。接网线开机，或用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。联网后自动尝试接入维护网，无需补文件或填写密钥。</li>
@@ -130,6 +139,16 @@
 <dialog id="wechat" aria-label="BH3HOV 微信二维码">
   <form method="dialog"><button type="submit"><img src="bh3hov.png" width="470" height="470" alt="BH3HOV 微信二维码">关闭</button></form>
 </dialog>
+<dialog id="douyin" aria-label="BH3HOV 抖音名片">
+  <form method="dialog"><button type="submit"><img src="douyin.jpg" width="1125" height="1680" loading="lazy" alt="抖音名片，抖音号 cao150702">关闭</button></form>
+</dialog>
+<dialog id="group" aria-labelledby="group-title">
+  <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
+  <h3 id="group-title">DMR 数字集群｜热点盒子</h3>
+  <img id="group-code" hidden alt="用微信扫码加入 DMR 数字集群微信群">
+  <p id="group-status" aria-live="polite"></p>
+  <a href="#join">需要邀请？联系 BH3HOV</a>
+</dialog>
 <script>
 const qr = document.getElementById("wechat");
 document.querySelectorAll(".contact a").forEach(link => {
@@ -139,10 +158,54 @@ document.querySelectorAll(".contact a").forEach(link => {
     qr.showModal();
   });
 });
-qr.addEventListener("click", event => { if (event.target === qr) qr.close(); });
+const group = document.getElementById("group");
+const code = document.getElementById("group-code");
+const statusLine = document.getElementById("group-status");
+let rotationTimer;
+function unavailable() {
+  code.hidden = true;
+  code.removeAttribute("src");
+  statusLine.textContent = "群码正在更新，请联系 BH3HOV 邀请入群。";
+}
+async function showGroup() {
+  clearTimeout(rotationTimer);
+  code.hidden = true;
+  statusLine.textContent = "正在获取微信群二维码…";
+  if (!group.open) group.showModal();
+  try {
+    const response = await fetch("group.json", {cache: "no-store"});
+    if (!response.ok) throw Error();
+    const {expires, png} = await response.json();
+    const until = Date.parse(expires + "T00:00:00+08:00");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(expires) || !(until > Date.now())) return unavailable();
+    code.src = "data:image/png;base64," + png;
+    await code.decode();
+    if (!group.open) return;
+    if (until <= Date.now()) return unavailable();
+    code.hidden = false;
+    statusLine.textContent = "微信扫码入群 · " + Number(expires.slice(5,7)) + " 月 " + Number(expires.slice(8)) + " 日换码";
+    rotationTimer = setTimeout(unavailable, Math.min(until - Date.now(), 2147483647));
+  } catch {
+    unavailable();
+  }
+}
+for (const modal of document.querySelectorAll("dialog")) {
+  modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+  modal.addEventListener("close", () => {
+    if (modal === group) clearTimeout(rotationTimer);
+    if (location.hash === "#" + modal.id) history.replaceState(null, "", "#join");
+  });
+}
+group.querySelector("a").addEventListener("click", () => group.close());
 function openGuide() {
   const item = document.getElementById(location.hash.slice(1));
-  if (item instanceof HTMLDetailsElement) {
+  for (const modal of document.querySelectorAll("dialog[open]")) {
+    if (item !== modal) modal.close();
+  }
+  if (item === group) return showGroup();
+  if (item instanceof HTMLDialogElement) {
+    if (!item.open) item.showModal();
+  } else if (item instanceof HTMLDetailsElement) {
     item.open = true;
     item.scrollIntoView({block: "start"});
   }
