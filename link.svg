@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" fill="none">
+<title>DMR Tier III 跨站组呼示意</title>
+<defs>
+<linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#124946"/><stop offset="1" stop-color="#042e30"/></linearGradient>
+<radialGradient id="cone"><stop stop-color="#8ff794" stop-opacity=".22"/><stop offset="1" stop-color="#3ac698" stop-opacity=".01"/></radialGradient>
+<pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#a3e5c5" stroke-opacity=".11" stroke-width="1"/></pattern>
+<g id="station">
+<circle r="112" fill="url(#cone)"/><g stroke="#81d2ae" stroke-opacity=".42"><circle r="53"/><circle r="86"/><circle r="119" stroke-dasharray="2 5"/></g>
+<path d="M-44 31H44" stroke="#b9f7d3" stroke-opacity=".45"/><path d="M-23 31H23M-16 30 0-27 16 30M-11 14 7 1M11 14-7 1M-15 28 10 14M15 28-10 14" stroke="#e2f9e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<g stroke="#d2ff88" stroke-width="3.2" stroke-linecap="round"><path d="M-14-14Q-25-27-14-40M14-14Q25-27 14-40M-24-7Q-42-27-24-47M24-7Q42-27 24-47"/></g>
+<circle cy="-27" r="5" fill="#d8ff95"/>
+</g>
+<g id="hand">
+<path d="M-7 -14V-30M4-14V-17H9V-14" stroke="#ebfbef" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="-12" y="-15" width="24" height="38" rx="4" fill="#103f3e" stroke="#edfff4" stroke-width="2.5"/>
+<path d="M-6 0H6M-6 5H6M-6 10H6" stroke="#abf5ce" stroke-width="1.8" stroke-linecap="round"/><rect x="-7" y="-10" width="14" height="6" fill="#d6ff93" rx="1.5"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v470H0z"/><path fill="url(#grid)" d="M0 0h600v470H0z"/>
+<g stroke="#78cfaf" stroke-width="1.1" opacity=".18">
+<path d="M-52 239C40 183-12 105 70 93S222 97 268 6L290-90"/>
+<path d="M-54 215C25 172-22 88 62 76S207 86 253-16"/>
+<path d="M-52 190C8 153-35 72 56 60S197 73 240-27"/>
+<path d="M-48 155C-6 122-39 57 51 43S180 65 218-22"/>
+<path d="M-47 115C-25 86-30 40 44 28S159 49 192-22"/>
+<path d="M-25 60C-9 8 117 26 158-24"/>
+<path d="M214 499Q238 368 328 352C462 329 449 293 499 267S590 257 629 204"/>
+<path d="M230 506Q257 384 334 369C473 342 464 304 510 281S598 269 646 214"/>
+<path d="M246 516Q270 400 341 385C478 356 479 315 520 295S615 279 646 236"/>
+<path d="M261 518Q285 414 355 400C483 373 496 326 531 310S610 297 640 259"/>
+<path d="M280 520Q301 432 364 418C490 390 518 337 548 324S619 313 646 284"/>
+<path d="M299 528Q317 447 379 434C493 406 539 349 569 338S623 332 637 309"/>
+</g>
+<g stroke="#9cd9bf" stroke-width="1.6"><path d="M31 68V29H70M531 29H569V68M31 365V404H70M531 404H569V365" opacity=".63"/></g>
+<path d="M188 258 410 142" stroke="#97deb5" stroke-width="1.5" stroke-dasharray="5 6"/>
+<path d="M94 275 145 257M462 152 516 176" stroke="#e1ffab" stroke-dasharray="3 5" stroke-width="2"/>
+<use href="#station" x="184" y="261"/><use href="#station" x="418" y="141"/>
+<use href="#hand" transform="translate(79 281) rotate(-14)"/><use href="#hand" transform="translate(529 193) rotate(13)"/>
+<g fill="#e2f0e9" font-family="system-ui,sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+<text x="184" y="324">本站</text><text x="418" y="204">异地站</text>
+</g>
+<rect x="259" y="185" width="82" height="33" rx="16" fill="#cfff85"/>
+<text x="300" y="207" font-size="16" font-weight="600" font-family="system-ui,sans-serif" fill="#163628" text-anchor="middle">核心网</text>
+<g fill="#b2e3cc" font-size="13" font-family="ui-monospace, monospace" letter-spacing="1"><text x="51" y="57">DMR / III</text><text x="549" y="388" text-anchor="end">TG 80020900</text></g>
+</svg>

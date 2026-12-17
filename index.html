@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f2">
+<title>DMR Tier III · 树莓派集群盒子</title>
+<meta name="description" content="把树莓派和双工板搭成一座 DMR 集群基站。查看支持机型、试用申请、安装步骤与海能达手台写频要点。">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+<a class="word" href="./"><img src="mark.svg" alt="" width="32" height="32">DMR Tier III</a>
+<nav aria-label="主导航"><a href="#install">安装</a><a href="#radio">写频</a><a href="https://github.com/Cao150702/DMR-Tier-III-Box/releases">版本记录 ↗</a></nav>
+</div></header>
+<main>
+<div class="wrap hero">
+<div class="copy">
+<p class="kicker"><span></span> 树莓派集群盒子　/　试用版</p>
+<h1>两地的手台，<br>同一个话组。</h1>
+<p class="intro">用树莓派和双工板搭一座 DMR 集群基站。先在本地通话，再按需要申请跨站联网。</p>
+<div class="buttons"><a class="primary" href="#join">申请试用 <span>↗</span></a><a class="link" href="#install">查看安装教程 ↓</a></div>
+</div>
+<figure class="map">
+<img src="link.svg" alt="两地的手台经各自的基站接入同一话组，跨站通信示意图" width="600" height="470">
+<figcaption><span>跨站示意</span><span>公用组　<b>80020900</b></span></figcaption>
+</figure>
+</div>
+<section class="hardware"><div class="wrap spec">
+<div><h2>手头的设备能用吗？</h2><p>四款机型共用 32 位试用镜像。<br>尚未逐型号完成实机验收。</p></div>
+<dl>
+<div><dt>树莓派</dt><dd>Zero W、Zero 2 W、3B、3B+</dd></div>
+<div><dt>双工板</dt><dd>STM32F103 · 双 ADF7021 · 14.7456 MHz</dd></div>
+<div><dt>手台</dt><dd>支持 DMR Tier III，能用写频软件配置集群</dd></div>
+</dl>
+<p class="fine">本轮暂不适配 Pi 4、Pi 5 和 SLR5300。<br>硬件有疑问，先发板卡照片给技术协助。</p>
+</div></section>
+<section class="wrap section" id="install">
+<p class="sectionno">01　/　首次安装</p>
+<h2>从写卡到第一次通话</h2>
+<div class="steps">
+<div class="step"><h3>写入备用卡</h3>
+<p>向 <a href="#join">BG3LKI</a> 领取试用镜像，保留原卡。打开 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager ↗</a>，选择自定义镜像，选中 <code>.img.xz</code> 和可清空的备用卡。跳过系统个性化，等写入和校验完成。</p></div>
+<div class="step"><h3>连上网络</h3>
+<p>断电装卡后再开机。可以接网线，也可以用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。手机提示没有互联网时，保持连接。</p>
+<p>盒子联网后会自动尝试接入维护网。无需安装 Tailscale、导入文件或填写密钥。</p></div>
+<div class="step"><h3>保存呼号，准备双工板</h3>
+<p>手机连回盒子所在的网络，打开 <a href="http://raspberrypi.local/">raspberrypi.local</a>，保存呼号。打不开时可用路由器显示的盒子 IP。</p>
+<p>请技术协助核对板型。确认适用后，先关机并完全断电，再按管理页图示准备 JP1。不同板子的位置可能不同，找不到相同丝印就先停下。</p>
+<details><summary>查看 JP1 实拍位置</summary><figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="一款双工板背面。JP1 是白色标示内并排的两处触点。" width="1024" height="768"><span aria-hidden="true">JP1</span></div><figcaption>图中标出 JP1。请先核对自己板上的丝印。</figcaption></figure></details></div>
+<div class="step"><h3>申请安装</h3>
+<p>重新上电后，勾选已准备好板卡，点击「申请刷写固件」。看到「已登记刷板申请」后，把呼号和设备尾号私发给 BG3LKI。申请在本机保留 24 小时。刷写会覆盖原程序，期间请保持供电和网络连接。</p>
+<p>等待时可以先<a href="#radio">配置手台</a>。安装完成后按获准的参数启动，等手台登记成功。按下 PTT，听到允许提示后再讲话。</p></div>
+</div>
+</section>
+<section id="radio" class="radio"><div class="wrap section">
+<p class="sectionno">02　/　手台写频</p>
+<h2>海能达 CPS 速查</h2>
+<p>先读出并备份手台原配置。以下路径从「DMR 集群设置」开始。具体截图见盒子管理页的「手台写频」。</p>
+<dl class="settings">
+<div><dt>对讲机 ID</dt><dd>在「拨号方案 → 拨号模式」选择 <b>CPS-P3</b>。单站各台用不同的个人号，联网填写本人已登记的个人号。</dd></div>
+<div><dt>话组与附着</dt><dd>在「联系人 → 组呼」添加参与组 <b>80020900</b>。在「组呼 → 增强」勾选<b>组附着</b>。单站可自选组号，同组手台要一致。</dd></div>
+<div><dt>网络与扫描</dt><dd>系统识别码、频率基准、步进和频差与基站一致。手台接收对应基站发射。只用一座站时，在「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。</dd></div>
+<div><dt>功能兼容性</dt><dd>对照机内教程，把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。回到「组呼 → 增强」确认组附着仍已勾选。</dd></div>
+</dl>
+<p class="footnote">写入后，先确认手台已登记，再试一次首呼和续话。跨站业务需要单独申请开通。</p>
+</div></section>
+<section id="join" class="wrap section contact">
+<div><p class="sectionno">03　/　联系与支持</p><h2>申请试用</h2>
+<p>微信联系技术协助 <b>BG3LKI</b>，附上呼号、树莓派型号和双工板照片。试用镜像单独提供，请勿转发镜像或已用的卡。</p>
+<p class="note"><b>写卡前请确认</b>　试用镜像联网后会尝试自动加入项目的 Tailscale 维护网。镜像预装维护公钥，授权维护人员在网络可达时可通过 SSH 以管理员权限操作盒子。接受这项安排后再写卡。请勿将管理端口映射到公网。</p></div>
+<figure class="qr"><a href="support.png" aria-label="放大 BG3LKI 微信二维码"><img src="support.png" width="188" height="188" alt="BG3LKI 的微信二维码"></a><figcaption>技术协助 · BG3LKI</figcaption></figure>
+</section>
+</main>
+<footer><div class="wrap row"><span>DMR Tier III　/　项目开发 BH3HOV</span><a href="https://github.com/Cao150702/DMR-Tier-III-Box">GitHub ↗</a></div></footer>
+</body></html>
