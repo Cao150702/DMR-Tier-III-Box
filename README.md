@@ -11,7 +11,7 @@
 - 本轮支持部分双工 MMDVM 盒子。单工版暂不支持。手台需支持 DMR Tier III。
 - 联网试呼请使用公用组 **80020900**，务必开启组附着。
 
-[写卡和配网](https://cao150702.github.io/DMR-Tier-III-Box/#install)　·　[安装盒子固件](https://cao150702.github.io/DMR-Tier-III-Box/#board)　·　[手台写频](https://cao150702.github.io/DMR-Tier-III-Box/#radio)　·　[离线指南](https://github.com/Cao150702/DMR-Tier-III-Box/releases)
+[写卡和配网](https://cao150702.github.io/DMR-Tier-III-Box/#install)　·　[安装盒子固件](https://cao150702.github.io/DMR-Tier-III-Box/#board)　·　[手台写频](https://cao150702.github.io/DMR-Tier-III-Box/#radio)　·　[屏幕固件](https://cao150702.github.io/DMR-Tier-III-Box/firmware/)　·　[离线指南](https://github.com/Cao150702/DMR-Tier-III-Box/releases)
 
 试用盒子联网后自动尝试加入 Tailscale 维护网，无需另放文件。维护人员可通过 SSH 以管理员权限操作盒子。确认接受后再写卡。镜像单独提供，勿转发。仓库与 Release 仅含公开资料。
 
