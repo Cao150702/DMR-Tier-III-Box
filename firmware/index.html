@@ -34,14 +34,6 @@
   .zoom{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:8px;background:#0b1829cc;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(2px)}
   .zoom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .zoom:hover{background:#ff773c;color:#101a28}
-  .picked{margin-top:14px;background:#fff;border:1px solid #dfe5ea;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14.5px;color:#31404f}
-  .picked b{color:#0b1829}
-  .picked .swatch{width:14px;height:14px;border-radius:50%;display:inline-block}
-  .picked .snippet{margin-left:auto;display:flex;align-items:center;gap:10px;background:#0b1829;color:#e8eef5;border-radius:8px;padding:6px 10px}
-  .picked .snippet code{color:#ffd7c2}
-  .picked button{border:1px solid #cfd8e0;background:#fff;border-radius:7px;padding:5px 11px;font-size:13px;cursor:pointer}
-  .picked button:hover{border-color:#aebbc7}
-  .picked .hint{flex-basis:100%;color:#6b7a89;font-size:13px}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
   .gchip{border:1px solid #d4dce3;background:#fff;color:#243447;border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
   .gchip:hover{border-color:#aebbc7}
@@ -82,7 +74,6 @@
     .lbl{display:inline}
     .help{grid-template-columns:1fr}
     .themes{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
-    .picked .snippet{margin-left:0;width:100%}
   }
 </style>
 </head>
@@ -98,12 +89,6 @@
   <section class="block">
     <div class="head"><h2>配色</h2><span>点缩略图选择 · 右上角按钮放大查看</span></div>
     <div class="themes" id="themes"><div class="theme" data-theme="acid" data-label="酸性" aria-pressed="false"><button class="pick" type="button" aria-label="选择酸性配色"><img src="previews/320x240/acid.webp" width="320" height="240" loading="lazy" alt="酸性配色预览"><span class="tname">酸性<span class="code">acid</span></span></button><button class="zoom" type="button" aria-label="放大查看酸性配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="amber" data-label="琥珀" aria-pressed="false"><button class="pick" type="button" aria-label="选择琥珀配色"><img src="previews/320x240/amber.webp" width="320" height="240" loading="lazy" alt="琥珀配色预览"><span class="tname">琥珀<span class="code">amber</span></span></button><button class="zoom" type="button" aria-label="放大查看琥珀配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="blueprint" data-label="蓝图" aria-pressed="false"><button class="pick" type="button" aria-label="选择蓝图配色"><img src="previews/320x240/blueprint.webp" width="320" height="240" loading="lazy" alt="蓝图配色预览"><span class="tname">蓝图<span class="code">blueprint</span></span></button><button class="zoom" type="button" aria-label="放大查看蓝图配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="candy" data-label="糖果" aria-pressed="false"><button class="pick" type="button" aria-label="选择糖果配色"><img src="previews/320x240/candy.webp" width="320" height="240" loading="lazy" alt="糖果配色预览"><span class="tname">糖果<span class="code">candy</span></span></button><button class="zoom" type="button" aria-label="放大查看糖果配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="carbon" data-label="碳纤" aria-pressed="false"><button class="pick" type="button" aria-label="选择碳纤配色"><img src="previews/320x240/carbon.webp" width="320" height="240" loading="lazy" alt="碳纤配色预览"><span class="tname">碳纤<span class="code">carbon</span></span></button><button class="zoom" type="button" aria-label="放大查看碳纤配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="cobalt" data-label="钴蓝" aria-pressed="false"><button class="pick" type="button" aria-label="选择钴蓝配色"><img src="previews/320x240/cobalt.webp" width="320" height="240" loading="lazy" alt="钴蓝配色预览"><span class="tname">钴蓝<span class="code">cobalt</span></span></button><button class="zoom" type="button" aria-label="放大查看钴蓝配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="contrast" data-label="高对比" aria-pressed="false"><button class="pick" type="button" aria-label="选择高对比配色"><img src="previews/320x240/contrast.webp" width="320" height="240" loading="lazy" alt="高对比配色预览"><span class="tname">高对比<span class="code">contrast</span></span></button><button class="zoom" type="button" aria-label="放大查看高对比配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="crimson" data-label="绯红" aria-pressed="false"><button class="pick" type="button" aria-label="选择绯红配色"><img src="previews/320x240/crimson.webp" width="320" height="240" loading="lazy" alt="绯红配色预览"><span class="tname">绯红<span class="code">crimson</span></span></button><button class="zoom" type="button" aria-label="放大查看绯红配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="day" data-label="霜白" aria-pressed="false"><button class="pick" type="button" aria-label="选择霜白配色"><img src="previews/320x240/day.webp" width="320" height="240" loading="lazy" alt="霜白配色预览"><span class="tname">霜白<span class="code">day</span></span></button><button class="zoom" type="button" aria-label="放大查看霜白配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="dusk" data-label="薄暮" aria-pressed="false"><button class="pick" type="button" aria-label="选择薄暮配色"><img src="previews/320x240/dusk.webp" width="320" height="240" loading="lazy" alt="薄暮配色预览"><span class="tname">薄暮<span class="code">dusk</span></span></button><button class="zoom" type="button" aria-label="放大查看薄暮配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="ember" data-label="余烬" aria-pressed="false"><button class="pick" type="button" aria-label="选择余烬配色"><img src="previews/320x240/ember.webp" width="320" height="240" loading="lazy" alt="余烬配色预览"><span class="tname">余烬<span class="code">ember</span></span></button><button class="zoom" type="button" aria-label="放大查看余烬配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="forest" data-label="森林" aria-pressed="false"><button class="pick" type="button" aria-label="选择森林配色"><img src="previews/320x240/forest.webp" width="320" height="240" loading="lazy" alt="森林配色预览"><span class="tname">森林<span class="code">forest</span></span></button><button class="zoom" type="button" aria-label="放大查看森林配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="ice" data-label="冰霜" aria-pressed="false"><button class="pick" type="button" aria-label="选择冰霜配色"><img src="previews/320x240/ice.webp" width="320" height="240" loading="lazy" alt="冰霜配色预览"><span class="tname">冰霜<span class="code">ice</span></span></button><button class="zoom" type="button" aria-label="放大查看冰霜配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="jade" data-label="翡翠" aria-pressed="false"><button class="pick" type="button" aria-label="选择翡翠配色"><img src="previews/320x240/jade.webp" width="320" height="240" loading="lazy" alt="翡翠配色预览"><span class="tname">翡翠<span class="code">jade</span></span></button><button class="zoom" type="button" aria-label="放大查看翡翠配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="mono" data-label="纯黑白" aria-pressed="false"><button class="pick" type="button" aria-label="选择纯黑白配色"><img src="previews/320x240/mono.webp" width="320" height="240" loading="lazy" alt="纯黑白配色预览"><span class="tname">纯黑白<span class="code">mono</span></span></button><button class="zoom" type="button" aria-label="放大查看纯黑白配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="navy" data-label="海军" aria-pressed="false"><button class="pick" type="button" aria-label="选择海军配色"><img src="previews/320x240/navy.webp" width="320" height="240" loading="lazy" alt="海军配色预览"><span class="tname">海军<span class="code">navy</span></span></button><button class="zoom" type="button" aria-label="放大查看海军配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="neon" data-label="霓虹" aria-pressed="false"><button class="pick" type="button" aria-label="选择霓虹配色"><img src="previews/320x240/neon.webp" width="320" height="240" loading="lazy" alt="霓虹配色预览"><span class="tname">霓虹<span class="code">neon</span></span></button><button class="zoom" type="button" aria-label="放大查看霓虹配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="night" data-label="极夜" aria-pressed="true"><button class="pick" type="button" aria-label="选择极夜配色"><img src="previews/320x240/night.webp" width="320" height="240" loading="lazy" alt="极夜配色预览"><span class="tname">极夜<span class="code">night</span></span></button><button class="zoom" type="button" aria-label="放大查看极夜配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="ocean" data-label="海洋" aria-pressed="false"><button class="pick" type="button" aria-label="选择海洋配色"><img src="previews/320x240/ocean.webp" width="320" height="240" loading="lazy" alt="海洋配色预览"><span class="tname">海洋<span class="code">ocean</span></span></button><button class="zoom" type="button" aria-label="放大查看海洋配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="paper" data-label="纸感" aria-pressed="false"><button class="pick" type="button" aria-label="选择纸感配色"><img src="previews/320x240/paper.webp" width="320" height="240" loading="lazy" alt="纸感配色预览"><span class="tname">纸感<span class="code">paper</span></span></button><button class="zoom" type="button" aria-label="放大查看纸感配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="phosphor" data-label="磷光" aria-pressed="false"><button class="pick" type="button" aria-label="选择磷光配色"><img src="previews/320x240/phosphor.webp" width="320" height="240" loading="lazy" alt="磷光配色预览"><span class="tname">磷光<span class="code">phosphor</span></span></button><button class="zoom" type="button" aria-label="放大查看磷光配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="royal" data-label="皇家" aria-pressed="false"><button class="pick" type="button" aria-label="选择皇家配色"><img src="previews/320x240/royal.webp" width="320" height="240" loading="lazy" alt="皇家配色预览"><span class="tname">皇家<span class="code">royal</span></span></button><button class="zoom" type="button" aria-label="放大查看皇家配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="steel" data-label="钢青" aria-pressed="false"><button class="pick" type="button" aria-label="选择钢青配色"><img src="previews/320x240/steel.webp" width="320" height="240" loading="lazy" alt="钢青配色预览"><span class="tname">钢青<span class="code">steel</span></span></button><button class="zoom" type="button" aria-label="放大查看钢青配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div><div class="theme" data-theme="synth" data-label="合成波" aria-pressed="false"><button class="pick" type="button" aria-label="选择合成波配色"><img src="previews/320x240/synth.webp" width="320" height="240" loading="lazy" alt="合成波配色预览"><span class="tname">合成波<span class="code">synth</span></span></button><button class="zoom" type="button" aria-label="放大查看合成波配色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg></button></div></div>
-    <div class="picked" id="picked">
-      <span id="pickswatch"><span class="swatch" style="background:#50e4bf;box-shadow:inset 0 0 0 1px #1d3040"></span></span>
-      <span>当前配色：<b id="pickname">极夜</b> <code id="pickcode">night</code></span>
-      <span class="snippet"><code id="themecode">"theme": "night"</code><button type="button" id="copybtn">复制</button></span>
-      <span class="hint">写进 <code>/opt/tjc-screen/screen.json</code>，重启 tjc-screen 后生效；配色只影响显示，不用重新刷屏。</span>
-    </div>
   </section>
   <section class="block">
     <div class="head"><h2>选择型号</h2><span>共 9 款，8 款可下载</span></div>
@@ -122,7 +107,7 @@
       <p>兼容性以<b>型号码</b>为准（列表里的 4 字节十六进制）。型号名称各批次可能不同，屏幕背面标签、编辑器状态栏都会显示；对不上时升级会停住，屏幕保持原样。</p>
     </section>
     <section><h2>同版适配器</h2>
-      <p>固件使用 <code>layout: tjc-v6</code> 控件约定，需搭配同版站端适配器。换配色只改上面的 <code>theme</code> 值并重启服务。</p>
+      <p>固件使用 <code>layout: tjc-v6</code> 控件约定，需搭配同版站端适配器。换配色只改站端适配器的 <code>theme</code> 并重启服务，不用重新刷屏。</p>
     </section>
   </div>
   <div class="foot"><span>DMR Tier III · BH3HOV</span><a href="../">返回首页</a></div>
@@ -139,42 +124,8 @@ const box = document.getElementById('lightbox');
 const lightimg = document.getElementById('lightimg');
 const lightname = document.getElementById('lightname');
 const lightcode = document.getElementById('lightcode');
-const pickname = document.getElementById('pickname');
-const pickcode = document.getElementById('pickcode');
-const pickswatch = document.getElementById('pickswatch');
-const themecode = document.getElementById('themecode');
-const swatches = {
-  acid: '<span class="swatch" style="background:#d7ff38;box-shadow:inset 0 0 0 1px #3b3b1e"></span>',
-  amber: '<span class="swatch" style="background:#ffb000;box-shadow:inset 0 0 0 1px #4a3208"></span>',
-  blueprint: '<span class="swatch" style="background:#4da3ff;box-shadow:inset 0 0 0 1px #1f4370"></span>',
-  candy: '<span class="swatch" style="background:#ffb3d9;box-shadow:inset 0 0 0 1px #4e3468"></span>',
-  carbon: '<span class="swatch" style="background:#ff3b30;box-shadow:inset 0 0 0 1px #3a3a41"></span>',
-  cobalt: '<span class="swatch" style="background:#3d7bff;box-shadow:inset 0 0 0 1px #214a85"></span>',
-  contrast: '<span class="swatch" style="background:#00ff66;box-shadow:inset 0 0 0 1px #666666"></span>',
-  crimson: '<span class="swatch" style="background:#ff6b8a;box-shadow:inset 0 0 0 1px #53232e"></span>',
-  day: '<span class="swatch" style="background:#0f9f6e;box-shadow:inset 0 0 0 1px #c6d3de"></span>',
-  dusk: '<span class="swatch" style="background:#b48cff;box-shadow:inset 0 0 0 1px #3a3356"></span>',
-  ember: '<span class="swatch" style="background:#ff7a1a;box-shadow:inset 0 0 0 1px #4a2a1a"></span>',
-  forest: '<span class="swatch" style="background:#7ce23c;box-shadow:inset 0 0 0 1px #234232"></span>',
-  ice: '<span class="swatch" style="background:#0e7c86;box-shadow:inset 0 0 0 1px #a7c0d4"></span>',
-  jade: '<span class="swatch" style="background:#3ed6a3;box-shadow:inset 0 0 0 1px #2c4a42"></span>',
-  mono: '<span class="swatch" style="background:#ffffff;box-shadow:inset 0 0 0 1px #3c3c3c"></span>',
-  navy: '<span class="swatch" style="background:#37d0ff;box-shadow:inset 0 0 0 1px #23405f"></span>',
-  neon: '<span class="swatch" style="background:#00e5ff;box-shadow:inset 0 0 0 1px #3b1a63"></span>',
-  night: '<span class="swatch" style="background:#50e4bf;box-shadow:inset 0 0 0 1px #1d3040"></span>',
-  ocean: '<span class="swatch" style="background:#2dd4bf;box-shadow:inset 0 0 0 1px #1c4a52"></span>',
-  paper: '<span class="swatch" style="background:#b4551f;box-shadow:inset 0 0 0 1px #c8b694"></span>',
-  phosphor: '<span class="swatch" style="background:#39ff88;box-shadow:inset 0 0 0 1px #0f3a22"></span>',
-  royal: '<span class="swatch" style="background:#f5c242;box-shadow:inset 0 0 0 1px #40305f"></span>',
-  steel: '<span class="swatch" style="background:#38bdf8;box-shadow:inset 0 0 0 1px #33414f"></span>',
-  synth: '<span class="swatch" style="background:#22d3ee;box-shadow:inset 0 0 0 1px #3a2a5e"></span>'
-};
 function selectTheme(tile) {
   for (const other of tiles) other.setAttribute('aria-pressed', String(other === tile));
-  pickname.textContent = tile.dataset.label;
-  pickcode.textContent = tile.dataset.theme;
-  pickswatch.innerHTML = swatches[tile.dataset.theme] || '';
-  themecode.textContent = `"theme": "${tile.dataset.theme}"`;
 }
 function openLight(tile) {
   lightimg.src = `previews/320x240/${tile.dataset.theme}.webp`;
@@ -190,13 +141,6 @@ for (const tile of tiles) {
   tile.querySelector('.pick').addEventListener('click', () => selectTheme(tile));
   tile.querySelector('.zoom').addEventListener('click', () => openLight(tile));
 }
-document.getElementById('copybtn').addEventListener('click', async (e) => {
-  try {
-    await navigator.clipboard.writeText(themecode.textContent);
-    e.target.textContent = '已复制';
-    setTimeout(() => e.target.textContent = '复制', 1200);
-  } catch (_) { e.target.textContent = '请手动复制'; }
-});
 for (const b of groupButtons) b.addEventListener('click', () => {
   for (const other of groupButtons) other.setAttribute('aria-pressed', String(other === b));
   for (const row of rows) row.classList.toggle('hidden', b.dataset.group !== 'all' && row.dataset.group !== b.dataset.group);
