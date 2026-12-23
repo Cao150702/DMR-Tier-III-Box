@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091727">
+<title>DMR 屏幕固件 · 陶晶驰 TJC 屏 · DMR Tier III</title>
+<meta name="description" content="DMR Tier III 集群站配套的陶晶驰 TJC 屏幕固件下载：多机型、24 套配色，按型号筛选，附刷写说明。">
+<link rel="icon" type="image/svg+xml" href="../mark.svg?v=2">
+<link rel="stylesheet" href="../style.css?v=5">
+<style>
+  body{background:#f5f6f8}
+  .fhead{background:#091727;color:#fff;padding:26px 0 58px}
+  .fhead .wrap{display:flex;flex-direction:column;gap:22px}
+  .fhead nav{display:flex;gap:26px;font-size:15px;color:#cfd8e4}
+  .fhead nav a:hover{color:#ffad7b}
+  .fhead h1{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.045em;line-height:1.2;margin:18px 0 10px}
+  .fhead p{color:#c6d1df;max-width:52em}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:28px}
+  .panel h2{font-size:16px;letter-spacing:.02em;margin:0 0 12px;color:#354459;font-weight:650}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);
+        border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .chip:hover{border-color:#b9c4cf}
+  .chip[aria-pressed="true"]{border-color:#ff773c;background:#fff4ee;color:#a8390a}
+  .chip .dot{width:12px;height:12px;border-radius:50%}
+  .chip .code{color:#8494a4;font-size:12px}
+  .chip[aria-pressed="true"] .code{color:#b9582b}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card .shot{width:100%;height:auto;display:block;background:#08121a;border-bottom:1px solid var(--line)}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h2{font-size:18px;letter-spacing:-.01em}
+  .card .sub{color:var(--muted);font-size:14px;margin-top:-4px}
+  .card dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 2px;font-size:13px;color:#354459}
+  .card dt{color:#7b8a99;font-size:12px}
+  .card dd{margin:0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  .card .note{color:#a8390a;font-size:13px}
+  .button.small{align-self:flex-start;margin-top:auto;min-height:42px;padding:0 18px;font-size:15px;display:inline-flex;align-items:center}
+  .button.disabled{background:#e8ecf0;color:#8b98a6;cursor:not-allowed}
+  .hidden{display:none}
+  .help{margin-top:38px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+  .help section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .help h2{font-size:17px;margin-bottom:10px}
+  .help ol{margin:0;padding-left:20px;color:#354459;font-size:15px;line-height:1.9}
+  .help p{color:#354459;font-size:15px;line-height:1.8}
+  .foot{padding:38px 0 46px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+  @media(max-width:760px){.help{grid-template-columns:1fr}.fhead h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="fhead">
+  <div class="wrap">
+    <nav aria-label="主导航"><a href="../">← 返回 DMR Tier III</a><a href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/screen-v6e-20261223">Release 页面</a></nav>
+    <div>
+      <h1>屏幕固件</h1>
+      <p>陶晶驰 TJC 屏幕的集群站界面固件。一套固件支持 24 套配色，配色由站端适配器运行时下发；下面按型号下载，用配色栏预览各套效果。</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="panel">
+    <h2>配色（预览）</h2>
+    <div class="chips" id="themes"><button class="chip theme" type="button" data-theme="acid" data-label="酸性" aria-pressed="false"><span class="dot" style="background:#d7ff38;box-shadow:0 0 0 1px #3b3b1e"></span>酸性<span class="code">acid</span></button><button class="chip theme" type="button" data-theme="amber" data-label="琥珀" aria-pressed="false"><span class="dot" style="background:#ffb000;box-shadow:0 0 0 1px #4a3208"></span>琥珀<span class="code">amber</span></button><button class="chip theme" type="button" data-theme="blueprint" data-label="蓝图" aria-pressed="false"><span class="dot" style="background:#4da3ff;box-shadow:0 0 0 1px #1f4370"></span>蓝图<span class="code">blueprint</span></button><button class="chip theme" type="button" data-theme="candy" data-label="糖果" aria-pressed="false"><span class="dot" style="background:#ffb3d9;box-shadow:0 0 0 1px #4e3468"></span>糖果<span class="code">candy</span></button><button class="chip theme" type="button" data-theme="carbon" data-label="碳纤" aria-pressed="false"><span class="dot" style="background:#ff3b30;box-shadow:0 0 0 1px #3a3a41"></span>碳纤<span class="code">carbon</span></button><button class="chip theme" type="button" data-theme="cobalt" data-label="钴蓝" aria-pressed="false"><span class="dot" style="background:#3d7bff;box-shadow:0 0 0 1px #214a85"></span>钴蓝<span class="code">cobalt</span></button><button class="chip theme" type="button" data-theme="contrast" data-label="高对比" aria-pressed="false"><span class="dot" style="background:#00ff66;box-shadow:0 0 0 1px #666666"></span>高对比<span class="code">contrast</span></button><button class="chip theme" type="button" data-theme="crimson" data-label="绯红" aria-pressed="false"><span class="dot" style="background:#ff6b8a;box-shadow:0 0 0 1px #53232e"></span>绯红<span class="code">crimson</span></button><button class="chip theme" type="button" data-theme="day" data-label="霜白" aria-pressed="false"><span class="dot" style="background:#0f9f6e;box-shadow:0 0 0 1px #c6d3de"></span>霜白<span class="code">day</span></button><button class="chip theme" type="button" data-theme="dusk" data-label="薄暮" aria-pressed="false"><span class="dot" style="background:#b48cff;box-shadow:0 0 0 1px #3a3356"></span>薄暮<span class="code">dusk</span></button><button class="chip theme" type="button" data-theme="ember" data-label="余烬" aria-pressed="false"><span class="dot" style="background:#ff7a1a;box-shadow:0 0 0 1px #4a2a1a"></span>余烬<span class="code">ember</span></button><button class="chip theme" type="button" data-theme="forest" data-label="森林" aria-pressed="false"><span class="dot" style="background:#7ce23c;box-shadow:0 0 0 1px #234232"></span>森林<span class="code">forest</span></button><button class="chip theme" type="button" data-theme="ice" data-label="冰霜" aria-pressed="false"><span class="dot" style="background:#0e7c86;box-shadow:0 0 0 1px #a7c0d4"></span>冰霜<span class="code">ice</span></button><button class="chip theme" type="button" data-theme="jade" data-label="翡翠" aria-pressed="false"><span class="dot" style="background:#3ed6a3;box-shadow:0 0 0 1px #2c4a42"></span>翡翠<span class="code">jade</span></button><button class="chip theme" type="button" data-theme="mono" data-label="纯黑白" aria-pressed="false"><span class="dot" style="background:#ffffff;box-shadow:0 0 0 1px #3c3c3c"></span>纯黑白<span class="code">mono</span></button><button class="chip theme" type="button" data-theme="navy" data-label="海军" aria-pressed="false"><span class="dot" style="background:#37d0ff;box-shadow:0 0 0 1px #23405f"></span>海军<span class="code">navy</span></button><button class="chip theme" type="button" data-theme="neon" data-label="霓虹" aria-pressed="false"><span class="dot" style="background:#00e5ff;box-shadow:0 0 0 1px #3b1a63"></span>霓虹<span class="code">neon</span></button><button class="chip theme" type="button" data-theme="night" data-label="极夜" aria-pressed="true"><span class="dot" style="background:#50e4bf;box-shadow:0 0 0 1px #1d3040"></span>极夜<span class="code">night</span></button><button class="chip theme" type="button" data-theme="ocean" data-label="海洋" aria-pressed="false"><span class="dot" style="background:#2dd4bf;box-shadow:0 0 0 1px #1c4a52"></span>海洋<span class="code">ocean</span></button><button class="chip theme" type="button" data-theme="paper" data-label="纸感" aria-pressed="false"><span class="dot" style="background:#b4551f;box-shadow:0 0 0 1px #c8b694"></span>纸感<span class="code">paper</span></button><button class="chip theme" type="button" data-theme="phosphor" data-label="磷光" aria-pressed="false"><span class="dot" style="background:#39ff88;box-shadow:0 0 0 1px #0f3a22"></span>磷光<span class="code">phosphor</span></button><button class="chip theme" type="button" data-theme="royal" data-label="皇家" aria-pressed="false"><span class="dot" style="background:#f5c242;box-shadow:0 0 0 1px #40305f"></span>皇家<span class="code">royal</span></button><button class="chip theme" type="button" data-theme="steel" data-label="钢青" aria-pressed="false"><span class="dot" style="background:#38bdf8;box-shadow:0 0 0 1px #33414f"></span>钢青<span class="code">steel</span></button><button class="chip theme" type="button" data-theme="synth" data-label="合成波" aria-pressed="false"><span class="dot" style="background:#22d3ee;box-shadow:0 0 0 1px #3a2a5e"></span>合成波<span class="code">synth</span></button></div>
+  </div>
+  <div class="panel">
+    <h2>型号筛选</h2>
+    <div class="chips" id="groups"><button class="chip" type="button" data-group="all" aria-pressed="true">全部</button><button class="chip" type="button" data-group="2.4" aria-pressed="false">2.4"</button><button class="chip" type="button" data-group="2.2" aria-pressed="false">2.2"</button><button class="chip" type="button" data-group="3.5" aria-pressed="false">3.5"</button><button class="chip" type="button" data-group="7" aria-pressed="false">7"</button><button class="chip" type="button" data-group="480x272" aria-pressed="false">480×272</button><button class="chip" type="button" data-group="400x240" aria-pressed="false">400×240</button></div>
+  </div>
+  <div class="grid" id="cards"><article class="card" data-group="2.4" data-size="320x240"><img class="shot" src="previews/320x240/night.webp" width="320" height="240" loading="lazy" alt="TJC3224K024_011 在极夜配色下的界面" data-preview="320x240"><div class="body"><h2>TJC3224K024_011</h2><p class="sub">2.4 英寸 K</p><dl><div><dt>分辨率</dt><dd>320×240</dd></div><div><dt>型号码</dt><dd><code>cfd5a443</code></dd></div><div><dt>字节</dt><dd>1,672,252</dd></div><div><dt>SHA-256</dt><dd><code>9add3579…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/TJC3224K024_011-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="3.5" data-size="480x320"><img class="shot" src="previews/480x320/night.webp" width="480" height="320" loading="lazy" alt="TJC4832T135_011 在极夜配色下的界面" data-preview="480x320"><div class="body"><h2>TJC4832T135_011</h2><p class="sub">3.5 英寸</p><dl><div><dt>分辨率</dt><dd>480×320</dd></div><div><dt>型号码</dt><dd><code>63d26d60</code></dd></div><div><dt>字节</dt><dd>1,579,408</dd></div><div><dt>SHA-256</dt><dd><code>8c730d32…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/TJC4832T135_011-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="7" data-size="800x480"><img class="shot" src="previews/800x480/night.webp" width="800" height="480" loading="lazy" alt="DMRS-800x480-K070 在极夜配色下的界面" data-preview="800x480"><div class="body"><h2>DMRS-800x480-K070</h2><p class="sub">7 英寸 K</p><dl><div><dt>分辨率</dt><dd>800×480</dd></div><div><dt>型号码</dt><dd><code>a41f2dbe</code></dd></div><div><dt>字节</dt><dd>1,623,544</dd></div><div><dt>SHA-256</dt><dd><code>84d0a433…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-800x480-K070-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="7" data-size="800x480"><img class="shot" src="previews/800x480/night.webp" width="800" height="480" loading="lazy" alt="DMRS-800x480-T070 在极夜配色下的界面" data-preview="800x480"><div class="body"><h2>DMRS-800x480-T070</h2><p class="sub">7 英寸 T</p><dl><div><dt>分辨率</dt><dd>800×480</dd></div><div><dt>型号码</dt><dd><code>02fbc517</code></dd></div><div><dt>字节</dt><dd>1,689,080</dd></div><div><dt>SHA-256</dt><dd><code>49937dd3…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-800x480-T070-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="480x272" data-size="480x272"><img class="shot" src="previews/480x272/night.webp" width="480" height="272" loading="lazy" alt="DMRS-480x272 在极夜配色下的界面" data-preview="480x272"><div class="body"><h2>DMRS-480x272</h2><p class="sub">480×272</p><dl><div><dt>分辨率</dt><dd>480×272</dd></div><div><dt>型号码</dt><dd><code>7f28f3d5</code></dd></div><div><dt>字节</dt><dd>1,465,188</dd></div><div><dt>SHA-256</dt><dd><code>b3d36fb2…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-480x272-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="2.4" data-size="320x240"><img class="shot" src="previews/320x240/night.webp" width="320" height="240" loading="lazy" alt="DMRS-320x240 在极夜配色下的界面" data-preview="320x240"><div class="body"><h2>DMRS-320x240</h2><p class="sub">2.4 英寸（通用）</p><dl><div><dt>分辨率</dt><dd>320×240</dd></div><div><dt>型号码</dt><dd><code>69314cea</code></dd></div><div><dt>字节</dt><dd>1,898,496</dd></div><div><dt>SHA-256</dt><dd><code>967150c0…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-320x240-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="2.2" data-size="320x240"><img class="shot" src="previews/320x240/night.webp" width="320" height="240" loading="lazy" alt="DMRS-2.2in 在极夜配色下的界面" data-preview="320x240"><div class="body"><h2>DMRS-2.2in</h2><p class="sub">2.2 英寸</p><dl><div><dt>分辨率</dt><dd>320×240</dd></div><div><dt>型号码</dt><dd><code>a796a69a</code></dd></div><div><dt>字节</dt><dd>1,737,788</dd></div><div><dt>SHA-256</dt><dd><code>4e1f18b3…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-2.2in-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="2.4" data-size="320x240"><img class="shot" src="previews/320x240/night.webp" width="320" height="240" loading="lazy" alt="DMRS-2.4T1 在极夜配色下的界面" data-preview="320x240"><div class="body"><h2>DMRS-2.4T1</h2><p class="sub">2.4 英寸 T1</p><dl><div><dt>分辨率</dt><dd>320×240</dd></div><div><dt>型号码</dt><dd><code>dc65c027</code></dd></div><div><dt>字节</dt><dd>1,606,716</dd></div><div><dt>SHA-256</dt><dd><code>b7e0fd62…</code></dd></div></dl><a class="button small" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/screen-v6e-20261223/DMRS-2.4T1-v6e-9600.tft" download>下载 .tft</a></div></article><article class="card" data-group="400x240" data-size="400x240"><img class="shot" src="previews/400x240/night.webp" width="400" height="240" loading="lazy" alt="400×240 在极夜配色下的界面" data-preview="400x240"><div class="body"><h2>400×240</h2><p class="sub">400×240</p><dl><div><dt>分辨率</dt><dd>400×240</dd></div><div><dt>型号码</dt><dd><code>670b9372</code></dd></div><div><dt>字节</dt><dd>—</dd></div><div><dt>SHA-256</dt><dd><code>—</code></dd></div></dl><p class="note">编辑器种子缺失，暂未编译</p><span class="button small disabled" aria-disabled="true">暂无固件</span></div></article></div>
+  <div class="help">
+    <section>
+      <h2>刷写步骤</h2>
+      <ol>
+        <li>准备单分区 FAT32 存储卡，分配单元 4096 字节（Windows：<code>diskpart</code> → <code>clean</code>、<code>create partition primary</code>、<code>format fs=fat32 quick unit=4096</code>）。</li>
+        <li>把对应型号的 <code>.tft</code> 放到卡根目录，一次只放一个，文件名不要改。</li>
+        <li>屏幕断电 → 插卡 → 上电，等升级进度完成，过程中不要断电。</li>
+        <li>断电 → 拔卡 → 重新上电。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>同版适配器</h2>
+      <p>固件使用 <code>layout: tjc-v6</code> 控件约定，必须搭配同版站端适配器。换配色只改适配器的 <code>theme</code> 并重启服务，不需要重新刷屏。刷错型号会提示升级文件不匹配，屏幕不会变砖。</p>
+    </section>
+  </div>
+  <div class="foot"><span>DMR Tier III · BH3HOV</span><a href="../">返回首页</a></div>
+</main>
+<script>
+const themeButtons = [...document.querySelectorAll('#themes .chip')];
+const groupButtons = [...document.querySelectorAll('#groups .chip')];
+const cards = [...document.querySelectorAll('#cards .card')];
+let theme = 'night';
+function paint() {
+  for (const card of cards) {
+    const shot = card.querySelector('.shot');
+    const size = card.dataset.size;
+    shot.src = `previews/${size}/${theme}.webp`;
+    const label = themeButtons.find(b => b.dataset.theme === theme).dataset.label;
+    shot.alt = `${card.querySelector('h2').textContent} 在「${label}」配色下的界面`;
+  }
+}
+for (const b of themeButtons) b.addEventListener('click', () => {
+  theme = b.dataset.theme;
+  for (const other of themeButtons) other.setAttribute('aria-pressed', String(other === b));
+  paint();
+});
+for (const b of groupButtons) b.addEventListener('click', () => {
+  for (const other of groupButtons) other.setAttribute('aria-pressed', String(other === b));
+  for (const card of cards) card.classList.toggle('hidden', b.dataset.group !== 'all' && card.dataset.group !== b.dataset.group);
+});
+</script>
+</body>
+</html>
