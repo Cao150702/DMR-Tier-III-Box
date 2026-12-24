@@ -97,9 +97,12 @@ for page, document in pages.items():
         if parts.scheme:
             assert parts.scheme == "https" or url in {"http://10.42.0.1/", "http://raspberrypi.local/"}
             continue
-        path = parts.path + ("index.html" if parts.path.endswith("/") else "")
+        path = parts.path
+        assert not parts.netloc and "//" not in path, (page, url)
+        if path.endswith("/") or posixpath.basename(path) in {".", ".."}:
+            path = posixpath.join(path, "index.html")
         target = posixpath.normpath(posixpath.join(posixpath.dirname(page), path)) if path else page
-        assert not parts.netloc and target in files, (page, url)
+        assert target in files, (page, url)
         if parts.fragment:
             assert target in pages and parts.fragment in pages[target].ids, (page, url)
 assert "firmware/" in site.urls
