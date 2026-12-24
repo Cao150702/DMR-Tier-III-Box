@@ -1,10 +1,11 @@
-"""Check the exact site tree, the approved images and same-page links."""
+"""Check the exact site tree, the approved images and local page links."""
 import base64
 from datetime import date
 import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 from urllib.parse import urlsplit
@@ -16,11 +17,35 @@ approved = {
     "ridge.webp": "0effb680b4234420cabadfdc85551cdfb5fcdbd129973817e1f7a32b50b69839",
     "douyin.jpg": "4725fd97303e30c58bd87bc35efd5cb4e85c86d8293d15672b9ea2c5682160e7",
     "jp1.jpg": "9fbd4d52943e4fc55731fbb04a609b6817ca58e42b7d91ba17ef55e7cec33c55",
+    "firmware/previews/320x240/acid.webp": "f97161af68397ac047bbcfb5b540ea3acad7479162b45b3261707d0efa285e3a",
+    "firmware/previews/320x240/amber.webp": "3f57334990f3b7c4adfce71fac25e41d0dbde2daf7f14ad17bd42aac14a70480",
+    "firmware/previews/320x240/blueprint.webp": "9c0a985708912fcdaac77e12481d9edf72e629861b6ba9c81cea49b3b146ba17",
+    "firmware/previews/320x240/candy.webp": "d00310fa97b6dc1b79b643ecdbfd97cbed8f71a01822b999544803d410f3c310",
+    "firmware/previews/320x240/carbon.webp": "134048c436e0f8db730047fb8c5aa3ef20b2aa3b896038ff4e132587eccfb920",
+    "firmware/previews/320x240/cobalt.webp": "ffc22a34beb96e04dec7c9b0f2abc3d1a59f86b50afb9626779756a5595c03dd",
+    "firmware/previews/320x240/contrast.webp": "c057486ac1824854fa9cdbf62f025c747370bc525eda37d405ef76bfb8ac3dcb",
+    "firmware/previews/320x240/crimson.webp": "fcce9b4e1c13df753d7665902167fb28fdb2fee121517038fc491c5b5fd79d3a",
+    "firmware/previews/320x240/day.webp": "e61040d0e9a2a049c91b92b03e006a7695a22d5b5be418331d940e3ebd091207",
+    "firmware/previews/320x240/dusk.webp": "692e4b2bd96c4f34dd9683c8ffc51234a9324aee121872d2441f5dfcb504f137",
+    "firmware/previews/320x240/ember.webp": "f49dc2f2a15d9321d2b5cebf44593730f3a709c04f73ce6f228ca7b3a71eb9dd",
+    "firmware/previews/320x240/forest.webp": "8497edcf13bd6b1ffa3e473962d76ecc0fddb6daaf25e21a619e48424ebda9b8",
+    "firmware/previews/320x240/ice.webp": "d96d2063cd1e798dc9683bb79aa41334ba535c092018497b71707d5c2383cab6",
+    "firmware/previews/320x240/jade.webp": "a4c0cb18c627718abe4f0e5a0f70f74ab50dab3b836d9c14c5cfa2b76a80436b",
+    "firmware/previews/320x240/mono.webp": "b16b0d502f5a5be431d6f31fd89b13c4123c409d100bcf4b29768db50f381314",
+    "firmware/previews/320x240/navy.webp": "296b665899ce86952bf170b2d7a8e3d2d98c696fdd25581f969af79dc07da45a",
+    "firmware/previews/320x240/neon.webp": "0a4294d9f8349e66a4fbab1256f968b3c96bb66075ee8ae8e1a8a7908b7edfd5",
+    "firmware/previews/320x240/night.webp": "f4c1a2c55aad3adc41361a3ebbd1ec268913e373d7b4c7ca3ea3ecab625d9b7e",
+    "firmware/previews/320x240/ocean.webp": "a1cfc124e72ee07728d41d4f39f505db8401c6e8936457418c71d9e9e9451679",
+    "firmware/previews/320x240/paper.webp": "164d15976f586f13ab50c61369a075349d54050a34e3f2903e40a7b5bd7b99a9",
+    "firmware/previews/320x240/phosphor.webp": "0281c947aaeb6f8d84297864a0a00ad4f78cfc68fe19c99e6033b495d59cdf9f",
+    "firmware/previews/320x240/royal.webp": "e88289c0626b37351055120e7ab04eb1c69398147bc9a68814a028d53c3e555c",
+    "firmware/previews/320x240/steel.webp": "e8a691ec4c71fa9de8fdd75a29c98451d271d8d2de31c78fffe69de9b4db5385",
+    "firmware/previews/320x240/synth.webp": "e17219071e9054cb043d3f4d15dbcd7aae128fce9b006cabb687ee5e32b9cb4e",
 }
 expected = set(approved) | {
     ".github/check_site.py", ".github/workflows/test.yml", ".nojekyll",
     ".github/refresh_group.py", "group.json",
-    "index.html", "style.css", "mark.svg", "README.md",
+    "index.html", "firmware/index.html", "style.css", "mark.svg", "README.md",
 }
 files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
 assert files == expected, "Check release files before publishing"
@@ -63,13 +88,26 @@ class Site(HTMLParser):
 site = Site()
 html = Path("index.html").read_text()
 site.feed(html)
-for url in site.urls:
-    parts = urlsplit(url)
-    if not parts.scheme:
-        assert not parts.netloc and (parts.path in {"", "./"} or parts.path in files)
-        assert not parts.fragment or parts.fragment in site.ids
-    else:
-        assert parts.scheme == "https" or url in {"http://10.42.0.1/", "http://raspberrypi.local/"}
+firmware = Site()
+firmware.feed(Path("firmware/index.html").read_text())
+pages = {"index.html": site, "firmware/index.html": firmware}
+for page, document in pages.items():
+    for url in document.urls:
+        parts = urlsplit(url)
+        if parts.scheme:
+            assert parts.scheme == "https" or url in {"http://10.42.0.1/", "http://raspberrypi.local/"}
+            continue
+        path = parts.path
+        assert not parts.netloc and "//" not in path, (page, url)
+        if path.endswith("/") or posixpath.basename(path) in {".", ".."}:
+            path = posixpath.join(path, "index.html")
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(page), path)) if path else page
+        assert target in files, (page, url)
+        if parts.fragment:
+            assert target in pages and parts.fragment in pages[target].ids, (page, url)
+assert "firmware/" in site.urls
+assert all(name.removeprefix("firmware/") in firmware.urls
+           for name in approved if name.startswith("firmware/previews/"))
 assert {"features", "box", "retrofit", "install", "board", "radio", "join"} <= site.ids
 assert {"#box", "#retrofit", "#group", "#reward", "reward.jpg", "#douyin", "douyin.jpg", "#install", "#join", "bh3hov.png", "ridge.webp",
         "https://github.com/Cao150702"} <= site.urls
