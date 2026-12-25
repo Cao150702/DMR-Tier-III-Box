@@ -56,7 +56,10 @@ for name in files:
     if name in approved:
         assert hashlib.sha256(raw).hexdigest() == approved[name]
     else:
-        assert len(raw) < 40000 and not re.search(
+        # The firmware page inlines the per-model theme manifest (nine models
+        # x 24 palettes), so it outgrows the limit for the hand-written pages.
+        limit = 200000 if name == "firmware/index.html" else 40000
+        assert len(raw) < limit and not re.search(
             r"tskey-\w+-[\w-]{10,}|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-zA-Z0-9]{15,}", raw.decode())
     if name.endswith(".svg"):
         ElementTree.fromstring(raw)
