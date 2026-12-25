@@ -117,6 +117,8 @@ assert {"#box", "#retrofit", "#group", "#reward", "reward.jpg", "#douyin", "douy
 for text in (html, Path("README.md").read_text()):
     assert all(term not in text for term in ("树莓派", "双工板"))
     assert all(term in text for term in [
+        "巨网 / 1", "网络标识填 1", "区域码长度", "地级区域标识填 1", "本地站点标识",
+        "https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.1",
         "BH3HOV", "https://github.com/Cao150702", "bh3hov.png",
         "加入微信群", "微信赞赏", "cao150702", "MMDVM 盒子软件", "数字热点盒子", "中继台改装", "SLR5300", "80020900", "组附着",
         "手台全双工语音", "手台跨站短信", "手台入网鉴权", "调度短信收发",
