@@ -167,14 +167,19 @@
         <dl>
           <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
           <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
-          <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。</dd>
+          <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，不分区时区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。
+            <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
+              <img src="cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
+              <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成。</figcaption>
+            </figure>
+          </dd>
           <dt>频率与扫描</dt><dd>频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。盒子升级不会改写手台，改完记得写回手台。只切网络时不用改频率和个人号。</dd>
           <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
         </dl>
         <p>安装完成后按获准参数启动基站。等手台登记成功，按 PTT 听到允许后再讲话。需要跨站通联时，请另行申请入网。</p>
       </div>
     </details>
-    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.1">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
+    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
   </section>
 </div>
 </main>
