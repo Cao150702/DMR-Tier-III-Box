@@ -45,7 +45,7 @@ approved = {
 expected = set(approved) | {
     ".github/check_site.py", ".github/workflows/test.yml", ".nojekyll",
     ".github/refresh_group.py", "group.json",
-    "index.html", "firmware/index.html", "style.css", "mark.svg", "README.md",
+    "index.html", "firmware/index.html", "style.css", "mark.svg", "cps-huge.svg", "README.md",
 }
 files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
 assert files == expected, "Check release files before publishing"
@@ -109,6 +109,13 @@ for page, document in pages.items():
         if parts.fragment:
             assert target in pages and parts.fragment in pages[target].ids, (page, url)
 assert "firmware/" in site.urls
+radio = html.split('<details id="radio">')[1].split('</details>')[0]
+assert '<img src="cps-huge.svg"' in radio and "](cps-huge.svg)" in Path("README.md").read_text()
+diagram = ElementTree.parse("cps-huge.svg")
+assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][:15] == [
+    "归属网络参数", "网络类型", "网络标识", "区域码长度（LA）", "地级区域标识",
+    "本地站点标识", "系统码", "控制信道类型", "巨网", "1", "0", "1", "看本站参数", "CPS 自动生成", "A"
+]
 assert all(name.removeprefix("firmware/") in firmware.urls
            for name in approved if name.startswith("firmware/previews/"))
 assert {"features", "box", "retrofit", "install", "board", "radio", "join"} <= site.ids
@@ -118,7 +125,7 @@ for text in (html, Path("README.md").read_text()):
     assert all(term not in text for term in ("树莓派", "双工板"))
     assert all(term in text for term in [
         "巨网 / 1", "网络标识填 1", "区域码长度", "地级区域标识填 1", "本地站点标识",
-        "https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.1",
+        "https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2",
         "BH3HOV", "https://github.com/Cao150702", "bh3hov.png",
         "加入微信群", "微信赞赏", "cao150702", "MMDVM 盒子软件", "数字热点盒子", "中继台改装", "SLR5300", "80020900", "组附着",
         "手台全双工语音", "手台跨站短信", "手台入网鉴权", "调度短信收发",
