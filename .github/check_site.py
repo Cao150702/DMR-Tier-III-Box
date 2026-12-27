@@ -56,7 +56,7 @@ for name in files:
     if name in approved:
         assert hashlib.sha256(raw).hexdigest() == approved[name]
     else:
-        # The firmware page inlines the per-model theme manifest (nine models
+        # The firmware page inlines the per-model theme manifest (ten models
         # x 24 palettes), so it outgrows the limit for the hand-written pages.
         limit = 200000 if name == "firmware/index.html" else 40000
         assert len(raw) < limit and not re.search(
