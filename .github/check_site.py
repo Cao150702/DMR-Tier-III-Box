@@ -53,8 +53,9 @@ approved = {
 expected = set(approved) | {
     ".github/check_site.py", ".github/workflows/test.yml", ".nojekyll",
     ".github/refresh_group.py", "group.json",
-    "site.css", "site.js", "tour/tour.css", "tour/tour.js", "tour/diagram.js", "tour/diagram-art.js",
+    "site.css", "navigation.css", "site.js", "tour/tour.css", "tour/tour.js", "tour/diagram.js", "tour/diagram-art.js",
     "board/index.html", "board/style.css", "board/main.js", "board/guide.js", "board/render.js", "board/hardware.js",
+    "system/index.html", "radio/index.html", "guide/index.html", "downloads/index.html",
     "index.html", "firmware/index.html", "style.css", "mark.svg", "cps-huge.svg", "README.md",
 }
 files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
@@ -101,15 +102,23 @@ class Site(HTMLParser):
                 self.urls.add(value)
 
 
-site = Site()
-html = Path("index.html").read_text()
-site.feed(html)
-firmware = Site()
-firmware.feed(Path("firmware/index.html").read_text())
-board = Site()
-board_html = Path("board/index.html").read_text()
-board.feed(board_html)
-pages = {"index.html": site, "firmware/index.html": firmware, "board/index.html": board}
+documents = {name: Path(name).read_text() for name in expected if name.endswith(".html")}
+pages = {}
+for name, markup in documents.items():
+    page = Site()
+    page.feed(markup)
+    pages[name] = page
+    assert markup.count("<h1") == 1, name
+    if name != "firmware/index.html":
+        prefix = "" if name == "index.html" else "../"
+        navigation = Site()
+        header = markup.split('<header class="mast">')[1].split('</header>')[0]
+        navigation.feed(header)
+        assert f'href="{prefix}board/" class="board-link pocket"' in header.split('<nav')[0], name
+        for destination in ("#topology", "system/", "board/", "radio/", "guide/", "downloads/", "downloads/#join"):
+            assert prefix + destination in navigation.urls, (name, destination)
+        assert prefix + "site.js?v=pages" in page.urls and prefix + "navigation.css" in page.urls
+
 for page, document in pages.items():
     for url in document.urls:
         parts = urlsplit(url)
@@ -124,9 +133,10 @@ for page, document in pages.items():
         assert target in files, (page, url)
         if parts.fragment:
             assert target in pages and parts.fragment in pages[target].ids, (page, url)
-assert "firmware/" in site.urls
-radio = html.split('<details id="radio"')[1].split('</details>')[0]
-assert '<img src="cps-huge.svg"' in radio and "](cps-huge.svg)" in Path("README.md").read_text()
+
+firmware = pages["firmware/index.html"]
+radio = documents["radio/index.html"].split('<details id="radio"')[1].split('</details>')[0]
+assert '<img src="../cps-huge.svg"' in radio and "](cps-huge.svg)" in Path("README.md").read_text()
 diagram = ElementTree.parse("cps-huge.svg")
 assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][:15] == [
     "归属网络参数", "网络类型", "网络标识", "区域码长度（LA）", "地级区域标识",
@@ -134,26 +144,45 @@ assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][
 ]
 assert all(name.removeprefix("firmware/") in firmware.urls
            for name in approved if name.startswith("firmware/previews/"))
-assert {
-    "features", "box", "retrofit", "install", "board", "radio", "join", "group", "topology",
-    "radio-group", "radio-reply", "radio-desk", "radio-roam", "inside", "guide", "motorola", "downloads",
-} <= site.ids
-assert {
-    "#box", "#retrofit", "#group", "#reward", "reward.jpg", "#douyin", "douyin.jpg", "#install", "#join",
-    "bh3hov.png", "https://github.com/Cao150702", "board/#jp1", "board/jp1.png", "#motorola", "#radio",
-    "site.js", "tour/tour.js", "art/duplex.webp", "art/pi.webp", "art/field-radio.webp",
-} <= site.urls
-cover = html.split('<section id="story"', 1)[1].split("</section>", 1)[0]
-equipment = html.split('<section id="kit"', 1)[1].split("</section>", 1)[0]
-assert all(item in cover for item in ('src="art/network.webp"', 'href="#topology"', 'href="#guide"'))
-for item in ('src="art/duplex.webp"', 'src="art/pi.webp"', 'class="expand-model"', 'href="board/#jp1"'):
-    assert item in equipment and item not in cover, item
-assert "radio-local" not in site.ids and "单站通话" not in html
-assert {"../", "../#guide", "main.js", "jp1.png"} <= board.urls
+
+home = pages["index.html"]
+assert {"story", "topology", "radio-group", "radio-reply", "radio-desk", "radio-roam"} <= home.ids
+assert not home.ids.intersection({"inside", "kit", "guide", "air", "numbers", "downloads", "join", "radio-local"})
+assert {"tour/tour.js", "art/network.webp", "board/#jp1", "board/#layers", "guide/"} <= home.urls
+assert "单站通话" not in documents["index.html"]
+equipment = documents["system/index.html"].split('<section id="kit"', 1)[1].split("</section>", 1)[0]
+for item in ('art/duplex.webp', 'art/pi.webp', 'class="expand-model"', 'href="../board/#jp1"'):
+    assert item in equipment and item not in documents["index.html"], item
+assert {"../", "../guide/", "../system/#kit", "main.js", "jp1.png", "#layers", "#check", "#route"} <= pages["board/index.html"].urls
+board_html = documents["board/index.html"]
+assert 'data-show="jp"' in board_html and 'id="inspect"' in board_html
 assert "The MIT License" in board_html and "three.js authors" in board_html
-assert 'fetch("group.json", {cache: "no-store"})' in Path("site.js").read_text()
+assert {"../firmware/", "../board/#jp1", "../board/jp1.png", "../radio/#radio", "../radio/#motorola"} <= pages["guide/index.html"].urls
+assert {"#group", "#reward", "#douyin", "../reward.jpg", "../douyin.jpg", "../bh3hov.png", "../firmware/"} <= pages["downloads/index.html"].urls
+assert {"#radio", "#motorola", "../art/field-radio.webp"} <= pages["radio/index.html"].urls
+script = Path("site.js").read_text()
+assert 'fetch("../group.json", {cache: "no-store"})' in script
+locations = json.loads(script.split("const destinations = ", 1)[1].split(";", 1)[0])
+bookmarks = set()
+for directory, names in locations.items():
+    page = pages[directory + "/index.html"]
+    for fragment in names.split():
+        assert fragment in page.ids and fragment not in bookmarks, (directory, fragment)
+        bookmarks.add(fragment)
+assert {
+    "inside", "air", "on-air-note", "kit", "assembly", "features", "box", "retrofit", "guide", "install", "wifi", "board",
+    "restore", "numbers", "radio", "motorola", "connect", "first-call", "help", "update", "screen", "jp1",
+    "downloads", "join", "wechat", "group", "douyin", "reward",
+} <= bookmarks
+for fragment in re.findall(r'^    \["([\w-]+)", "', script, re.M):
+    assert fragment in bookmarks or fragment in home.ids, fragment
+html = "\n".join(markup for name, markup in documents.items() if name != "firmware/index.html")
 assert "Capacity Max Open Radio" in html and "树莓派" in html and "MMDVM 双工板" in html
 readme = Path("README.md").read_text()
+for url in re.findall(r"https://cao150702\.github\.io/DMR-Tier-III-Box/([^\s)]*)", readme):
+    parts = urlsplit(url)
+    page = pages[parts.path + "index.html"]
+    assert not parts.fragment or parts.fragment in page.ids, url
 for text in (html, readme):
     assert all(term in text for term in [
         "巨网 / 1", "网络标识填 1", "区域码长度", "地级区域标识填 1", "本地站点标识",
@@ -162,11 +191,11 @@ for text in (html, readme):
         "加入微信群", "微信赞赏", "cao150702", "MMDVM 盒子软件", "中继台改装", "SLR5300", "80020900", "组附着",
         "手台全双工语音", "手台入网鉴权", "GPS", "SSH", "Tailscale", "管理员权限",
     ])
-features = html.split('<details id="features">')[1].split('</details>')[0]
+features = documents["system/index.html"].split('<details id="features">')[1].split('</details>')[0]
 for term in ("手台全双工语音仍在开发", "手台入网鉴权还在测试", "手台可跨站收发短信", "调度台可以收发短信",
              "调度台可主动查询", "分级抢话"):
     assert term in features, term
 assert all(term in readme for term in ("已实现", "测试中", "开发中", "主动位置上拉", "调度短信收发"))
 sms = next(line for line in readme.splitlines() if line.startswith("| 短信与调度 |"))
 assert "手台跨站短信" in sms.split("|")[2]
-print("Guide links, images, public file list and support information checked")
+print("Public files, page links, bookmarks, board viewer and guide checked")

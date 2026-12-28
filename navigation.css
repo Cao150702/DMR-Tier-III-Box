@@ -1,0 +1,46 @@
+:root{--head:72px}
+.mast{position:sticky;top:0;z-index:12;color:#181c1f;background:#f7f7f4f5;border-bottom:1px solid #13223217;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px)}
+.mast-inner,#site-links,.mast a{display:flex;align-items:center}
+.mast-inner{width:min(87%,1280px);margin-inline:auto;min-height:calc(var(--head) - 1px);gap:24px}
+.mast a{min-height:44px;white-space:nowrap}
+.mast a:hover,.mast a[aria-current="page"]{color:#a43e14}
+.mast svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.brand{gap:10px;font:bold 22px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em}
+.brand img{display:block;margin-top:-3px}
+#site-links{flex:1;gap:clamp(22px,2.5vw,48px);font-size:15px;line-height:1.45;font-weight:510}
+#site-links a{padding:12px 0}
+#site-links a:first-child,.join-link{margin-left:auto}
+.join-link,.board-link{gap:6px;font-weight:550}
+.mast .cube{color:#c54a12;stroke-width:1.6}
+.mast .pocket,.menu-toggle{display:none}
+@media(max-width:1120px){
+  .mast-inner{width:90%}
+  #site-links{font-size:14px;gap:19px}
+  .brand{font-size:20px;gap:7px}
+}
+@media(max-width:925px){
+  :root{--head:62px}
+  .mast-inner{flex-wrap:wrap;gap:0 18px}
+  .brand{margin-right:auto;min-height:calc(var(--head) - 1px)}
+  .brand img{width:27px;height:auto}
+  .mast.ready .pocket{display:flex;font-size:14px}
+  .menu-toggle{display:grid;width:44px;height:44px;place-content:center;gap:6px;margin-right:-10px}
+  .menu-toggle i{display:block;width:22px;height:1.6px;background:currentColor;transition:transform .2s}
+  .mast.open i:first-child{transform:translateY(3.8px) rotate(45deg)}
+  .mast.open i+i{transform:translateY(-3.8px) rotate(-45deg)}
+  #site-links{flex:0 0 100%;gap:0 22px;flex-wrap:wrap}
+  #site-links a:first-child,.join-link{margin-left:0}
+  .mast:not(.ready){position:relative}
+  .mast.ready #site-links,.mast.ready #site-links .board-link{display:none}
+  .mast.open #site-links{position:absolute;inset:100% 0 auto;background:#f7f7f4;box-shadow:0 16px 28px #181c1f14;display:grid;grid-template-columns:1fr 1fr;padding:12px 5.5% 24px;border-block:1px solid #d6dbdc;font-size:16px;max-height:calc(100dvh - var(--head));overflow:auto}
+  .mast.open #site-links a{padding-block:13px}
+}
+@media(max-width:720px){
+  .mast-inner{width:89%}
+}
+@media(max-width:375px){
+  .mast-inner{gap:10px}
+  .brand{font-size:18px}
+  .mast.ready .pocket{font-size:13px;gap:4px}
+}
+@media print{.mast{display:none}}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f2">
+<title>手台写频 · DMR Tier III</title>
+<meta name="description" content="海能达 CPS 和摩托罗拉 RM 的集群写频教程，核对网络、站点、个人 ID 与话组，完成后进行试呼。">
+<meta property="og:title" content="手台写频 · DMR Tier III">
+<meta property="og:description" content="海能达 CPS 和摩托罗拉 RM 的集群写频教程，核对网络、站点、个人 ID 与话组，完成后进行试呼。">
+<meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/art/field-radio.webp">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../site.css?v=pages">
+<script type="module" src="../site.js?v=pages"></script>
+</head>
+<body>
+<a class="skip" href="#numbers">跳到正文</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="../" aria-label="DMR Tier III 首页"><img src="../mark.svg" alt="" width="32" height="28">DMR Tier III</a>
+    <a href="../board/" class="board-link pocket"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+    <button class="menu-toggle" type="button" aria-label="菜单" aria-controls="site-links" aria-expanded="false" hidden><i></i><i></i></button>
+    <nav id="site-links" aria-label="主导航">
+      <a href="../#topology">站点互联</a>
+      <a href="../system/">系统架构</a>
+      <a href="../board/" class="board-link"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+      <a href="../radio/" aria-current="page">手台写频</a>
+      <a href="../guide/">使用手册</a>
+      <a href="../downloads/">下载</a>
+      <a href="../downloads/#join" class="join-link">申请试用 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section id="numbers" aria-labelledby="numbers-heading">
+  <div class="radio-cover">
+    <img src="../art/field-radio.webp" width="1900" height="826" alt="" fetchpriority="high">
+    <div class="wrap">
+      <h1 id="numbers-heading">手台写频</h1>
+      <p>同一个话组，<span>海能达</span>和<span>摩托罗拉</span>填的组号可能不同。先在盒子管理页选好手台品牌。</p>
+      <div class="radio-brands">
+        <a href="#radio">海能达 CPS <svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a href="#motorola">摩托罗拉 RM <svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <details class="checklist wrap" id="parameters">
+    <summary>写频参数对照</summary>
+    <dl>
+      <dt>网络</dt><dd>以归属站管理页为准。已切到「巨网 / 1」的站，按所选品牌的参数填写。这里的网络类型和无线电覆盖距离无关。</dd>
+      <dt>站号和信道号</dt><dd>站号标识基站。信道号（LCN）对应频率计划中的收发频点。手台的接收频率要对准基站的发射频率。</dd>
+      <dt>个人 ID</dt><dd>每部手台用自己的号码，不能用呼号代替。</dd>
+      <dt>话组</dt><dd>单呼拨个人号。收听组呼要在手台上加入相应话组。异地的两部手台可使用各自基站的频率，跨站通话不要求两地同频。</dd>
+    </dl>
+  </details>
+</section>
+<section class="radio-manual wrap" aria-labelledby="programming">
+  <div class="radio-note">
+    <h2 id="programming">按品牌写频</h2>
+    <p>用户 ID、站号和频率要用本站提供的参数。使用别人的基站时，请站主提供对应品牌的写频表，不需要管理账号。</p>
+    <a class="quiet" href="../guide/#first-call">写好后试呼 <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </div>
+  <div class="chapters">
+    <details id="radio" data-keys="海能达写频 Hytera CPS-P3">
+      <summary>海能达 CPS 写频</summary>
+      <div>
+        <p>先读出并备份配置。以下菜单在「DMR 集群设置」下，具体数值请看盒子管理页。</p>
+        <dl>
+          <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
+          <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
+          <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，不分区时区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。
+            <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
+              <img src="../cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
+              <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成。</figcaption>
+            </figure>
+          </dd>
+          <dt>频率与扫描</dt><dd>频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。盒子升级不会改写手台，改完记得写回手台。只切网络时不用改频率和个人号。</dd>
+          <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
+        </dl>
+        <a href="../guide/#first-call">先试本站</a>　<a href="../guide/#connect">申请跨站联网</a>
+      </div>
+    </details>
+    <details id="motorola" data-keys="摩托写频 摩托罗拉写频 moto Motorola RM 写频 Capacity Max 信道计划">
+      <summary>摩托罗拉 RM 写频</summary>
+      <div>
+        <p>适用于已开通 Capacity Max 的手台。用 RM 的「安排任务 → 读取」保存原配置。盒子上若提供「摩托罗拉 · RM」，用其中换算好的值，别直接复制海能达的网络、位置区域和组号。</p>
+        <ol>
+          <li>在「Capacity Max 功能 → Capacity Max 系统」选择或新建系统。系统类型选 <b>Capacity Max Open Radio</b>，核对网络 ID、位置区域长度，并勾选「通话组订阅」。</li>
+          <li>打开「信道计划列表」，在灵活信道计划中填写本站物理信道 ID（LCN）。<b>中继器 Rx 填基站接收频率，Tx 填基站发射频率，不要对调。</b></li>
+          <li>点「Show Capacity Max Sites」配置 RF 站点，站点 ID 不是信道号。关联刚保存的计划，添加集群信道，启用专用控制信道，分配到区域。</li>
+          <li>核对本人 Radio ID 和话组，按序列号选中本机，验证通过后用「安排任务 → 写入」。等登记、入组成功。</li>
+        </ol>
+        <a href="../guide/#first-call">先试本站</a>　<a href="../guide/#connect">申请跨站联网</a>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="../">DMR Tier III</a>
+  <a href="../board/#layers">板卡装配</a>
+  <a href="../board/#jp1">JP1 定位</a>
+  <a href="../guide/">使用手册</a>
+  <a href="../downloads/#join">联系与试用</a>
+  <a href="https://github.com/Cao150702">BH3HOV ↗</a>
+</footer>
+</body>
+</html>
