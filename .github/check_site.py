@@ -12,6 +12,13 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 approved = {
+    "art/duplex-small.webp": "177e86a0e2f81de334d26193059175df4575ccac7ec5515d3cab39145245daf5",
+    "art/duplex.webp": "a1e4451e3a59a2a2260e5bb2601ed35515f5cb0c0d092e4a967815e06380ffe7",
+    "art/field-radio.webp": "8c773336743621f746371689ff2c325a7e1145e0efdec09c73243c738c78c862",
+    "art/pi-small.webp": "a4ad808af593f71ae3a0837c1ade091f3f99aee99d904acfa110688d41034e92",
+    "art/pi.webp": "db90f330b838d882722beeea8645422cf0b18eb2933dfdfe30d84d7f8a6c1a7a",
+    "board/jp1.png": "a71f6488380b07595243e2ad6d36d708146ae1736be25425511ed3d3bd53c3ac",
+    "board/three-0.180.0.js": "a2684b293eef4902d6898862953c948b109fd7793b5e0d413d706341fe3d8693",
     "reward.jpg": "c1f08876d8a59acc2cd4404e0cf1e2a4a95903a3c36a753b941ed9b70aff0f5e",
     "bh3hov.png": "ca41cd752f72888887be701c5a80b02d8355c63d39dafad0595a373e4b98ca68",
     "ridge.webp": "0effb680b4234420cabadfdc85551cdfb5fcdbd129973817e1f7a32b50b69839",
@@ -45,10 +52,12 @@ approved = {
 expected = set(approved) | {
     ".github/check_site.py", ".github/workflows/test.yml", ".nojekyll",
     ".github/refresh_group.py", "group.json",
+    "site.css", "site.js", "tour/tour.css", "tour/tour.js", "tour/diagram.js", "tour/diagram-art.js",
+    "board/index.html", "board/style.css", "board/main.js", "board/guide.js", "board/render.js", "board/hardware.js",
     "index.html", "firmware/index.html", "style.css", "mark.svg", "cps-huge.svg", "README.md",
 }
 files = set(subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")[:-1])
-assert files == expected, "Check release files before publishing"
+assert files == expected, f"Check release files before publishing: {sorted(files ^ expected)}"
 for name in files:
     file = Path(name)
     assert not file.is_symlink() and file.is_file()
@@ -58,9 +67,12 @@ for name in files:
     else:
         # The firmware page inlines the per-model theme manifest (ten models
         # x 24 palettes), so it outgrows the limit for the hand-written pages.
-        limit = 200000 if name == "firmware/index.html" else 40000
+        limit = {"firmware/index.html": 200000, "index.html": 60000}.get(name, 40000)
         assert len(raw) < limit and not re.search(
             r"tskey-\w+-[\w-]{10,}|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-zA-Z0-9]{15,}", raw.decode())
+        if name.endswith(".js"):
+            for dependency in re.findall(r"""^import .*? from ['"]([^'"]+)['"]""", raw.decode(), re.M):
+                assert dependency.startswith("./") and str(file.parent / dependency) in files, (name, dependency)
     if name.endswith(".svg"):
         ElementTree.fromstring(raw)
 
@@ -93,7 +105,10 @@ html = Path("index.html").read_text()
 site.feed(html)
 firmware = Site()
 firmware.feed(Path("firmware/index.html").read_text())
-pages = {"index.html": site, "firmware/index.html": firmware}
+board = Site()
+board_html = Path("board/index.html").read_text()
+board.feed(board_html)
+pages = {"index.html": site, "firmware/index.html": firmware, "board/index.html": board}
 for page, document in pages.items():
     for url in document.urls:
         parts = urlsplit(url)
@@ -109,7 +124,7 @@ for page, document in pages.items():
         if parts.fragment:
             assert target in pages and parts.fragment in pages[target].ids, (page, url)
 assert "firmware/" in site.urls
-radio = html.split('<details id="radio">')[1].split('</details>')[0]
+radio = html.split('<details id="radio"')[1].split('</details>')[0]
 assert '<img src="cps-huge.svg"' in radio and "](cps-huge.svg)" in Path("README.md").read_text()
 diagram = ElementTree.parse("cps-huge.svg")
 assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][:15] == [
@@ -118,22 +133,34 @@ assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][
 ]
 assert all(name.removeprefix("firmware/") in firmware.urls
            for name in approved if name.startswith("firmware/previews/"))
-assert {"features", "box", "retrofit", "install", "board", "radio", "join"} <= site.ids
-assert {"#box", "#retrofit", "#group", "#reward", "reward.jpg", "#douyin", "douyin.jpg", "#install", "#join", "bh3hov.png", "ridge.webp",
-        "https://github.com/Cao150702"} <= site.urls
-for text in (html, Path("README.md").read_text()):
-    assert all(term not in text for term in ("树莓派", "双工板"))
+assert {
+    "features", "box", "retrofit", "install", "board", "radio", "join", "group", "topology",
+    "radio-group", "radio-reply", "radio-desk", "radio-roam", "inside", "guide", "motorola", "downloads",
+} <= site.ids
+assert {
+    "#box", "#retrofit", "#group", "#reward", "reward.jpg", "#douyin", "douyin.jpg", "#install", "#join",
+    "bh3hov.png", "https://github.com/Cao150702", "board/#jp1", "board/jp1.png", "#motorola", "#radio",
+    "site.js", "tour/tour.js", "art/duplex.webp", "art/pi.webp", "art/field-radio.webp",
+} <= site.urls
+assert "radio-local" not in site.ids and "单站通话" not in html
+assert {"../", "../#guide", "main.js", "jp1.png"} <= board.urls
+assert "The MIT License" in board_html and "three.js authors" in board_html
+assert 'fetch("group.json", {cache: "no-store"})' in Path("site.js").read_text()
+assert "Capacity Max Open Radio" in html and "树莓派" in html and "MMDVM 双工板" in html
+readme = Path("README.md").read_text()
+for text in (html, readme):
     assert all(term in text for term in [
         "巨网 / 1", "网络标识填 1", "区域码长度", "地级区域标识填 1", "本地站点标识",
         "https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2",
         "BH3HOV", "https://github.com/Cao150702", "bh3hov.png",
-        "加入微信群", "微信赞赏", "cao150702", "MMDVM 盒子软件", "数字热点盒子", "中继台改装", "SLR5300", "80020900", "组附着",
-        "手台全双工语音", "手台跨站短信", "手台入网鉴权", "调度短信收发",
-        "GPS 定位", "主动位置上拉", "测试中", "开发中", "已实现", "SSH", "Tailscale", "管理员权限",
+        "加入微信群", "微信赞赏", "cao150702", "MMDVM 盒子软件", "中继台改装", "SLR5300", "80020900", "组附着",
+        "手台全双工语音", "手台入网鉴权", "GPS", "SSH", "Tailscale", "管理员权限",
     ])
-for status, capability in [("next", "手台全双工语音"), ("trial", "手台入网鉴权"),
-                           ("yes", "手台跨站短信"), ("yes", "主动位置上拉")]:
-    assert re.search(fr'<li class="state {status}">[^\n]*?{capability}</li>', html)
-sms = next(line for line in Path("README.md").read_text().splitlines() if line.startswith("| 短信与调度 |"))
+features = html.split('<details id="features">')[1].split('</details>')[0]
+for term in ("手台全双工语音仍在开发", "手台入网鉴权还在测试", "手台可跨站收发短信", "调度台可以收发短信",
+             "调度台可主动查询", "分级抢话"):
+    assert term in features, term
+assert all(term in readme for term in ("已实现", "测试中", "开发中", "主动位置上拉", "调度短信收发"))
+sms = next(line for line in readme.splitlines() if line.startswith("| 短信与调度 |"))
 assert "手台跨站短信" in sms.split("|")[2]
 print("Guide links, images, public file list and support information checked")
