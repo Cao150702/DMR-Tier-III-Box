@@ -3,131 +3,423 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#091727">
-<title>DMR Tier III · MMDVM 盒子软件与中继台改装</title>
-<meta name="description" content="给你现有的双工 MMDVM 数字热点盒子装上我们的软件，低成本搭建 DMR 集群基站。了解软件试用与 SLR5300 改装。">
-<meta property="og:title" content="把 MMDVM 盒子变成 DMR 集群基站">
-<meta property="og:description" content="MMDVM 盒子软件试用 · SLR5300 改装案例">
+<meta name="theme-color" content="#f5f5f2">
+<title>DMR Tier III · 集群基站软件</title>
+<meta name="description" content="DMR Tier III 集群基站软件。查询 MMDVM 双工板支持情况，查看站点拓扑、基站结构、安装步骤和海能达、摩托罗拉手台写频说明。">
+<meta property="og:title" content="DMR Tier III · 集群基站软件">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:description" content="MMDVM 双工热点与 SLR5300 中继台改装、手台写频和跨站通话。">
 <meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/ridge.webp">
-<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="tour/tour.css">
+<script type="module" src="site.js"></script>
+<script type="module" src="tour/tour.js"></script>
 </head>
 <body>
-<main>
-<section class="hero" aria-labelledby="title">
-  <div class="scene"><img src="ridge.webp" alt="" width="1860" height="846" fetchpriority="high"></div>
-  <header class="wrap">
-    <a class="brand" href="./" aria-label="DMR Tier III 首页"><img src="mark.svg?v=2" alt="" width="38" height="34">DMR Tier III</a>
-    <nav aria-label="主导航">
-      <a href="firmware/">屏幕固件</a>
-      <a href="#install">安装指南</a>
-      <a class="external" href="https://github.com/Cao150702" aria-label="BH3HOV 的 GitHub 主页">GitHub<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+<a class="skip" href="#guide">跳到使用手册</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#story" aria-label="DMR Tier III 首页"><img src="mark.svg" alt="" width="32" height="28">DMR Tier III</a>
+    <button class="menu-toggle" type="button" aria-label="菜单" aria-controls="site-links" aria-expanded="false" hidden><i></i><i></i></button>
+    <nav id="site-links" aria-label="主导航">
+      <a href="#topology">站点互联</a><a href="#inside">系统架构</a><a href="#kit">适配设备</a>
+      <a href="#air">空中接口</a><a href="#guide">使用手册</a><a href="#downloads">下载</a>
     </nav>
-  </header>
-  <div class="wrap headline">
-    <h1 id="title">把 <span>MMDVM</span> 盒子<br>变成集群基站</h1>
-    <p class="lead">手里的双工数字热点盒子只要型号兼容，<br>装上我们的软件就能搭建 DMR 集群站。</p>
-    <div class="actions">
-      <a class="button" href="#box">软件试用<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      <a class="manual" href="#retrofit">中继台改装<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 15l7-6.5"/></svg></a>
+    <a class="join-link" href="#join">申请试用 <svg aria-hidden="true"><use href="#go"/></svg></a>
+  </div>
+</header>
+<main>
+<section id="story" aria-labelledby="title">
+  <div class="wrap front">
+    <div class="product-copy">
+      <h1 id="title">集群基站软件</h1>
+      <p>用树莓派和一块兼容的 <span>MMDVM 双工板</span>搭建基站。接入核心网后，你就能用手台和外地的组员通话。</p>
+      <div class="hero-links">
+        <a class="primary" href="#install">安装指南 <svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a class="quiet" href="#numbers">手台写频 <svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </div>
+    <figure class="device">
+      <div class="assembly" id="assembly">
+        <div class="projection">
+          <img class="pi" width="1680" height="1100" src="art/pi.webp" alt="树莓派 Zero 2 W">
+          <div class="rf">
+            <img width="1680" height="1100" src="art/duplex.webp" fetchpriority="high" alt="BH3BBU 双工射频板">
+            <svg class="locator" aria-hidden="true" viewBox="0 0 1680 1100"><g transform="translate(1034.4 431.6) rotate(-15.8)">
+    <rect x="-43" y="-22" width="86" height="44" rx="12" stroke="#11263b" stroke-width="12"/>
+    <rect x="-43" y="-22" width="86" height="44" rx="12" stroke="#ffab55" stroke-width="7"/>
+  </g></svg>
+          </div>
+          <svg viewBox="0 0 1680 1100" class="pin-lines" aria-hidden="true"><path d="M203 560L424 1080"/><path d="M1448 207L1669 727"/><path d="M232 893L453 1413"/><path d="M1477 540L1698 1060"/></svg>
+        </div>
+        <span class="part-name rf-label" aria-hidden="true">BH3BBU 双工板</span>
+        <span class="part-name pi-label" aria-hidden="true">树莓派 Zero 2 W</span>
+      </div>
+      <figcaption>
+        <button class="expand-model" type="button" aria-controls="assembly" aria-expanded="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <span>展开板卡</span>
+        </button>
+        <a href="board/#jp1"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.3"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>在 3D 模型中找 JP1</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section id="topology" class="lesson" aria-labelledby="map-heading">
+  <div class="wrap">
+    <div class="lab" data-example="group">
+      <svg aria-hidden="true" focusable="false" width="0" height="0" class="lab-shapes"><defs><linearGradient id="dm-steel" x2="0" y2="1"><stop stop-color="#e1f2ff"/><stop offset="1" stop-color="#86a8bf"/></linearGradient><linearGradient id="dm-front" x2=".9" y2=".3"><stop stop-color="#5c778a"/><stop offset=".18" stop-color="#344d62"/><stop offset=".88" stop-color="#1b3042"/><stop offset="1" stop-color="#496476"/></linearGradient><linearGradient id="dm-sky" x2="0" y2="1"><stop stop-color="#0c1c2c"/><stop offset=".73" stop-color="#122d40"/><stop offset="1" stop-color="#0c1e2f"/></linearGradient><radialGradient id="dm-field"><stop stop-color="#44c4c3" stop-opacity=".23"/><stop offset=".95" stop-color="#3b99ae" stop-opacity=".07"/><stop offset="1" stop-color="#40d5bc" stop-opacity=".12"/></radialGradient><pattern id="dm-dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#96cfe8" opacity=".19"/></pattern><g id="dm-handset" stroke="none"><rect x="-13.5" y="-43" width="4.8" height="23.5" rx="2" fill="#526a80" stroke="#a2b8ca" stroke-width=".85"/><rect x="-13" y="-31" width="4" height="8" fill="#192d40"/><path stroke="#152736" stroke-width="2" d="M-13 -23h3m-3-4h3"/><rect x="0" y="-27" width="6" height="7" rx="1" fill="#e07d31"/><rect x="8" y="-28" width="7" height="8" rx="1.6" fill="#31485a" stroke="#8fa6b6" stroke-width=".85"/><rect x="-17" y="-22" width="34" height="60" rx="5" fill="url(#dm-front)" stroke="#9eb4c7" stroke-width="1.25"/><rect x="-19.3" y="-12" width="3" height="13" rx="1.3" fill="#ff923f"/><rect x="-19" y="4" width="2.6" height="7" rx=".8" fill="#a6b4c0"/><rect x="-14" y="-19" width="28" height="54" rx="3.2" fill="#132638"/><path d="M-9 -15h18m-18 3h18m-18 3h18" stroke="#51697c" stroke-width="1.5"/><rect x="-11.5" y="-5" width="23" height="13" rx="1.2" fill="#a8f2e2"/><g stroke="#165055" stroke-width="1.1"><path d="M-8 2v2m3-4v4m3-6v6m4-5h6m-6 3h4"/></g><circle cy="12.3" r="2.5" fill="#7192a3"/><path d="M-10 12h4" stroke="#66e9b2" stroke-width="2"/><path d="M6 12h4" stroke="#ff755f" stroke-width="2"/><g fill="#728da1"><rect x="-11" y="16" width="6" height="3" rx=".9"/><rect x="-3" y="16" width="6" height="3" rx=".9"/><rect x="5" y="16" width="6" height="3" rx=".9"/><rect x="-11" y="20.6" width="6" height="3" rx=".9"/><rect x="-3" y="20.6" width="6" height="3" rx=".9"/><rect x="5" y="20.6" width="6" height="3" rx=".9"/><rect x="-11" y="25.2" width="6" height="3" rx=".9"/><rect x="-3" y="25.2" width="6" height="3" rx=".9"/><rect x="5" y="25.2" width="6" height="3" rx=".9"/><rect x="-11" y="29.799999999999997" width="6" height="3" rx=".9"/><rect x="-3" y="29.799999999999997" width="6" height="3" rx=".9"/><rect x="5" y="29.799999999999997" width="6" height="3" rx=".9"/></g></g><g id="dm-site"><ellipse cy="35" rx="32" ry="5.5" fill="#04131e" opacity=".68"/><path d="M-24 32l7 -4h41l-6 5h-42Z" fill="#d4e2ed"/><path d="M-24 32h42v4h-42Z" fill="#658196"/><path d="M18 32l6-4v4l-6 4Z" fill="#26485f"/><g fill="none" stroke-linejoin="round"><path d="M-16 31L0-31 16 31M0-32v62" stroke="#c5daea" stroke-width="2.6"/><path d="M-14 28L8 6H-8L5-9H-5L2-20M14 28L-8 6 8 6-5-9H5L-2-20M-12 20h24" stroke="#85a8c0" stroke-width="1.5"/><path d="M-7-5H7M-12 13H12" stroke="#ff9053" stroke-width="2.8"/><path d="M-12-28Q-21-19-12-10M-18-34Q-33-19-18-4M12-28Q21-19 12-10M18-34Q33-19 18-4" stroke="currentColor" stroke-width="2.3"/></g><circle cy="-28" r="5.1" fill="currentColor" opacity=".22"/><circle cy="-28" r="2.8" fill="currentColor"/></g><g id="dm-core"><ellipse cy="29" rx="35" ry="6" fill="#091627" opacity=".8"/><g transform="translate(0 -13)"><path d="M-29 -4l11 -8h48L20 -4Z" fill="#e2f1fa"/><path d="M20 -4l10 -8V1L20 9Z" fill="#54778e"/><rect x="-29" y="-4" width="49" height="13" rx="2.4" fill="url(#dm-steel)"/><rect x="-25.5" y="-.8" width="42" height="6.5" rx="1.6" fill="#19344a"/><path d="M-22 1v3m3-3v3m3-3v3m3-3v3m3-3v3m3-3v3" stroke="#7394a9" stroke-width="1.3"/><circle cx="11" cy="2.5" r="1.6" fill="#63f6ca"/><circle cx="6" cy="2.5" r="1" fill="#9fdbeb"/></g><g transform="translate(0 2)"><path d="M-29 -4l11 -8h48L20 -4Z" fill="#e2f1fa"/><path d="M20 -4l10 -8V1L20 9Z" fill="#54778e"/><rect x="-29" y="-4" width="49" height="13" rx="2.4" fill="url(#dm-steel)"/><rect x="-25.5" y="-.8" width="42" height="6.5" rx="1.6" fill="#19344a"/><path d="M-22 1v3m3-3v3m3-3v3m3-3v3m3-3v3m3-3v3" stroke="#7394a9" stroke-width="1.3"/><circle cx="11" cy="2.5" r="1.6" fill="#63f6ca"/><circle cx="6" cy="2.5" r="1" fill="#9fdbeb"/></g><g transform="translate(0 17)"><path d="M-29 -4l11 -8h48L20 -4Z" fill="#e2f1fa"/><path d="M20 -4l10 -8V1L20 9Z" fill="#54778e"/><rect x="-29" y="-4" width="49" height="13" rx="2.4" fill="url(#dm-steel)"/><rect x="-25.5" y="-.8" width="42" height="6.5" rx="1.6" fill="#19344a"/><path d="M-22 1v3m3-3v3m3-3v3m3-3v3m3-3v3m3-3v3" stroke="#7394a9" stroke-width="1.3"/><circle cx="11" cy="2.5" r="1.6" fill="#63f6ca"/><circle cx="6" cy="2.5" r="1" fill="#9fdbeb"/></g></g><g id="dm-desk"><path d="M-5 14h10l2 10h-14Z" fill="#7390a1"/><rect x="-16" y="23" width="32" height="3.5" rx="1.7" fill="#c3d9e9"/><rect x="-34" y="-25" width="68" height="42" rx="3" fill="url(#dm-steel)"/><rect x="-31.5" y="-22" width="63" height="35" rx="1" fill="#19354b"/><g transform="translate(0 -5)" stroke="#74ead5" stroke-width="2.5"><path d="M-20 -2.5v5"/><path d="M-16 -5.5v11"/><path d="M-12 -8v16"/><path d="M-8 -4v8"/><path d="M-4 -6v12"/><path d="M0 -11.5v23"/><path d="M4 -7.5v15"/><path d="M8 -5v10"/><path d="M12 -9.5v19"/><path d="M16 -4v8"/><path d="M20 -2v4"/></g></g></defs></svg>
+      <div class="lab-heading">
+        <h2 id="map-heading">站点互联</h2>
+        <div class="lab-options" role="group" aria-label="通话场景" hidden>
+          <button type="button" id="radio-group" data-mode="group" data-find="站点拓扑 跨站通话 同组 退出话组 退组 上行 下行" aria-pressed="true">跨站组呼</button>
+          <button type="button" id="radio-desk" data-mode="desk" data-find="网页呼叫 调度席 群呼" aria-pressed="false">网页调度</button>
+          <button type="button" id="radio-roam" data-mode="roam" data-find="临站漫游 邻站广播 移动台 覆盖 重新选站 搜站" aria-pressed="false">邻站漫游</button>
+        </div>
+      </div>
+      <div class="lab-figure-area">
+        <div class="lab-window">
+          <svg class="lab-map" role="img" viewBox="0 0 760 448" aria-label="甲和乙选了同一话组。甲在 A 站发话，核心网把话音转给 B 站。乙用 B 站的频率就能听见。"><g class="lab-fixed"><rect width="760" height="448" fill="url(#dm-sky)"/><rect width="760" height="448" fill="url(#dm-dots)"/><g transform="scale(0.76 1.12)"><path fill="#29475e" opacity=".61" d="M0 290L96 336 156 315 242 345 332 319 380 337 436 312 548 349 633 308 649 312 696 295 722 304 788 285 900 323 966 265 1000 278V400H0Z"/><path fill="#1b384e" d="M0 335L120 312 294 371 460 339 515 358 627 323 751 355 914 309 1000 330V400H0Z"/><path fill="#10283c" d="M0 337Q140 384 246 363T526 374Q718 307 819 362T1000 339V400H0Z"/><g transform="translate(0 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(22 370)"><rect width="19" height="30" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(44 373)"><rect width="19" height="27" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(66 376)"><rect width="19" height="24" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(88 379)"><rect width="19" height="21" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(110 382)"><rect width="19" height="18" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(132 385)"><rect width="19" height="15" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(154 388)"><rect width="19" height="12" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(176 391)"><rect width="19" height="9" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(198 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(220 370)"><rect width="19" height="30" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(242 373)"><rect width="19" height="27" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(264 376)"><rect width="19" height="24" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(286 379)"><rect width="19" height="21" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(308 382)"><rect width="19" height="18" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(330 385)"><rect width="19" height="15" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(352 388)"><rect width="19" height="12" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(374 391)"><rect width="19" height="9" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(396 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(418 370)"><rect width="19" height="30" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(440 373)"><rect width="19" height="27" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(462 376)"><rect width="19" height="24" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(484 379)"><rect width="19" height="21" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(506 382)"><rect width="19" height="18" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(528 385)"><rect width="19" height="15" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(550 388)"><rect width="19" height="12" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(572 391)"><rect width="19" height="9" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(594 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(616 370)"><rect width="19" height="30" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(638 373)"><rect width="19" height="27" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(660 376)"><rect width="19" height="24" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(682 379)"><rect width="19" height="21" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(704 382)"><rect width="19" height="18" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(726 385)"><rect width="19" height="15" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(748 388)"><rect width="19" height="12" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(770 391)"><rect width="19" height="9" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(792 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(814 370)"><rect width="19" height="30" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(836 373)"><rect width="19" height="27" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(858 376)"><rect width="19" height="24" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(880 379)"><rect width="19" height="21" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(902 382)"><rect width="19" height="18" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(924 385)"><rect width="19" height="15" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g><g transform="translate(946 388)"><rect width="19" height="12" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(968 391)"><rect width="19" height="9" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".12" stroke-width="1.3"/></g><g transform="translate(990 394)"><rect width="19" height="6" fill="#0b2032"/><path d="M5 5h2m4 0h2" stroke="#f6b579" opacity=".6" stroke-width="1.3"/></g></g><path d="M138.32 282.542L138.32 191.572" fill="none" stroke="#ffad71" stroke-width="1.75" opacity=".8" /><path d="M-8 -4.5L0 0 -8 4.5" transform="translate(138.32 191.572) rotate(-90)" fill="none" stroke="#ffad71" stroke-width="2.3"/><text x="104.32" y="242.057" text-anchor="middle" font-size="15" font-weight="600" fill="#ffad71">上行</text><path d="M186.7 137.536L332.62 137.536" fill="none" stroke="#72dfcf" stroke-width="1.75" opacity=".8" /><path d="M-8 -4.5L0 0 -8 4.5" transform="translate(332.62 137.536) rotate(0)" fill="none" stroke="#72dfcf" stroke-width="2.3"/><path d="M428.38 137.536L574.3 137.536" fill="none" stroke="#72dfcf" stroke-width="1.75" opacity=".8" /><path d="M-8 -4.5L0 0 -8 4.5" transform="translate(574.3 137.536) rotate(0)" fill="none" stroke="#72dfcf" stroke-width="2.3"/><path d="M621.68 193.682L621.68 284.652" fill="none" stroke="#ffad71" stroke-width="1.75" opacity=".8" /><path d="M-8 -4.5L0 0 -8 4.5" transform="translate(621.68 284.652) rotate(90)" fill="none" stroke="#ffad71" stroke-width="2.3"/><text x="655.68" y="244.167" text-anchor="middle" font-size="15" font-weight="600" fill="#ffad71">下行</text><use href="#dm-handset" color="#ffad71" transform="translate(138.32 338.688) scale(1.109)"/><text x="138.32" y="402.068" text-anchor="middle" font-size="17" font-weight="600" fill="#ffad71">甲 · 发话</text><use href="#dm-handset" color="#ffad71" transform="translate(621.68 338.688) scale(1.109)"/><text x="621.68" y="402.068" text-anchor="middle" font-size="17" font-weight="600" fill="#72dfcf">乙 · 收听</text><ellipse cx="138.32" cy="137.536" rx="54" ry="54" fill="url(#dm-field)" opacity=".55"/><use href="#dm-site" color="#ffad71" transform="translate(138.32 137.536) scale(1.109)"/><text x="138.32" y="81.156" text-anchor="middle" font-size="17" font-weight="600" fill="#e8f3fc">A 站</text><ellipse cx="621.6800000000001" cy="137.536" rx="54" ry="54" fill="url(#dm-field)" opacity=".55"/><use href="#dm-site" color="#ffad71" transform="translate(621.68 137.536) scale(1.109)"/><text x="621.68" y="81.156" text-anchor="middle" font-size="17" font-weight="600" fill="#e8f3fc">B 站</text><use href="#dm-core" color="#ffad71" transform="translate(380 137.536) scale(1.109)"/><text x="380" y="81.156" text-anchor="middle" font-size="17" font-weight="600" fill="#e8f3fc">核心网</text></g><g class="lab-motion"><path d="M138.32 282.542L138.32 191.572" class="dm-signal" pathLength="100" stroke="#ffad71" stroke-width="4" opacity="0" fill="none" style="--offset:0s"/><path d="M186.7 137.536L332.62 137.536" class="dm-signal" pathLength="100" stroke="#72dfcf" stroke-width="4" opacity="0" fill="none" style="--offset:0.46s"/><path d="M428.38 137.536L574.3 137.536" class="dm-signal" pathLength="100" stroke="#72dfcf" stroke-width="4" opacity="0" fill="none" style="--offset:0.92s"/><path d="M621.68 193.682L621.68 284.652" class="dm-signal" pathLength="100" stroke="#ffad71" stroke-width="4" opacity="0" fill="none" style="--offset:1.38s"/><g transform="translate(181.59 333.141) scale(1.109 1.109)" stroke="#ffad71" stroke-width="2.7" fill="none" data-device="alpha" data-wave="send" style="--offset:0s"><path d="M-10 -5Q-5 0 -10 5"/><path d="M-4 -11Q6 0 -4 11"/><path d="M2 -17Q17 0 2 17"/></g><g transform="translate(578.41 333.141) scale(-1.109 1.109)" stroke="#72dfcf" stroke-width="2.7" fill="none" data-device="bravo" data-wave="receive" style="--offset:1.84s"><path d="M-10 -5Q-5 0 -10 5"/><path d="M-4 -11Q6 0 -4 11"/><path d="M2 -17Q17 0 2 17"/></g></g></svg>
+        </div>
+        <div class="lab-legend"><span>无线电</span><span>网络</span><small>示意图</small></div>
+      </div>
+      <div class="lab-notes">
+        <div class="lab-live" role="status" aria-atomic="true">
+          <h3>甲正在发话</h3>
+          <p>甲和乙选了同一话组。甲在 A 站发话，核心网把话音转给 B 站。乙用 B 站的频率就能听见。</p>
+        </div>
+        <div class="lab-actions" hidden>
+          <button type="button" id="radio-reply" hidden>换乙发话</button>
+          <button type="button" class="lab-trial" hidden>让乙退组</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-<section id="kit" class="kit" aria-label="MMDVM 盒子软件与中继台改装">
+<section id="inside" class="lesson" aria-labelledby="inside-heading">
   <div class="wrap">
-    <article id="box">
-      <svg viewBox="0 0 126 83" aria-hidden="true">
-        <g stroke-width="1.7">
-          <path fill="#e7eaf0" d="M10 36v15l63 25 43-24V36L53 13Z"/>
-          <path fill="#fcfdfe" d="m10 36 43-23 63 23-43 25Z"/>
-          <path d="M73 61v15m3-8 37-21m-94-2 42 16" stroke-dasharray="1.5 4" stroke-width="2.7"/>
-          <path d="M15 49v-7m54 21v8m41-25v-5" stroke-width="3"/>
-          <path fill="#fcfdfe" d="m10 28 43-23 63 23v7L73 59 10 34Z"/>
-          <path d="M10 28 73 52l43-24M73 52v7"/>
-          <path d="M27 29 66 44M59 11l35 13" stroke-dasharray="1 4" stroke-width="3.7"/>
-          <path d="m35 22 12-7 16 6-12 7zm24 9 12-7 15 6-12 7z" fill="#ff8245"/>
-          <path d="m83 61 9-5v6l-9 5zm16-9 9-5v6l-9 5z" fill="#fff"/>
-        </g>
-      </svg>
-      <div>
-        <h2>MMDVM 盒子软件</h2>
-        <p>已有双工 MMDVM 数字热点盒子？发张照片确认型号，我们提供软件，帮你装好固件。单站可离线使用，也能申请跨站联网。</p>
-        <a class="textlink" href="#join">申请试用 <span aria-hidden="true">↓</span></a>
-      </div>
-    </article>
-    <article id="retrofit">
-      <svg viewBox="0 0 126 83" aria-hidden="true">
-        <g stroke-width="1.65">
-          <path d="M4 37 44 10l77 18v16L85 74 4 53Z" fill="#fafbfd"/>
-          <path d="M4 37 85 58l36-30m-36 30v16" fill="none"/>
-          <path d="M4 37 85 58v16L4 53Z" fill="#e6eaf1"/>
-          <path d="m12 42 12 3m-12 1 12 3m-12 1 12 3m42 3 12 3m-12 1 12 3m-12 1 12 3M9 39v15m71 4v14"/>
-          <path stroke-width="3" stroke-dasharray=".1 5" stroke="#e3541a" d="m34 53 23 6"/>
-          <path d="m93 54 20-17m-20 21 20-17" stroke-dasharray="2 2"/>
-          <path d="M42 18 28 28m20-9L34 29m20-9L40 30m20-9L46 31m20-8L52 33" stroke="#687487" stroke-width="1.25"/>
-        </g>
-      </svg>
-      <div>
-        <h2>中继台改装</h2>
-        <p>我们把一台普通中继台（摩托罗拉 <b>SLR5300</b>）改装成了 DMR 集群基站。</p>
-        <a class="textlink" href="#join">咨询改装 <span aria-hidden="true">↓</span></a>
-      </div>
-    </article>
+    <div class="parts-head">
+      <h2 id="inside-heading">系统架构</h2>
+      <p>图中的双工射频板和树莓派装在同一台盒子里。</p>
+    </div>
+    <div class="lab-stack">
+      <ol class="lab-plates" aria-label="手台、基站和核心网">
+        <li>
+          <div class="lab-part"><svg viewBox="0 0 240 130" aria-hidden="true" class="lab-figure" stroke="none"><path d="M14 94L101 65 225 93 139 124Z" fill="#c4d9e2" opacity=".5"/><path d="M14 88L101 59 225 87 139 118Z" fill="#e7f2f8" stroke="#bbd6e3" stroke-width="1.4"/><path d="M14 88v5l125 31 86-31v-6l-86 31Z" fill="#b0cddc"/><path d="M139 118v6l86-31v-6Z" fill="#89b0c4"/><g transform="translate(115 57) scale(1.22)"><use href="#dm-handset"/></g><g stroke="#da703a" stroke-width="2.4" fill="none"><path d="M137 44q10 10 0 20m8-27q18 17 0 34m8-41q26 24 0 48"/></g></svg></div>
+          <div class="lab-label"><span>终端</span><h3>手台</h3></div>
+          <p>手台开机后在附近的基站登记。按下 PTT 时，它向这座站申请发话。</p>
+        </li>
+        <li class="lab-box-part">
+          <div class="lab-part"><img class="lab-card" loading="lazy" width="560" height="384" src="art/duplex-small.webp" alt="BH3BBU 双工射频板"></div>
+          <div class="lab-label"><span>盒子上层</span><h3>双工射频板</h3></div>
+          <p>射频板把天线收到的信号解调后交给树莓派。向手台发射时，也要经过这块板。</p>
+        </li>
+        <li class="lab-box-part">
+          <div class="lab-part"><img class="lab-card" loading="lazy" width="560" height="384" src="art/pi-small.webp" alt="树莓派 Zero 2 W"></div>
+          <div class="lab-label"><span>盒子下层</span><h3>树莓派</h3></div>
+          <p>树莓派上的站控软件分配通话时隙。跨站时，语音网关把话音送往核心网。</p>
+        </li>
+        <li class="lab-remote-part">
+          <div class="lab-part"><svg viewBox="0 0 240 130" aria-hidden="true" class="lab-figure" stroke="none"><path d="M14 94L101 65 225 93 139 124Z" fill="#c4d9e2" opacity=".5"/><path d="M14 88L101 59 225 87 139 118Z" fill="#e7f2f8" stroke="#bbd6e3" stroke-width="1.4"/><path d="M14 88v5l125 31 86-31v-6l-86 31Z" fill="#b0cddc"/><path d="M139 118v6l86-31v-6Z" fill="#89b0c4"/><g color="#1e9384"><path d="M72 67L120 78 172 57" stroke="#199782" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><use href="#dm-core" transform="translate(83 51) scale(1.38)"/><use href="#dm-site" transform="translate(163 54) scale(.78)"/></g></svg></div>
+          <div class="lab-label"><span>联网服务</span><h3>核心网</h3></div>
+          <p>核心网查找其他组员所在的基站，把话音转过去。当地基站再发给手台。</p>
+        </li>
+      </ol>
+    </div>
+    <div class="lab-more">
+      <details>
+        <summary>站内软件和固件</summary>
+        <dl>
+          <div><dt>MCU 固件</dt><dd>控制射频板按时隙收发，处理空口信令和话音。</dd></div>
+          <div><dt>MMDVMHost</dt><dd>通过串口在射频板和树莓派之间传递数据。</dd></div>
+          <div><dt>DMRTC 站控</dt><dd>处理手台登记、组附着和呼叫，给本站的通话分配时隙。</dd></div>
+          <div><dt>语音网关</dt><dd>负责本站与核心网之间的话音传输。</dd></div>
+          <div><dt>站点代理和管理页</dt><dd>机主用浏览器配置盒子。站点代理负责提交申请、上报状态。</dd></div>
+        </dl>
+      </details>
+      <details>
+        <summary>管理页显示在线，手台却收不到组呼</summary>
+        <p>先在管理页确认手台已登记并加入话组。跨站时，两边的「跨站语音」都要显示已认证。Tailscale 在线只表示维护通道可用。<a href="#silent">排查通话故障</a></p>
+      </details>
+    </div>
   </div>
 </section>
-<section id="features" class="wrap progress" aria-labelledby="feature-title">
-  <div class="legend">
-    <h2 id="feature-title">功能一览</h2>
-    <p><span class="state yes">已实现</span><span class="state trial">测试中</span><span class="state next">开发中</span></p>
+<section id="kit" class="lesson" aria-labelledby="compatibility">
+  <div class="wrap specs">
+    <div class="spec-intro" id="which">
+      <h2 id="compatibility">适配设备</h2>
+      <p>申请试用前，请拍下双工板的正反面，照片里要能看清板号。</p>
+      <a class="quiet" href="#join">联系 BH3HOV <svg aria-hidden="true"><use href="#go"/></svg></a>
+    </div>
+    <div class="spec-body">
+      <article id="box">
+        <h3 id="hotspot">MMDVM 双工热点</h3>
+        <p>目前只支持部分双工板，不能靠天线数量判断。图里这块蓝板的丝印是 BH3BBU，版本号为 YH20210226V2.2.2。</p>
+        <a href="board/#check">核对板型</a>
+      </article>
+      <article id="retrofit">
+        <h3>摩托罗拉 SLR5300</h3>
+        <p>这款中继台要用专用基带板接入站控。接线和固件都跟热点盒子不同，不能混刷。</p>
+        <a href="#join">咨询改装</a>
+      </article>
+      <article>
+        <h3>集群手台</h3>
+        <p>手台要支持 DMR Tier III。附近已有基站的话，可以问站主能否接入。拿到个人 ID 和写频参数，就不用自己搭站了。</p>
+        <a href="#numbers">按品牌写频</a>
+      </article>
+      <details id="features">
+        <summary id="feature-title">功能清单</summary>
+        <dl>
+          <dt>语音</dt><dd>单呼、组呼、跨站组呼、分级抢话。手台全双工语音仍在开发。</dd>
+          <dt>短信与调度</dt><dd>手台可跨站收发短信。调度台可以收发短信、发起语音呼叫和点名。</dd>
+          <dt>GPS</dt><dd>支持定位的手台可随话或定时上报位置。调度台可主动查询，在地图上查看轨迹。</dd>
+          <dt>管理</dt><dd>手台登记、组附着、终端和话组管理、调度权限。手台入网鉴权还在测试，需手台支持。</dd>
+        </dl>
+      </details>
+    </div>
   </div>
-  <div class="capabilities">
-    <section>
-      <h3>语音通话</h3>
-      <ul>
-        <li class="state yes"><span class="sr">已实现</span>单呼与组呼</li>
-        <li class="state yes"><span class="sr">已实现</span>跨站组呼</li>
-        <li class="state yes"><span class="sr">已实现</span>分级抢话</li>
-        <li class="state next"><span class="sr">开发中</span>手台全双工语音</li>
-      </ul>
-    </section>
-    <section>
-      <h3>短信与调度</h3>
-      <ul>
-        <li class="state yes"><span class="sr">已实现</span>手台跨站短信</li>
-        <li class="state yes"><span class="sr">已实现</span>调度短信收发</li>
-        <li class="state yes"><span class="sr">已实现</span>网页语音调度</li>
-        <li class="state yes"><span class="sr">已实现</span>终端点名</li>
-      </ul>
-    </section>
-    <section>
-      <h3>GPS 定位</h3>
-      <ul>
-        <li class="state yes"><span class="sr">已实现</span>随话位置上报</li>
-        <li class="state yes"><span class="sr">已实现</span>主动位置上拉</li>
-        <li class="state yes"><span class="sr">已实现</span>周期定位</li>
-        <li class="state yes"><span class="sr">已实现</span>地图与轨迹回放</li>
-      </ul>
-    </section>
-    <section>
-      <h3>接入与管理</h3>
-      <ul>
-        <li class="state yes"><span class="sr">已实现</span>登记与组附着</li>
-        <li class="state yes"><span class="sr">已实现</span>终端与话组管理</li>
-        <li class="state yes"><span class="sr">已实现</span>调度权限管理</li>
-        <li class="state trial"><span class="sr">测试中</span>手台入网鉴权</li>
-      </ul>
-    </section>
+</section>
+<section class="lesson" id="air" aria-labelledby="air-heading">
+  <div class="wrap">
+    <h2 id="air-heading">空中接口</h2>
+    <div class="air-grid">
+      <div class="slots">
+        <h3>时隙分配</h3>
+        <p>手台和基站之间的无线电链路叫空口。下面是盒子常用的配置，下行每帧 60 毫秒，分成两个时隙。</p>
+        <figure>
+          <div class="timing" aria-hidden="true"><span>第 1 帧 · 60 ms</span><span>第 2 帧 · 60 ms</span><b>TS1</b><b>TS2</b><b>TS1</b><b>TS2</b></div>
+          <figcaption>0<i>30</i><i>60</i><i>90</i>120 ms</figcaption>
+        </figure>
+        <dl>
+          <dt>TS1　控制信道</dt><dd>待机时，手台在这里听基站广播、登记并等待呼叫。</dd>
+          <dt>TS2　业务信道</dt><dd>基站分配这个时隙后，手台才开始收发话音。此时控制信道仍在工作。</dd>
+        </dl>
+        <p>这座站只有一个业务时隙。有人正在通话时，其他话组需要等它空出来。</p>
+      </div>
+      <div class="trace">
+        <h3>组呼信令</h3>
+        <ol>
+          <li id="air-seek"><b>选站</b>读取基站广播<small>基站 → 手台　站点广播 · C_BCAST</small></li>
+          <li id="air-attach"><b>登记</b>加入话组<small>手台 ⇄ 基站　登记应答 · C_ACKD</small></li>
+          <li id="air-request"><b>按下 PTT</b>申请发话<small>手台 → 基站　组呼请求 · C_RAND</small></li>
+          <li id="air-grant"><b>授权</b>转到业务信道<small>基站 → 组内手台　组呼授权 · TV_GRANT</small></li>
+          <li id="air-reply"><b>松开 PTT</b>等待对方接话<small>甲松键 → 乙申请　话段结束</small></li>
+          <li id="air-release"><b>挂机</b>释放通话资源<small>基站 → 手台　清场 · P_CLEAR</small></li>
+        </ol>
+        <div class="exchange" role="status" hidden><b></b><p></p></div>
+      </div>
+    </div>
+    <p class="sources">技术标准 <a href="https://www.etsi.org/deliver/etsi_ts/102300_102399/10236101/02.07.01_60/ts_10236101v020701p.pdf#page=114">ETSI TS 102 361-1　空口帧结构 ↗</a><a href="https://www.etsi.org/deliver/etsi_ts/102300_102399/10236104/01.12.01_60/ts_10236104v011201p.pdf">TS 102 361-4　集群信令 ↗</a></p>
   </div>
-  <p class="scope">跨站和网页调度需联网，定位与鉴权需手台支持。</p>
+</section>
+<section id="numbers" aria-labelledby="numbers-heading">
+  <div class="radio-cover">
+    <img src="art/field-radio.webp" width="1900" height="826" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 id="numbers-heading">手台写频</h2>
+      <p>先在盒子管理页选好手台品牌。同一个话组，<span>海能达</span>和<span>摩托罗拉</span>填的组号可能不同。</p>
+      <div class="radio-brands">
+        <a href="#radio">海能达 CPS <svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a href="#motorola">摩托罗拉 RM <svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <details class="checklist wrap">
+    <summary>写频参数对照</summary>
+    <dl>
+      <dt>网络</dt><dd>以归属站管理页为准。已切到「巨网 / 1」的站，按所选品牌的参数填写。这里的网络类型和无线电覆盖距离无关。</dd>
+      <dt>站号和信道号</dt><dd>站号标识基站。信道号（LCN）对应频率计划中的收发频点。手台的接收频率要对准基站的发射频率。</dd>
+      <dt>个人 ID</dt><dd>每部手台用自己的号码，不能用呼号代替。</dd>
+      <dt>话组</dt><dd>单呼拨个人号。收听组呼要在手台上加入相应话组。异地的两部手台可使用各自基站的频率，跨站通话不要求两地同频。</dd>
+    </dl>
+  </details>
+</section>
+<section class="handbook" id="guide" aria-labelledby="start">
+  <div class="wrap guide-grid" id="start-here">
+    <div class="guide-nav">
+      <h2 id="start">使用手册</h2>
+      <form role="search" class="find" hidden>
+        <label class="sr" for="search">搜索使用手册</label>
+        <div class="query">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/></svg>
+          <input type="search" id="search" aria-controls="matches" autocomplete="off" maxlength="72" placeholder="搜索配网、写频、换卡、OTA…">
+        </div>
+        <p role="status" id="result-count" class="sr"></p>
+        <div id="matches" hidden></div>
+      </form>
+      <nav class="contents" aria-label="常用操作">
+        <a href="#install">第一次装机</a>
+        <a href="#restore">老站换卡</a>
+        <a href="#writing">手台写频</a>
+        <a href="#first-call">跨站试呼</a>
+        <a href="#update">更新盒子软件</a>
+      </nav>
+    </div>
+    <div class="chapters">
+      <section id="opening">
+        <h3>安装和开站</h3>
+        <details id="install" data-keys="第一次装机 安装指南 新手 首装 兼容 型号 单工 刷卡 SD TF 卡 镜像 下载 整机 准备">
+          <summary>首次安装和写卡</summary>
+          <div>
+            <p>盒子里已有系统卡，接好天线后直接<a href="#wifi">配网</a>。给老站换卡请看<a href="#restore">恢复原站</a>。</p>
+            <p>自行装机需要兼容的 MMDVM 双工板和支持 DMR Tier III 的手台。单工板暂不支持。板号看不清时，拍下板子两面发给 <a href="#join">BH3HOV</a>。</p>
+            <p>写卡前，先了解并确认接受<a href="#join">远程维护权限</a>。保留原卡，用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> 选自定义镜像，把收到的 <code>.img.xz</code> 写入一张可清空的备用卡。核对目标卡，跳过系统个性化，等校验通过。断电插卡，接好天线再上电。</p>
+            <a href="#wifi">连接网络</a>
+          </div>
+        </details>
+        <details id="wifi" data-keys="配网 连接网络 WiFi 无线 网络 热点 网线 连不上 找不到 路由器 IP 地址 SSID 搜不到 管理后台">
+          <summary>配网：Wi-Fi 或网线</summary>
+          <div>
+            <p>用网线接路由器，可以跳到第 3 步。无线连接时，手机需要切换两次网络。</p>
+            <ol>
+              <li>手机连上 <code>DMR-Setup-</code> 开头的热点。即使提示「无互联网」也保持连接，用浏览器打开 <a href="http://10.42.0.1/">10.42.0.1</a>。</li>
+              <li>记下设备尾号和页面上的管理地址。等扫描完成后，选家里的 Wi-Fi，输入密码并点「连接」。没搜到的话，可以手动填写网络名称。</li>
+              <li>手机连回盒子所在的局域网，打开刚才的地址或 <a href="http://raspberrypi.local/">raspberrypi.local</a>，核对设备尾号。打不开就用路由器显示的盒子 IP。若设置热点重新出现，连回去看提示，不用重写卡。</li>
+            </ol>
+            <p>在管理页填入呼号并保存。个人 ID 填在手台里。</p>
+            <a href="#board">首次安装</a>　<a href="#restore">原板换卡</a>　<a href="#power">已安装，准备开站</a>
+          </div>
+        </details>
+        <details id="board" data-keys="首次 安装 短接点 短节点 跳线 JP1 BH3BBU YH20210226V2.2.2 焊盘 焊锡 审批 刷固件 MCU 刷板">
+          <summary>申请安装双工板固件</summary>
+          <div>
+            <p>新板首次安装前，在管理页核对板型。免短接的版本不用动焊点。老站换卡请直接<a href="#restore">恢复原站</a>。</p>
+            <a class="jump" href="board/#jp1">
+              <span><b>BH3BBU · YH20210226V2.2.2</b><em>在 3D 模型里找短接点 JP1 ↗</em></span>
+              <svg viewBox="0 0 114 70" aria-hidden="true"><rect x="1" y="1" width="112" height="68" rx="10" fill="#084672" stroke="none"/><path d="M23 17h68" stroke="#e8dcbd" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 34"/><path d="M23 17h68" stroke="#0e2439" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 34"/><rect x="37" y="35" width="40" height="22" fill="none" stroke="#ff7941" stroke-width="3" rx="5"/><path d="M43 40H55V52H43ZM59 40H71V52H59Z" fill="#d4d3d3" stroke="none"/></svg>
+            </a>
+            <p>也可<a href="board/jp1.png">直接看 JP1 定位图</a>。先完全断电再接触实板。两种图示均只供这一版蓝板定位，不是焊接指令。版号不一致、没有丝印或触点对不上，请先<a href="#join">核对板型</a>。</p>
+            <p>在管理页点「申请安装固件」。批准后，仍需机主核对实物、接线和供电，确认覆盖旧程序和开启读保护，再点「开始安装」。解除读保护会擦除芯片。</p>
+            <p>保持供电和联网，按页面提示查看进度和复验结果。未确认完成前，别重复刷写。</p>
+            <a href="#power">复验通过后设置频率和功率</a>
+          </div>
+        </details>
+        <details id="restore" data-keys="老站换卡 换卡 恢复原站 旧版 老用户 换板 重刷 备份">
+          <summary>更换系统卡后恢复原站</summary>
+          <div>
+            <p><b>仍用原来的双工板时</b>，配网后填原呼号，等盒子核验。无需复制旧卡文件、调整跳线或申请新装。识别成功后，填回原先获准的频率和功率，核对后确认启动。</p>
+            <p>原站获批的联网权限在有效期内会自动恢复。之前手动暂停过跨站的，按页面提示恢复。没申请过联网的站，仍需<a href="#connect">申请联网</a>才能跨站。</p>
+            <p>一直停在恢复中，重新打开同一台盒子的管理页查看结果。未识别时先检查连接，按提示重新识别。换了板或缺原记录时，请<a href="#join">联系核对</a>，不要反复重装。</p>
+            <a href="#connect">检查跨站语音状态</a>
+          </div>
+        </details>
+        <details id="power" data-keys="开站 频率 偏移 功率 检查 天线 发射 控制信道">
+          <summary>设置收发频率和功率</summary>
+          <div>
+            <p>按<b>基站的收发方向</b>填写获准的频率。例如，基站的发射频率对应手台的接收频率。页面有功率选项时，请选好档位。百分比不能直接换算成瓦数，最低档也会发射。</p>
+            <p>核对天线、频率和功率后再确认启动，控制信道会持续发射。等页面自检通过，记下本站参数。若状态未确认，不要重复启动，先等复核或联系协助。</p>
+            <a href="#writing">手台写频</a>
+          </div>
+        </details>
+      </section>
+      <section id="writing">
+        <h3>手台写频与通话</h3>
+        <p>参数在盒子管理页的「手台写频」里。使用别人的站，请站主按手台品牌提供网络、站号、频率计划和获准话组，并确认你的个人 ID。无须索取管理账号。</p>
+        <details id="radio" data-keys="海能达写频 Hytera CPS-P3">
+          <summary>海能达 CPS 写频</summary>
+          <div>
+            <p>先读出并备份配置。以下菜单在「DMR 集群设置」下，具体数值请看盒子管理页。</p>
+            <dl>
+              <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
+              <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
+              <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，不分区时区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。
+                <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
+                  <img src="cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
+                  <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成。</figcaption>
+                </figure>
+              </dd>
+              <dt>频率与扫描</dt><dd>频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。盒子升级不会改写手台，改完记得写回手台。只切网络时不用改频率和个人号。</dd>
+              <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
+            </dl>
+            <a href="#first-call">先试本站</a>　<a href="#connect">申请跨站联网</a>
+          </div>
+        </details>
+        <details id="motorola" data-keys="摩托写频 摩托罗拉写频 moto Motorola RM 写频 Capacity Max 信道计划">
+          <summary>摩托罗拉 RM 写频</summary>
+          <div>
+            <p>适用于已开通 Capacity Max 的手台。用 RM 的「安排任务 → 读取」保存原配置。盒子上若提供「摩托罗拉 · RM」，用其中换算好的值，别直接复制海能达的网络、位置区域和组号。</p>
+            <ol>
+              <li>在「Capacity Max 功能 → Capacity Max 系统」选择或新建系统。系统类型选 <b>Capacity Max Open Radio</b>，核对网络 ID、位置区域长度，并勾选「通话组订阅」。</li>
+              <li>打开「信道计划列表」，在灵活信道计划中填写本站物理信道 ID（LCN）。<b>中继器 Rx 填基站接收频率，Tx 填基站发射频率，不要对调。</b></li>
+              <li>点「Show Capacity Max Sites」配置 RF 站点，站点 ID 不是信道号。关联刚保存的计划，添加集群信道，启用专用控制信道，分配到区域。</li>
+              <li>核对本人 Radio ID 和话组，按序列号选中本机，验证通过后用「安排任务 → 写入」。等登记、入组成功。</li>
+            </ol>
+            <a href="#first-call">先试本站</a>　<a href="#connect">申请跨站联网</a>
+          </div>
+        </details>
+        <details id="connect" data-keys="接入 申请 联网 入网 审批 核心网 单站 跨站 认证">
+          <summary>申请接入核心网</summary>
+          <div>
+            <p>在盒子「核心与联网」里提交跨站申请。安装固件和接入核心网需要分别审批。只在本站通话可以跳过这一步。</p>
+            <p>获批后看「跨站语音」是否已认证。若手动暂停过，点「恢复跨站」，不用重新申请。按切网后管理页给出的网络和站点参数核对手台；升级盒子不会自动改写手台。</p>
+            <a href="#first-call">试一次跨站组呼</a>
+          </div>
+        </details>
+        <details id="first-call" data-keys="跨站试呼 首通 试呼 跨站呼叫 跨站通话 组呼 PTT 无声 对讲">
+          <summary>跨站组呼测试</summary>
+          <div>
+            <p>两部手台可以先在本站试通。测跨站时，<a href="#connect">确认两站的跨站语音均已认证</a>。请对方在另一座站登记，双方加入同一个获准话组。</p>
+            <p>按住 PTT，听到允许提示音后讲话。松开 PTT 等对方回答，先别按挂机键。双方都听清了，再挂机结束通话。</p>
+            <a href="#silent">排查收不到回话的问题</a>
+          </div>
+        </details>
+      </section>
+      <section id="help">
+        <h3>更新与故障排查</h3>
+        <details id="update" data-keys="更新盒子软件 软件 OTA 更新 升级 回退 回滚 预约 卡住">
+          <summary>OTA 软件更新与回退</summary>
+          <div>
+            <p>盒子管理页「系统更新」或「软件更新」→「检查更新」。有新版本时，点一次「预约升级」。盒子能上网就可以检查更新，无须开通跨站语音。</p>
+            <p>保持通电联网，等空闲安装。短暂断开后先回到管理页看版本和结果。提示「已恢复原版本」表示这次没升上去，不要重写卡。若状态未确认或长时间没有进展，把页面提示发给支持人员。</p>
+            <p>这里更新的是盒子软件，不会同时刷写电路板或屏幕。<a href="#downloads">查找屏幕固件 →</a></p>
+          </div>
+        </details>
+        <details id="pending" data-keys="申请 审批 等待服务器接管 维护网 登录 tailscale SSH">
+          <summary>提交申请后一直显示等待</summary>
+          <div>
+            <p>「申请已保存」只说明本机记下了申请，不代表服务器已经收到。保持联网，不用重复提交。首次联网正在校时时，等校时完成再继续。</p>
+            <p>若提示维护网需要登录，按「维护网 · Tailscale」的提示办理。仍未变化时，私下提供呼号、设备尾号和页面原文即可，不要发送密码、密钥或登录链接。</p>
+          </div>
+        </details>
+        <details id="silent" data-keys="注册 登记 不上线 没声音 听不见 断续 收不到 单站">
+          <summary>无法登记或接通后没有声音</summary>
+          <div>
+            <p><b>没登记：</b>先确认本站控制信道已启动、手台锁定正确站点，再核对网络类型、个人号和收发方向。不要把信道号当成站点标识。</p>
+            <p><b>能登记但无声：</b>先在同一站试通。若同站正常，再核对两边的语音认证、话组和组附着。只听到一边时，请记录谁发、谁听和大概时间，别急着重装。</p>
+            <a href="#writing">核对写频参数 →</a>
+          </div>
+        </details>
+        <details id="screen" data-keys="TJC 串口屏 陶晶驰 四针 屏幕 固件 适配器 主题">
+          <summary>串口屏亮了，数据不更新</summary>
+          <div>
+            <p>在盒子管理页核对串口屏的完整型号和接线方式，确认已启用对应的屏幕适配器。调整接线前先断电。不要刷入其他型号的固件。</p>
+            <a href="firmware/">按型号查看屏幕固件</a>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
 </section>
 <div class="wrap resources">
+  <section id="downloads" aria-labelledby="get">
+    <h2 id="get">下载中心</h2>
+    <a class="asset" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/download/guide-v1.1-beta.3.2/DMR-Tier-III-Box-Guide-zh-CN.html">
+      <span><b>盒子离线指南</b>中文 HTML · 公开版 v1.1-beta.3.2</span><i aria-hidden="true">↓</i>
+    </a>
+    <a class="asset" href="firmware/">
+      <span><b>TJC 屏幕固件</b>按完整型号查看主题预览和下载</span><i aria-hidden="true">↗</i>
+    </a>
+    <a class="textlink" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2">离线指南版本记录与校验文件 ↗</a>
+    <p class="small">本站只提供公开资料。系统镜像向受邀机主单独提供。已有盒子，请在管理页<a href="#update">检查 OTA 更新</a>。</p>
+  </section>
   <section id="join" aria-labelledby="apply">
     <h2 id="apply">联系 BH3HOV</h2>
     <div class="contact">
-      <a href="bh3hov.png" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="141" height="141" loading="lazy"></a>
+      <a href="#wechat" aria-label="放大 BH3HOV 微信二维码"><img src="bh3hov.png" alt="BH3HOV 微信二维码" width="141" height="141" loading="lazy"></a>
       <div><h3>微信扫码联系</h3>
-        <p>试用请发 MMDVM 盒子照片。<br>咨询改装，请附中继台型号。</p>
-        <a class="textlink" href="bh3hov.png">放大二维码 <span aria-hidden="true">↗</span></a>
+        <p>申请<a href="#box">盒子试用</a>请附实物照片。<br>咨询<a href="#retrofit">中继台改装</a>请附设备型号。</p>
+        <a class="textlink" href="#wechat">放大二维码 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="channels">
@@ -137,53 +429,9 @@
     </div>
     <p class="small">MMDVM 盒子软件目前为受邀试用。联网后会自动尝试加入 Tailscale 维护网。维护人员可通过 SSH 以管理员权限操作盒子。接受后再写卡，请勿转发镜像。</p>
   </section>
-  <section id="guide" aria-labelledby="start">
-    <h2 id="start">MMDVM 盒子上手指南</h2>
-    <details id="install">
-      <summary>确认 MMDVM 型号、写卡与配网</summary>
-      <div>
-        <p>本轮支持部分双工 MMDVM 数字热点盒子。单工版暂不支持。手台需要支持 DMR Tier III 集群模式。不确定型号？把盒子照片发给 <a href="#join">BH3HOV</a>，确认兼容后再写卡。</p>
-        <ol>
-          <li>请先确认接受<a href="#join">远程维护权限</a>，保留原卡。使用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>，选择自定义镜像，将 <code>.img.xz</code> 直接写入可清空的备用卡。跳过系统个性化，等校验完成。</li>
-          <li>断电装卡。接网线开机，或用手机连接 <code>DMR-Setup-</code> 开头的热点，打开 <a href="http://10.42.0.1/">10.42.0.1</a> 配 Wi-Fi。联网后自动尝试接入维护网，无需补文件或填写密钥。</li>
-          <li>手机连回同一局域网，打开 <a href="http://raspberrypi.local/">raspberrypi.local</a> 保存呼号。打不开时可用路由器显示的盒子 IP。</li>
-        </ol>
-        <a href="#board">下一步 · 安装盒子固件 →</a>
-      </div>
-    </details>
-    <details id="board">
-      <summary>安装盒子固件</summary>
-      <div>
-        <p>请 BH3HOV 确认你的盒子适用后，关机并完全断电，按图短接 JP1。不同款式的触点位置可能不同。找不到 JP1 标记时请先停下。</p>
-        <figure class="board"><div><img src="jp1.jpg" loading="lazy" alt="盒子内的电路板背面。白色丝印中两处并排的触点为 JP1。" width="1024" height="768"><span aria-hidden="true">JP1</span></div></figure>
-        <p>重新上电，在管理页确认准备就绪，点击「申请刷写固件」。看到「已登记刷板申请」后，将呼号和设备尾号私发给 BH3HOV。申请在本机保留 24 小时。刷写会覆盖原程序，期间保持供电和联网。</p>
-        <a href="#radio">等待时可以先配置手台 →</a>
-      </div>
-    </details>
-    <details id="radio">
-      <summary>海能达手台写频</summary>
-      <div>
-        <p>先读出并备份配置。以下菜单均在「DMR 集群设置」下，截图见盒子管理页「手台写频」。</p>
-        <dl>
-          <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
-          <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
-          <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，不分区时区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。
-            <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
-              <img src="cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
-              <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成。</figcaption>
-            </figure>
-          </dd>
-          <dt>频率与扫描</dt><dd>频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。盒子升级不会改写手台，改完记得写回手台。只切网络时不用改频率和个人号。</dd>
-          <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
-        </dl>
-        <p>安装完成后按获准参数启动基站。等手台登记成功，按 PTT 听到允许后再讲话。需要跨站通联时，请另行申请入网。</p>
-      </div>
-    </details>
-    <a class="download" href="https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2">离线指南与版本记录 <span aria-hidden="true">↗</span></a>
-  </section>
 </div>
 </main>
-<footer class="wrap"><span>DMR Tier III</span><a href="https://github.com/Cao150702">项目开发 BH3HOV ↗</a></footer>
+<footer class="wrap"><a href="#story">DMR Tier III</a><a href="#guide">使用手册</a><a href="https://github.com/Cao150702">BH3HOV ↗</a></footer>
 <dialog id="wechat" aria-label="BH3HOV 微信二维码">
   <form method="dialog"><button type="submit"><img src="bh3hov.png" width="470" height="470" alt="BH3HOV 微信二维码">关闭</button></form>
 </dialog>
@@ -203,83 +451,5 @@
   <p id="group-status" aria-live="polite"></p>
   <a href="#join">需要邀请？联系 BH3HOV</a>
 </dialog>
-<script>
-const qr = document.getElementById("wechat");
-document.querySelectorAll(".contact a").forEach(link => {
-  link.addEventListener("click", event => {
-    if (typeof qr.showModal !== "function" || event.metaKey || event.ctrlKey) return;
-    event.preventDefault();
-    qr.showModal();
-  });
-});
-const group = document.getElementById("group");
-const code = document.getElementById("group-code");
-const statusLine = document.getElementById("group-status");
-let rotationTimer;
-function unavailable() {
-  code.hidden = true;
-  code.removeAttribute("src");
-  statusLine.textContent = "群码正在更新，请联系 BH3HOV 邀请入群。";
-}
-async function showGroup() {
-  clearTimeout(rotationTimer);
-  code.hidden = true;
-  statusLine.textContent = "正在获取微信群二维码…";
-  if (!group.open) group.showModal();
-  try {
-    const response = await fetch("group.json", {cache: "no-store"});
-    if (!response.ok) throw Error();
-    const {expires, png} = await response.json();
-    const until = Date.parse(expires + "T00:00:00+08:00");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(expires) || !(until > Date.now())) return unavailable();
-    code.src = "data:image/png;base64," + png;
-    await code.decode();
-    if (!group.open) return;
-    if (until <= Date.now()) return unavailable();
-    code.hidden = false;
-    statusLine.textContent = "微信扫码入群 · " + Number(expires.slice(5,7)) + " 月 " + Number(expires.slice(8)) + " 日换码";
-    rotationTimer = setTimeout(unavailable, Math.min(until - Date.now(), 2147483647));
-  } catch {
-    unavailable();
-  }
-}
-for (const modal of document.querySelectorAll("dialog")) {
-  modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
-  modal.addEventListener("close", () => {
-    if (modal === group) clearTimeout(rotationTimer);
-    if (location.hash === "#" + modal.id) history.replaceState(null, "", "#join");
-  });
-}
-group.querySelector("a").addEventListener("click", () => group.close());
-function openGuide() {
-  const item = document.getElementById(location.hash.slice(1));
-  for (const modal of document.querySelectorAll("dialog[open]")) {
-    if (item !== modal) modal.close();
-  }
-  if (item && item.tagName === "DIALOG" && !item.showModal) {
-    if (item === group) unavailable();
-    item.classList.add("inline");
-    item.querySelector("form").onsubmit = event => {
-      event.preventDefault();
-      location.hash = "join";
-    };
-    item.scrollIntoView({block: "center"});
-    return;
-  }
-  if (item === group) return showGroup();
-  if (item && item.tagName === "DIALOG") {
-    if (!item.open) item.showModal();
-  } else if (item instanceof HTMLDetailsElement) {
-    item.open = true;
-    item.scrollIntoView({block: "start"});
-  }
-}
-window.addEventListener("hashchange", openGuide);
-document.addEventListener("click", event => {
-  const link = event.target.closest("a[href^='#']");
-  if (link && link.hash === location.hash) openGuide();
-});
-openGuide();
-</script>
 </body>
 </html>

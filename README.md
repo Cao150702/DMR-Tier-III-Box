@@ -2,7 +2,7 @@
 
 **[MMDVM 盒子软件](https://cao150702.github.io/DMR-Tier-III-Box/#box)　·　[中继台改装](https://cao150702.github.io/DMR-Tier-III-Box/#retrofit)　·　[联系 BH3HOV](https://cao150702.github.io/DMR-Tier-III-Box/#join)**
 
-![山脊上的手台与远处的城市](ridge.webp)
+[站点互联](https://cao150702.github.io/DMR-Tier-III-Box/#topology)　·　[系统架构](https://cao150702.github.io/DMR-Tier-III-Box/#inside)　·　[空中接口](https://cao150702.github.io/DMR-Tier-III-Box/#air)　·　[双工板 3D 定位](https://cao150702.github.io/DMR-Tier-III-Box/board/#jp1)　·　[使用手册](https://cao150702.github.io/DMR-Tier-III-Box/#guide)
 
 ## MMDVM 盒子软件
 
@@ -15,7 +15,7 @@
 
 ![海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数](cps-huge.svg)
 
-[写卡和配网](https://cao150702.github.io/DMR-Tier-III-Box/#install)　·　[安装盒子固件](https://cao150702.github.io/DMR-Tier-III-Box/#board)　·　[手台写频](https://cao150702.github.io/DMR-Tier-III-Box/#radio)　·　[屏幕固件](https://cao150702.github.io/DMR-Tier-III-Box/firmware/)　·　[离线指南](https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2)
+[写卡和配网](https://cao150702.github.io/DMR-Tier-III-Box/#install)　·　[安装盒子固件](https://cao150702.github.io/DMR-Tier-III-Box/#board)　·　[海能达 CPS](https://cao150702.github.io/DMR-Tier-III-Box/#radio)　·　[摩托罗拉 RM](https://cao150702.github.io/DMR-Tier-III-Box/#motorola)　·　[屏幕固件](https://cao150702.github.io/DMR-Tier-III-Box/firmware/)　·　[离线指南](https://github.com/Cao150702/DMR-Tier-III-Box/releases/tag/guide-v1.1-beta.3.2)
 
 试用盒子联网后自动尝试加入 Tailscale 维护网，无需另放文件。维护人员可通过 SSH 以管理员权限操作盒子。确认接受后再写卡。镜像单独提供，勿转发。仓库与 Release 仅含公开资料。
 
