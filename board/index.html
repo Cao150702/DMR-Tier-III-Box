@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#f6f6f3">
 <title>MMDVM 双工板 · BH3BBU YH20210226V2.2.2</title>
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=pages">
+<link rel="stylesheet" href="../navigation.css">
+<script type="module" src="../site.js?v=pages"></script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -44,18 +46,23 @@
 </symbol>
 </defs>
 </svg>
-<header class="topbar">
-  <div class="page bar">
-    <a href="../" class="identity" aria-label="DMR Tier III 首页"><svg aria-hidden="true"><use href="#logo"/></svg>DMR Tier III</a>
-    <nav aria-label="主导航">
-      <a href="#layers">站内架构</a>
-      <a href="#route">跨站组呼</a>
-      <a href="#check">适配设备</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="../" aria-label="DMR Tier III 首页"><img src="../mark.svg" alt="" width="32" height="28">DMR Tier III</a>
+    <a href="../board/" class="board-link pocket" aria-current="page"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+    <button class="menu-toggle" type="button" aria-label="菜单" aria-controls="site-links" aria-expanded="false" hidden><i></i><i></i></button>
+    <nav id="site-links" aria-label="主导航">
+      <a href="../#topology">站点互联</a>
+      <a href="../system/">系统架构</a>
+      <a href="../board/" class="board-link" aria-current="page"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+      <a href="../radio/">手台写频</a>
+      <a href="../guide/">使用手册</a>
+      <a href="../downloads/">下载</a>
+      <a href="../downloads/#join" class="join-link">申请试用 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
-    <a class="manual" href="../#guide">使用手册 <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </header>
-<main>
+<main id="jp1">
   <div class="journey" id="overview">
     <div class="position" id="layers"></div>
     <div class="position" id="route"></div>
@@ -64,17 +71,17 @@
         <div class="hero-text">
           <div class="category">BH3BBU · YH20210226V2.2.2</div>
           <h1 id="hero-title">MMDVM<br>双工板</h1>
-          <p>先对照实物上的板号。这个型号的 JP1 在双芯片那面，可以转动模型查看。</p>
+          <p>先对照实物上的板号。点开模型可以翻看两面，JP1 在有两颗射频芯片的那一面。</p>
           <div class="actions">
             <a class="solid" href="#check">查看适配设备<svg class="icon diag" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <button id="jp1" class="locate model-action" data-show="jp" type="button"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>找短接点 JP1</button>
+            <button class="locate model-action" data-show="jp" type="button"><svg class="icon" aria-hidden="true"><use href="#mark"/></svg>找短接点 JP1</button>
           </div>
         </div>
         <div class="art hero-art">
           <div class="frame front-slot" role="img" aria-label="双工板叠在树莓派上的三维示意"><div class="poster"><svg viewBox="0 0 650 320" aria-hidden="true"><rect x="3" y="21" width="644" height="296" rx="30" fill="#0a4331"/><rect x="3" y="3" width="644" height="296" rx="30" fill="#0d4f7d"/><g fill="#c1c2bf"><circle cx="83" cy="27" r="7"/><circle cx="83" cy="52" r="7"/><circle cx="108.4" cy="27" r="7"/><circle cx="108.4" cy="52" r="7"/><circle cx="133.8" cy="27" r="7"/><circle cx="133.8" cy="52" r="7"/><circle cx="159.2" cy="27" r="7"/><circle cx="159.2" cy="52" r="7"/><circle cx="184.6" cy="27" r="7"/><circle cx="184.6" cy="52" r="7"/><circle cx="210" cy="27" r="7"/><circle cx="210" cy="52" r="7"/><circle cx="235.39999999999998" cy="27" r="7"/><circle cx="235.39999999999998" cy="52" r="7"/><circle cx="260.79999999999995" cy="27" r="7"/><circle cx="260.79999999999995" cy="52" r="7"/><circle cx="286.2" cy="27" r="7"/><circle cx="286.2" cy="52" r="7"/><circle cx="311.6" cy="27" r="7"/><circle cx="311.6" cy="52" r="7"/><circle cx="337" cy="27" r="7"/><circle cx="337" cy="52" r="7"/><circle cx="362.4" cy="27" r="7"/><circle cx="362.4" cy="52" r="7"/><circle cx="387.79999999999995" cy="27" r="7"/><circle cx="387.79999999999995" cy="52" r="7"/><circle cx="413.2" cy="27" r="7"/><circle cx="413.2" cy="52" r="7"/><circle cx="438.59999999999997" cy="27" r="7"/><circle cx="438.59999999999997" cy="52" r="7"/><circle cx="464" cy="27" r="7"/><circle cx="464" cy="52" r="7"/><circle cx="489.4" cy="27" r="7"/><circle cx="489.4" cy="52" r="7"/><circle cx="514.8" cy="27" r="7"/><circle cx="514.8" cy="52" r="7"/><circle cx="540.2" cy="27" r="7"/><circle cx="540.2" cy="52" r="7"/><circle cx="565.5999999999999" cy="27" r="7"/><circle cx="565.5999999999999" cy="52" r="7"/></g><path d="M93 101h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 123h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 145h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 167h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 189h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 211h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 233h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><g fill="#1b2022" stroke="#777e82" stroke-width="5"><rect x="130" y="134" width="85" height="85" rx="4"/><rect x="442" y="134" width="85" height="85" rx="4"/></g><path d="M276 115v132m75-116v93" stroke="#c1cda7" stroke-width="23" stroke-dasharray="10 13"/><path d="M400 84h64" stroke="#ede4ac" stroke-width="16" stroke-dasharray="14 11"/><circle cx="36" cy="262" r="23" fill="#c79e42"/></svg></div></div>
           <button class="open-model model-action" type="button" data-show="view" aria-label="打开双工板三维查看器"><span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>查看 3D 板卡</span></button>
         </div>
-        <div class="start-caption"><a href="#layers"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>看盒子内部</a><small>仅展示板卡结构，不销售整机</small></div>
+        <div class="start-caption"><a href="#layers"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>展开板卡</a><a href="#route">看跨站组呼 ↓</a><small>仅展示板卡结构，不销售整机</small></div>
       </section>
       <section class="inside phase page" aria-labelledby="inside-title">
         <div class="inside-text">
@@ -83,13 +90,13 @@
             <div><dt><i class="blue"></i>上层　双工射频板</dt><dd>和手台收发无线电信号。板上固件处理每个时隙里传来的信令和话音。</dd></div>
             <div><dt><i class="green"></i>下层　树莓派</dt><dd>站控软件管理手台登记，分配通话信道。跨站时，语音网关把话音送往核心网。</dd></div>
           </dl>
-          <a class="deep" href="../#air">查看组呼信令 <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="deep" href="../system/#air">查看组呼信令 <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="art inside-art">
           <div class="frame layers-slot" role="img" aria-label="蓝色射频板在上，绿色树莓派在下，分开展示两层的职责"><div class="poster"><svg viewBox="0 0 650 320" aria-hidden="true"><rect x="3" y="21" width="644" height="296" rx="30" fill="#0a4331"/><rect x="3" y="3" width="644" height="296" rx="30" fill="#0d4f7d"/><g fill="#c1c2bf"><circle cx="83" cy="27" r="7"/><circle cx="83" cy="52" r="7"/><circle cx="108.4" cy="27" r="7"/><circle cx="108.4" cy="52" r="7"/><circle cx="133.8" cy="27" r="7"/><circle cx="133.8" cy="52" r="7"/><circle cx="159.2" cy="27" r="7"/><circle cx="159.2" cy="52" r="7"/><circle cx="184.6" cy="27" r="7"/><circle cx="184.6" cy="52" r="7"/><circle cx="210" cy="27" r="7"/><circle cx="210" cy="52" r="7"/><circle cx="235.39999999999998" cy="27" r="7"/><circle cx="235.39999999999998" cy="52" r="7"/><circle cx="260.79999999999995" cy="27" r="7"/><circle cx="260.79999999999995" cy="52" r="7"/><circle cx="286.2" cy="27" r="7"/><circle cx="286.2" cy="52" r="7"/><circle cx="311.6" cy="27" r="7"/><circle cx="311.6" cy="52" r="7"/><circle cx="337" cy="27" r="7"/><circle cx="337" cy="52" r="7"/><circle cx="362.4" cy="27" r="7"/><circle cx="362.4" cy="52" r="7"/><circle cx="387.79999999999995" cy="27" r="7"/><circle cx="387.79999999999995" cy="52" r="7"/><circle cx="413.2" cy="27" r="7"/><circle cx="413.2" cy="52" r="7"/><circle cx="438.59999999999997" cy="27" r="7"/><circle cx="438.59999999999997" cy="52" r="7"/><circle cx="464" cy="27" r="7"/><circle cx="464" cy="52" r="7"/><circle cx="489.4" cy="27" r="7"/><circle cx="489.4" cy="52" r="7"/><circle cx="514.8" cy="27" r="7"/><circle cx="514.8" cy="52" r="7"/><circle cx="540.2" cy="27" r="7"/><circle cx="540.2" cy="52" r="7"/><circle cx="565.5999999999999" cy="27" r="7"/><circle cx="565.5999999999999" cy="52" r="7"/></g><path d="M93 101h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 123h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 145h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 167h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 189h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 211h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><path d="M93 233h43m60 0h35m195 0h39m60 0h40" stroke="#aaa48c" stroke-width="9"/><g fill="#1b2022" stroke="#777e82" stroke-width="5"><rect x="130" y="134" width="85" height="85" rx="4"/><rect x="442" y="134" width="85" height="85" rx="4"/></g><path d="M276 115v132m75-116v93" stroke="#c1cda7" stroke-width="23" stroke-dasharray="10 13"/><path d="M400 84h64" stroke="#ede4ac" stroke-width="16" stroke-dasharray="14 11"/><circle cx="36" cy="262" r="23" fill="#c79e42"/></svg></div></div>
           <button class="open-model model-action" type="button" data-show="view" aria-label="打开双工板三维查看器"><span><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>单独查看双工板</span></button>
         </div>
-        <div class="start-caption"><a href="#route"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>看跨站组呼</a><a href="../#inside">系统架构 ↗</a><small>分层示意 · 不表示实际安装间距</small></div>
+        <div class="start-caption"><a href="#route"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>看跨站组呼</a><a href="../system/#kit">装配图 ↗</a><small>分层示意 · 不表示实际安装间距</small></div>
       </section>
       <section class="network phase page" aria-labelledby="network-title">
         <div class="route-head">
@@ -130,18 +137,18 @@
       </div>
       <div class="answers" aria-live="polite">
         <article id="duplex"><h3>先核对双工板版本</h3><p>目前只适配部分双工板，天线数量不能用来判定。核对板型后，再写卡、配网并申请安装固件。单站可独立使用，跨站通话需要另行申请。</p>
-          <a href="../#install">写卡和配网 ↗</a><a href="../#restore">老站换卡 ↗</a><button type="button" class="model-action" data-show="view">查看示例板</button></article>
-        <article id="single"><h3>这套软件暂不支持单工板</h3><p>请勿刷入双工固件。如果已有支持 DMR Tier III 的手台，可以先询问附近的站主能否接入。</p><a href="../#writing">手台写频指南 ↗</a></article>
-        <article id="radio"><h3>接入附近的基站</h3><p>确认手台支持 DMR Tier III 集群模式，向站主核对入网许可、手台 ID 和本站参数，再按对应品牌写频。</p><a href="../#radio">海能达 CPS ↗</a><a href="../#motorola">摩托罗拉 RM ↗</a></article>
-        <article id="repeater"><h3>SLR5300 改装</h3><p>这类中继台通过专用基带板接入站控，接线和固件都与双工热点不同。本页的 JP1 位置不适用。</p><a href="../#retrofit">了解中继台改装 ↗</a></article>
-        <article id="unknown"><h3>不要先动焊点</h3><p>给板子的正反两面各拍一张清楚的照片，保留完整版本丝印，遮住个人信息。先联系项目方核对，不要凭颜色或天线数判断。</p><a href="../#join">查看核对方式 ↗</a></article>
+          <a href="../guide/#install">写卡和配网 ↗</a><a href="../guide/#board">安装板卡固件 ↗</a><a href="../guide/#restore">老站换卡 ↗</a><button type="button" class="model-action" data-show="view">查看示例板</button></article>
+        <article id="single"><h3>这套软件暂不支持单工板</h3><p>请勿刷入双工固件。如果已有支持 DMR Tier III 的手台，可以先询问附近的站主能否接入。</p><a href="../radio/">手台写频指南 ↗</a></article>
+        <article id="radio"><h3>接入附近的基站</h3><p>确认手台支持 DMR Tier III 集群模式，向站主核对入网许可、手台 ID 和本站参数，再按对应品牌写频。</p><a href="../radio/#radio">海能达 CPS ↗</a><a href="../radio/#motorola">摩托罗拉 RM ↗</a></article>
+        <article id="repeater"><h3>SLR5300 改装</h3><p>这类中继台通过专用基带板接入站控，接线和固件都与双工热点不同。本页的 JP1 位置不适用。</p><a href="../system/#retrofit">了解中继台改装 ↗</a></article>
+        <article id="unknown"><h3>不要先动焊点</h3><p>给板子的正反两面各拍一张清楚的照片，保留完整版本丝印，遮住个人信息。先联系项目方核对，不要凭颜色或天线数判断。</p><a href="../downloads/#join">查看核对方式 ↗</a></article>
       </div>
     </div>
     <div class="page resources">
-      <a href="../#first-call">第一次跨站通话 ↗</a>
-      <a href="../#screen">选配 TJC 屏幕 ↗</a>
-      <a href="../#update">软件更新 ↗</a>
-      <a href="../#help">排查问题 ↗</a>
+      <a href="../guide/#first-call">第一次跨站通话 ↗</a>
+      <a href="../guide/#screen">选配 TJC 屏幕 ↗</a>
+      <a href="../guide/#update">软件更新 ↗</a>
+      <a href="../guide/#help">排查问题 ↗</a>
     </div>
   </section>
 </main>

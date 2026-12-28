@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--paper:#f6f6f3;--ink:#171819;--secondary:#525457;--accent:#f5571e;--rule:#d6d7d4;--edge:min(6.25vw,112px);--bar:clamp(62px,8.5svh,86px);--vh:100vh;--vh:100svh;--display:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;color-scheme:light;font:16px/1.55 var(--display);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+:root{--paper:#f6f6f3;--ink:#171819;--secondary:#525457;--accent:#f5571e;--rule:#d6d7d4;--edge:min(6.25vw,112px);--bar:var(--head);--vh:100vh;--vh:100svh;--display:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;color-scheme:light;font:16px/1.55 var(--display);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
 html,body,h1,h2,h3,p,dl,dt,dd,figure{margin:0}
 html{scroll-padding-top:0}
 body{min-width:280px}
@@ -17,15 +17,8 @@ button:disabled{opacity:.4;cursor:default}
 .icon.diag{transform:rotate(45deg)}
 .icon.down{transform:rotate(90deg)}
 .page{width:calc(100% - var(--edge)*2);max-width:1580px;margin-inline:auto}
-.topbar{width:100%;position:fixed;z-index:4;top:0;background:var(--paper)}
-.bar,.identity,.bar nav,.bar a,.start-caption,.start-caption a,.actions,.solid,.locate,.deep,.open-model span,.kit,.resources,footer,.controls,.tools,.zoom,.viewer-bar{display:flex;align-items:center}
-.bar{height:var(--bar);border-bottom:1px solid var(--rule);justify-content:space-between}
-.identity{gap:10px;font-size:clamp(21px,1.83vw,30px);font-weight:720;letter-spacing:-.7px}
-.identity svg{width:1.42em;height:1.2em}
-.bar nav{gap:clamp(28px,3.3vw,67px);font-size:14px;font-weight:500}
-.bar a:not(.identity),.start-caption a{min-height:44px}
-.manual{font-size:14px;font-weight:600;gap:.42em}
-.manual .icon{width:17px}
+body>.mast{position:fixed;width:100%}
+.start-caption,.start-caption a,.actions,.solid,.locate,.deep,.open-model span,.kit,.resources,footer,.controls,.tools,.zoom,.viewer-bar{display:flex;align-items:center}
 .journey,.stage{position:relative}
 .position{position:absolute;left:0;width:1px;height:0;pointer-events:none}
 #layers{top:33.33333%}
@@ -44,7 +37,7 @@ h1{font-size:clamp(43px,min(5.96vw,10.4svh),108px);line-height:1.12;letter-spaci
 .locate .icon{width:1.42em;height:1.42em}
 @media(max-width:354px){.locate .icon{display:none}}
 .start-caption{position:absolute;bottom:2.8%;left:0;width:100%;justify-content:space-between;font-size:14px}
-.start-caption a{gap:10px;font-weight:500}
+.start-caption a{gap:10px;font-weight:500;min-height:44px}
 .start-caption a .icon{color:#d44511;width:22px;height:22px}
 small,.start-caption small{font-size:13px;line-height:1.5;color:#666968}
 .art{width:59.3%;height:72%;position:absolute;right:-3.75%;top:13%;display:flex;flex-direction:column;align-items:center}
@@ -195,7 +188,6 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-height:510px){#reference{width:min(96vw,660px)}}
 @media(max-width:940px){
  :root{--edge:5vw}
- .bar nav{gap:22px}
  .art{right:-4%;width:56%}
  .hero-text,.inside-text{width:48%}
  .hero-text p{font-size:15px}
@@ -208,10 +200,8 @@ html:has(dialog[open]){overflow:hidden}
  .inspector p{font-size:14px}
 }
 @media(max-width:744px),(max-width:960px) and (max-aspect-ratio:4/5){
- :root{--edge:6.1vw;--bar:clamp(54px,7.2svh,72px)}
- .identity{font-size:20px;gap:7px}
- .manual,.open-model span{font-size:13px}
- .bar nav{display:none}
+ :root{--edge:6.1vw}
+ .open-model span{font-size:13px}
  .phase{display:flex;flex-direction:column;align-items:flex-start;min-height:max(var(--vh),670px);padding-bottom:18px}
  .hero,.inside{padding-top:calc(var(--bar) + clamp(24px,4.32svh,60px))}
  .hero-text,.inside-text{width:100%}
@@ -224,7 +214,8 @@ html:has(dialog[open]){overflow:hidden}
  .art{position:relative;width:108%;flex:1;min-height:205px;inset:auto;align-self:center;margin:1.7svh 0 0}
  .art .frame{position:absolute;inset:0 0 43px;height:auto}
  .open-model{position:absolute;inset:0}
- .start-caption{position:relative;bottom:0;font-size:13px;width:100%;margin-top:1.5svh}
+ .start-caption{position:relative;bottom:0;font-size:13px;width:100%;margin-top:1.5svh;flex-wrap:wrap;row-gap:2px}
+ .hero .start-caption small{width:100%}
  .start-caption small{font-size:11px}
  .start-caption a{gap:4px}
  .start-caption .icon{height:16px;width:16px}
@@ -306,7 +297,6 @@ html:has(dialog[open]){overflow:hidden}
 .spot span::before{width:16px;left:-16px}
 }
 @media(max-height:650px) and (min-width:745px){
- :root{--bar:56px}
  .phase{min-height:590px}
  .art{height:68%;top:16%}
  .start-caption{bottom:1%}
@@ -331,7 +321,6 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.lift{filter:none}.voice-mark.incoming{transition:none}}
 @media print{
- .topbar{position:static}
  .open-model,.start-caption,.locate,#membership,.orbit,.options,.tools{display:none!important}
  .poster{display:grid!important}
  .journey,.stage,.phase{height:auto!important;position:relative!important;inset:auto!important;opacity:1!important;min-height:500px!important;break-inside:avoid}

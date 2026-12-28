@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f2">
+<title>使用手册 · DMR Tier III</title>
+<meta name="description" content="从第一次写卡配网、装板开站到跨站通话。查询换卡恢复、OTA 更新、登录与故障排查步骤。">
+<meta property="og:title" content="使用手册 · DMR Tier III">
+<meta property="og:description" content="从第一次写卡配网、装板开站到跨站通话。查询换卡恢复、OTA 更新、登录与故障排查步骤。">
+<meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/art/network.webp">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../site.css?v=pages">
+<script type="module" src="../site.js?v=pages"></script>
+</head>
+<body>
+<a class="skip" href="#guide">跳到正文</a>
+<svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol></svg>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="../" aria-label="DMR Tier III 首页"><img src="../mark.svg" alt="" width="32" height="28">DMR Tier III</a>
+    <a href="../board/" class="board-link pocket"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+    <button class="menu-toggle" type="button" aria-label="菜单" aria-controls="site-links" aria-expanded="false" hidden><i></i><i></i></button>
+    <nav id="site-links" aria-label="主导航">
+      <a href="../#topology">站点互联</a>
+      <a href="../system/">系统架构</a>
+      <a href="../board/" class="board-link"><svg class="cube" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 1.5 9 5.2v10.6l-9 5.2-9-5.2V6.7zM3 6.7l9 5.3 9-5.3M12 12v10.5M7.5 4.1l9 5.2"/></svg>双工板 3D</a>
+      <a href="../radio/">手台写频</a>
+      <a href="../guide/" aria-current="page">使用手册</a>
+      <a href="../downloads/">下载</a>
+      <a href="../downloads/#join" class="join-link">申请试用 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="handbook" id="guide" aria-labelledby="start">
+  <div class="wrap guide-grid" id="start-here">
+    <div class="guide-nav">
+      <h1 id="start">使用手册</h1>
+      <form role="search" class="find" hidden>
+        <label class="sr" for="search">搜索使用手册</label>
+        <div class="query">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/></svg>
+          <input type="search" id="search" aria-controls="matches" autocomplete="off" maxlength="72" placeholder="搜索配网、写频、换卡、OTA…">
+        </div>
+        <p role="status" id="result-count" class="sr"></p>
+        <div id="matches" hidden></div>
+      </form>
+      <nav class="contents" aria-label="常用操作">
+        <a href="#install">第一次装机</a>
+        <a href="#restore">老站换卡</a>
+        <a href="../radio/">手台写频</a>
+        <a href="#first-call">跨站试呼</a>
+        <a href="#update">更新盒子软件</a>
+      </nav>
+    </div>
+    <div class="chapters">
+      <section id="opening">
+        <h2>安装和开站</h2>
+        <details id="install" data-keys="第一次装机 安装指南 新手 首装 兼容 型号 单工 刷卡 SD TF 卡 镜像 下载 整机 准备">
+          <summary>首次安装和写卡</summary>
+          <div>
+            <p>盒子里已有系统卡，接好天线后直接<a href="#wifi">配网</a>。给老站换卡请看<a href="#restore">恢复原站</a>。</p>
+            <p>自行装机需要<a href="../board/#check">兼容的 MMDVM 双工板</a>和支持 DMR Tier III 的手台。单工板暂不支持。板号看不清时，拍下板子两面发给 <a href="../downloads/#join">BH3HOV</a>。</p>
+            <p>写卡前，先了解并确认接受<a href="../downloads/#join">远程维护权限</a>。保留原卡，用 <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> 选自定义镜像，把收到的 <code>.img.xz</code> 写入一张可清空的备用卡。核对目标卡，跳过系统个性化，等校验通过。断电插卡，接好天线再上电。</p>
+            <a href="#wifi">连接网络</a>
+          </div>
+        </details>
+        <details id="wifi" data-keys="配网 连接网络 WiFi 无线 网络 热点 网线 连不上 找不到 路由器 IP 地址 SSID 搜不到 管理后台">
+          <summary>配网：Wi-Fi 或网线</summary>
+          <div>
+            <p>用网线接路由器，可以跳到第 3 步。无线连接时，手机需要切换两次网络。</p>
+            <ol>
+              <li>手机连上 <code>DMR-Setup-</code> 开头的热点。即使提示「无互联网」也保持连接，用浏览器打开 <a href="http://10.42.0.1/">10.42.0.1</a>。</li>
+              <li>记下设备尾号和页面上的管理地址。等扫描完成后，选家里的 Wi-Fi，输入密码并点「连接」。没搜到的话，可以手动填写网络名称。</li>
+              <li>手机连回盒子所在的局域网，打开刚才的地址或 <a href="http://raspberrypi.local/">raspberrypi.local</a>，核对设备尾号。打不开就用路由器显示的盒子 IP。若设置热点重新出现，连回去看提示，不用重写卡。</li>
+            </ol>
+            <p>在管理页填入呼号并保存。个人 ID 填在手台里。</p>
+            <a href="#board">首次安装</a>　<a href="#restore">原板换卡</a>　<a href="#power">已安装，准备开站</a>
+          </div>
+        </details>
+        <details id="board" data-keys="首次 安装 短接点 短节点 跳线 JP1 BH3BBU YH20210226V2.2.2 焊盘 焊锡 审批 刷固件 MCU 刷板">
+          <summary>申请安装双工板固件</summary>
+          <div>
+            <p>新板首次安装前，在管理页核对板型，也可以<a href="../board/">对照双工板 3D 图解</a>。免短接的版本不用动焊点。老站换卡请直接<a href="#restore">恢复原站</a>。</p>
+            <a class="jump" href="../board/#jp1">
+              <span><b>BH3BBU · YH20210226V2.2.2</b><em>在 3D 模型里找短接点 JP1 ↗</em></span>
+              <svg viewBox="0 0 114 70" aria-hidden="true"><rect x="1" y="1" width="112" height="68" rx="10" fill="#084672" stroke="none"/><path d="M23 17h68" stroke="#e8dcbd" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 34"/><path d="M23 17h68" stroke="#0e2439" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 34"/><rect x="37" y="35" width="40" height="22" fill="none" stroke="#ff7941" stroke-width="3" rx="5"/><path d="M43 40H55V52H43ZM59 40H71V52H59Z" fill="#d4d3d3" stroke="none"/></svg>
+            </a>
+            <p>也可<a href="../board/jp1.png">直接看 JP1 定位图</a>。先完全断电再接触实板。两种图示均只供这一版蓝板定位，不是焊接指令。版号不一致、没有丝印或触点对不上，请先<a href="../downloads/#join">核对板型</a>。</p>
+            <p>在管理页点「申请安装固件」。批准后，仍需机主核对实物、接线和供电，确认覆盖旧程序和开启读保护，再点「开始安装」。解除读保护会擦除芯片。</p>
+            <p>保持供电和联网，按页面提示查看进度和复验结果。未确认完成前，别重复刷写。</p>
+            <a href="#power">复验通过后设置频率和功率</a>
+          </div>
+        </details>
+        <details id="restore" data-keys="老站换卡 换卡 恢复原站 旧版 老用户 换板 重刷 备份">
+          <summary>更换系统卡后恢复原站</summary>
+          <div>
+            <p><b>仍用原来的双工板时</b>，配网后填原呼号，等盒子核验。无需复制旧卡文件、调整跳线或申请新装。识别成功后，填回原先获准的频率和功率，核对后确认启动。</p>
+            <p>原站获批的联网权限在有效期内会自动恢复。之前手动暂停过跨站的，按页面提示恢复。没申请过联网的站，仍需<a href="#connect">申请联网</a>才能跨站。</p>
+            <p>一直停在恢复中，重新打开同一台盒子的管理页查看结果。未识别时先检查连接，按提示重新识别。换了板或缺原记录时，请<a href="../downloads/#join">联系核对</a>，不要反复重装。</p>
+            <a href="#connect">检查跨站语音状态</a>
+          </div>
+        </details>
+        <details id="power" data-keys="开站 频率 偏移 功率 检查 天线 发射 控制信道">
+          <summary>设置收发频率和功率</summary>
+          <div>
+            <p>按<b>基站的收发方向</b>填写获准的频率。例如，基站的发射频率对应手台的接收频率。页面有功率选项时，请选好档位。百分比不能直接换算成瓦数，最低档也会发射。</p>
+            <p>核对天线、频率和功率后再确认启动，控制信道会持续发射。等页面自检通过，记下本站参数。若状态未确认，不要重复启动，先等复核或联系协助。</p>
+            <a href="../radio/">手台写频</a>
+          </div>
+        </details>
+      </section>
+      <section id="writing">
+        <h2>手台写频与通话</h2>
+        <p>参数在盒子管理页的「手台写频」里。使用别人的站，请站主按手台品牌提供网络、站号、频率计划和获准话组，并确认你的个人 ID。无须索取管理账号。</p>
+        <div class="brand-guides"><a href="../radio/#radio">海能达 CPS 写频 <svg aria-hidden="true"><use href="#go"/></svg></a><a href="../radio/#motorola">摩托罗拉 RM 写频 <svg aria-hidden="true"><use href="#go"/></svg></a></div>
+        <details id="connect" data-keys="接入 申请 联网 入网 审批 核心网 单站 跨站 认证">
+          <summary>申请接入核心网</summary>
+          <div>
+            <p>在盒子「核心与联网」里提交跨站申请。安装固件和接入核心网需要分别审批。只在本站通话可以跳过这一步。</p>
+            <p>获批后看「跨站语音」是否已认证。若手动暂停过，点「恢复跨站」，不用重新申请。按切网后管理页给出的网络和站点参数核对手台；升级盒子不会自动改写手台。</p>
+            <a href="#first-call">试一次跨站组呼</a>
+          </div>
+        </details>
+        <details id="first-call" data-keys="跨站试呼 首通 试呼 跨站呼叫 跨站通话 组呼 PTT 无声 对讲">
+          <summary>跨站组呼测试</summary>
+          <div>
+            <p>两部手台可以先在本站试通。测跨站时，<a href="#connect">确认两站的跨站语音均已认证</a>。请对方在另一座站登记，双方加入同一个获准话组。</p>
+            <p>按住 PTT，听到允许提示音后讲话。松开 PTT 等对方回答，先别按挂机键。双方都听清了，再挂机结束通话。</p>
+            <a href="#silent">排查收不到回话的问题</a>
+          </div>
+        </details>
+      </section>
+      <section id="help">
+        <h2>更新与故障排查</h2>
+        <details id="update" data-keys="更新盒子软件 软件 OTA 更新 升级 回退 回滚 预约 卡住">
+          <summary>OTA 软件更新与回退</summary>
+          <div>
+            <p>盒子管理页「系统更新」或「软件更新」→「检查更新」。有新版本时，点一次「预约升级」。盒子能上网就可以检查更新，无须开通跨站语音。</p>
+            <p>保持通电联网，等空闲安装。短暂断开后先回到管理页看版本和结果。提示「已恢复原版本」表示这次没升上去，不要重写卡。若状态未确认或长时间没有进展，把页面提示发给支持人员。</p>
+            <p>这里更新的是盒子软件，不会同时刷写电路板或屏幕。<a href="../downloads/">查找屏幕固件 →</a></p>
+          </div>
+        </details>
+        <details id="pending" data-keys="申请 审批 等待服务器接管 维护网 登录 tailscale SSH">
+          <summary>提交申请后一直显示等待</summary>
+          <div>
+            <p>「申请已保存」只说明本机记下了申请，不代表服务器已经收到。保持联网，不用重复提交。首次联网正在校时时，等校时完成再继续。</p>
+            <p>若提示维护网需要登录，按「维护网 · Tailscale」的提示办理。仍未变化时，私下提供呼号、设备尾号和页面原文即可，不要发送密码、密钥或登录链接。</p>
+          </div>
+        </details>
+        <details id="silent" data-keys="注册 登记 不上线 没声音 听不见 断续 收不到 单站">
+          <summary>无法登记或接通后没有声音</summary>
+          <div>
+            <p><b>没登记：</b>先确认本站控制信道已启动、手台锁定正确站点，再核对网络类型、个人号和收发方向。不要把信道号当成站点标识。</p>
+            <p><b>能登记但无声：</b>先在同一站试通。若同站正常，再核对两边的语音认证、话组和组附着。只听到一边时，请记录谁发、谁听和大概时间，别急着重装。</p>
+            <a href="../radio/">核对写频参数 →</a>
+          </div>
+        </details>
+        <details id="screen" data-keys="TJC 串口屏 陶晶驰 四针 屏幕 固件 适配器 主题">
+          <summary>串口屏亮了，数据不更新</summary>
+          <div>
+            <p>在盒子管理页核对串口屏的完整型号和接线方式，确认已启用对应的屏幕适配器。调整接线前先断电。不要刷入其他型号的固件。</p>
+            <a href="../firmware/">按型号查看屏幕固件</a>
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap">
+  <a href="../">DMR Tier III</a>
+  <a href="../board/#layers">板卡装配</a>
+  <a href="../board/#jp1">JP1 定位</a>
+  <a href="../guide/">使用手册</a>
+  <a href="../downloads/#join">联系与试用</a>
+  <a href="https://github.com/Cao150702">BH3HOV ↗</a>
+</footer>
+</body>
+</html>
