@@ -31,18 +31,29 @@ a svg,.expand-model svg{width:19px;height:19px}
 .join-link svg{transform:rotate(45deg)}
 .menu-toggle{display:none}
 #story{background:var(--paper);overflow:hidden;overflow:clip}
-.front{display:grid;grid-template-columns:43% 55%;gap:2%;align-items:center;min-height:clamp(510px,76svh,830px);padding-block:clamp(28px,3.5vw,72px)}
+.front{display:grid;grid-template-columns:41% 57%;gap:2%;align-items:center;min-height:clamp(510px,76svh,820px);padding-block:clamp(18px,2.2vw,46px)}
 .product-copy{position:relative;z-index:2;padding-bottom:2.3vw}
-.product-copy h1{font-size:clamp(44px,5.03vw,80px);letter-spacing:-.055em;line-height:1.2}
-.product-copy span,.radio-cover p span{white-space:nowrap}
-.product-copy p{font-size:clamp(17px,1.33vw,21px);line-height:1.84;max-width:23.8em;margin:clamp(18px,1.8vw,30px) 5% 0 0;color:#43494d;text-wrap:balance}
+.product-copy h1{font-size:clamp(40px,4.37vw,64px);letter-spacing:-.048em;line-height:1.2}
+.radio-cover p span{white-space:nowrap}
+.product-copy p{font-size:clamp(17px,1.33vw,21px);line-height:1.84;max-width:22em;margin:clamp(18px,1.8vw,30px) 7% 0 0;color:#43494d;text-wrap:pretty}
 .hero-links{margin-top:clamp(24px,2.6vw,44px);gap:clamp(22px,2.6vw,46px)}
 .primary{color:white;background:#192027;border-radius:6px;padding:0 23px;min-height:52px;gap:23px}
 .primary:hover{background:#343e48}
 .quiet{width:max-content;gap:8px}
 .primary svg,.quiet svg,.radio-brands svg{transition:transform .25s var(--ease)}
 .primary:hover svg,.quiet:hover svg,.radio-brands a:hover svg{transform:translateX(4px)}
-.device{position:relative;margin-top:1vw;min-width:0;isolation:isolate}
+.network{position:relative;width:118%;margin-left:-7%;pointer-events:none}
+.network img,.network svg{display:block;width:100%;height:auto}
+.network svg{position:absolute;inset:0;stroke-linecap:round}
+.net-standby{stroke:#325a73;stroke-width:2.4;stroke-dasharray:6 8}
+.net-route{stroke:#ed6828;stroke-width:3.7}
+.net-signal{stroke:#fff9db;stroke-width:3;stroke-dasharray:6 104;stroke-dashoffset:6}
+.net-signal use{animation:relay 4.8s linear infinite}
+.net-signal use+use{animation-delay:1.45s}
+.ripple{stroke:#f06521;stroke-width:2.5;animation:broadcast 2.4s ease-out infinite}
+@keyframes relay{34%,100%{stroke-dashoffset:-102}}
+@keyframes broadcast{0%{transform:scale(.56);opacity:.9}75%,100%{transform:scale(1.6);opacity:0}}
+.device{position:relative;margin:20px auto 0;max-width:430px;isolation:isolate}
 .assembly{position:relative;aspect-ratio:1.6;pointer-events:none}
 .assembly::before{content:"";position:absolute;bottom:7%;width:75%;height:21%;left:14%;background:#15212d33;filter:blur(25px);transform:rotate(-9deg);border-radius:60%;transition:transform .72s var(--ease),opacity .72s}
 .projection,.projection .pi,.projection .rf,.pin-lines{position:absolute;transition:transform .76s var(--ease),filter .74s var(--ease)}
@@ -67,9 +78,9 @@ a svg,.expand-model svg{width:19px;height:19px}
 .spread .expand-model::after{cursor:zoom-out}
 .device figcaption a{position:relative}
 .device figcaption a:not(:first-child)::before{position:absolute;left:-14px;content:"";width:1px;height:15px;background:#bfc6c7}
-.specs{display:grid;grid-template-columns:32% 1fr;gap:11%}
+.specs{display:grid;grid-template-columns:37% minmax(0,1fr);gap:7%}
 #kit{border-top:1px solid var(--line)}
-.spec-intro p{margin:24px 0 10px;max-width:19em;color:var(--muted)}
+.spec-intro p{margin:18px 0 5px;max-width:25em;color:var(--muted)}
 .spec-body article{display:grid;grid-template-columns:1fr max-content;align-items:baseline;column-gap:20px;margin:0 0 28px;row-gap:10px}
 .spec-body h3{font-size:clamp(19px,1.72vw,25px);line-height:1.4;letter-spacing:-.025em}
 .spec-body article+article{border-top:1px solid var(--line);padding-top:26px}
@@ -260,7 +271,7 @@ footer a:first-child{font-size:17px;color:var(--ink);margin-right:auto;font-weig
 @media(max-width:1120px){
   .wrap{width:90%}
   .front{min-height:clamp(460px,68svh,630px)}
-  .specs{gap:8%}
+  .specs{gap:6%}
   .resources{gap:6%}
   .contact{gap:15px}
   .contact img{width:118px}
@@ -288,10 +299,13 @@ footer a:first-child{font-size:17px;color:var(--ink);margin-right:auto;font-weig
   .mast.open #site-links a{padding-block:13px}
   .front{grid-template-columns:42% 56%;min-height:470px}
   .product-copy p{font-size:16px;margin-right:0}
-  .product-copy h1{font-size:clamp(39px,5vw,48px)}
+  .product-copy h1{font-size:4.55vw}
   .primary{min-height:48px;gap:13px;padding:0 18px}
-  .hero-links{font-size:15px}
+  .hero-links{font-size:15px;gap:18px}
   .device figcaption{font-size:13px}
+  .part-name{font-size:12px}
+  .rf-label{top:0;left:0}
+  .pi-label{right:-1%;bottom:1%}
   .air-grid{gap:5%}
   .trace button{grid-template-columns:26px 6.7em 1fr;padding-inline:8px}
   .slots figure{padding:18px 23px 18px 14px}
@@ -313,20 +327,21 @@ footer a:first-child{font-size:17px;color:var(--ink);margin-right:auto;font-weig
 }
 @media(max-width:720px){
   .wrap{width:89%}
-  .front{grid-template-columns:1fr;gap:clamp(32px,7vw,40px);min-height:0;padding-block:clamp(36px,7.2vw,52px) 24px}
+  .front{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0;padding-block:clamp(36px,7.2vw,52px) 18px}
+  .network{width:120%;margin-left:-10%}
+  .net-standby{stroke-width:3.5}
+  .net-route{stroke-width:5.2}
+  .net-signal{stroke-width:4.2}
   .product-copy{padding-bottom:0}
-  .product-copy h1{font-size:clamp(37px,9.7vw,53px)}
+  .product-copy h1{font-size:clamp(30px,10vw,53px)}
   .product-copy p{font-size:clamp(16px,3vw,18px);line-height:1.73;margin-top:14px;max-width:29em}
-  .hero-links{margin-top:22px;gap:27px}
+  .hero-links{margin-top:22px;gap:clamp(15px,6vw,27px)}
   .primary{padding-inline:18px}
-  .device{width:min(97%,464px);margin:3px auto 0}
+  .device{width:97%;margin-top:18px}
   .projection{width:106%;left:-3%}
   .device figcaption{margin-top:15px;font-size:13px;gap:24px}
   .device figcaption>a,.expand-model{gap:6px}
   .device figcaption a:not(:first-child)::before{left:-12px}
-  .part-name{font-size:12px}
-  .rf-label{top:0;left:0}
-  .pi-label{right:-1%;bottom:1%}
   .rf{filter:drop-shadow(2px 8px 5px #0b1d2e45)}
   .pi{filter:drop-shadow(1px 6px 7px #0b1d2e26)}
   .assembly::before{filter:blur(12px)}

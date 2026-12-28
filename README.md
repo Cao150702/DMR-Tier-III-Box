@@ -1,8 +1,14 @@
-# DMR Tier III · 把 MMDVM 盒子变成集群基站
+# [DMR Tier III · 数字集群通信系统](https://cao150702.github.io/DMR-Tier-III-Box/)
+
+我们开发了基站软件、核心网和网页调度台。不同基站下的手台可以跨站组呼、互发短信。调度员能在浏览器里呼叫手台，在地图上查看手台上报的位置。
+
+[跨站通话演示](https://cao150702.github.io/DMR-Tier-III-Box/#topology)　·　[系统架构](https://cao150702.github.io/DMR-Tier-III-Box/#inside)　·　[接入指南](https://cao150702.github.io/DMR-Tier-III-Box/#guide)
+
+![四座基站通过核心网互联，两侧的手台分别接入当地基站](art/network.webp)
 
 **[MMDVM 盒子软件](https://cao150702.github.io/DMR-Tier-III-Box/#box)　·　[中继台改装](https://cao150702.github.io/DMR-Tier-III-Box/#retrofit)　·　[联系 BH3HOV](https://cao150702.github.io/DMR-Tier-III-Box/#join)**
 
-[站点互联](https://cao150702.github.io/DMR-Tier-III-Box/#topology)　·　[系统架构](https://cao150702.github.io/DMR-Tier-III-Box/#inside)　·　[空中接口](https://cao150702.github.io/DMR-Tier-III-Box/#air)　·　[双工板 3D 定位](https://cao150702.github.io/DMR-Tier-III-Box/board/#jp1)　·　[使用手册](https://cao150702.github.io/DMR-Tier-III-Box/#guide)
+[空中接口](https://cao150702.github.io/DMR-Tier-III-Box/#air)　·　[双工板 3D 定位](https://cao150702.github.io/DMR-Tier-III-Box/board/#jp1)
 
 ## MMDVM 盒子软件
 
