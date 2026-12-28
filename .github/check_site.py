@@ -15,6 +15,7 @@ approved = {
     "art/duplex-small.webp": "177e86a0e2f81de334d26193059175df4575ccac7ec5515d3cab39145245daf5",
     "art/duplex.webp": "a1e4451e3a59a2a2260e5bb2601ed35515f5cb0c0d092e4a967815e06380ffe7",
     "art/field-radio.webp": "8c773336743621f746371689ff2c325a7e1145e0efdec09c73243c738c78c862",
+    "art/network.webp": "36489f2e01534704b3cc75e0004748b177f31f1e080197428cec604fcc766a10",
     "art/pi-small.webp": "a4ad808af593f71ae3a0837c1ade091f3f99aee99d904acfa110688d41034e92",
     "art/pi.webp": "db90f330b838d882722beeea8645422cf0b18eb2933dfdfe30d84d7f8a6c1a7a",
     "board/jp1.png": "a71f6488380b07595243e2ad6d36d708146ae1736be25425511ed3d3bd53c3ac",
@@ -142,6 +143,11 @@ assert {
     "bh3hov.png", "https://github.com/Cao150702", "board/#jp1", "board/jp1.png", "#motorola", "#radio",
     "site.js", "tour/tour.js", "art/duplex.webp", "art/pi.webp", "art/field-radio.webp",
 } <= site.urls
+cover = html.split('<section id="story"', 1)[1].split("</section>", 1)[0]
+equipment = html.split('<section id="kit"', 1)[1].split("</section>", 1)[0]
+assert all(item in cover for item in ('src="art/network.webp"', 'href="#topology"', 'href="#guide"'))
+for item in ('src="art/duplex.webp"', 'src="art/pi.webp"', 'class="expand-model"', 'href="board/#jp1"'):
+    assert item in equipment and item not in cover, item
 assert "radio-local" not in site.ids and "单站通话" not in html
 assert {"../", "../#guide", "main.js", "jp1.png"} <= board.urls
 assert "The MIT License" in board_html and "three.js authors" in board_html
