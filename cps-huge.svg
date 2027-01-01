@@ -29,7 +29,7 @@
  <text x="185" y="177">1</text>
  <text x="185" y="215" fill="#0958ac">看本站参数</text>
  <text x="185" y="253" fill="#455468">CPS 自动生成</text>
- <text x="185" y="291">A</text>
+ <text x="185" y="291" fill="#455468">按原方案</text>
  <g fill="#646d77" font-size="14">
   <text x="342" y="62">▼</text><text x="342" y="290">▼</text>
   <text x="342" y="100">↕</text><text x="342" y="138">↕</text>

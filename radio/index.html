@@ -5,13 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f5f2">
 <title>手台写频 · DMR Tier III</title>
-<meta name="description" content="海能达 CPS 和摩托罗拉 RM 的集群写频教程，核对网络、站点、个人 ID 与话组，完成后进行试呼。">
+<meta name="description" content="海能达 CPS 如何填基准频率、信道编号和扫描列表，摩托罗拉 RM 如何填中继器收发频率。按品牌核对个人号、话组和网络，写频后试呼。">
 <meta property="og:title" content="手台写频 · DMR Tier III">
-<meta property="og:description" content="海能达 CPS 和摩托罗拉 RM 的集群写频教程，核对网络、站点、个人 ID 与话组，完成后进行试呼。">
+<meta property="og:description" content="海能达 CPS 如何填基准频率、信道编号和扫描列表，摩托罗拉 RM 如何填中继器收发频率。按品牌核对个人号、话组和网络，写频后试呼。">
 <meta property="og:image" content="https://cao150702.github.io/DMR-Tier-III-Box/art/field-radio.webp">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
 <link rel="stylesheet" href="../navigation.css">
 <link rel="stylesheet" href="../site.css?v=pages">
+<style>
+#radio h3{color:var(--ink);font-size:1.1em;line-height:1.5;letter-spacing:0;margin:1.4em 0 .4em}
+#radio .cps-key{border-left:3px solid var(--link);padding-left:14px;margin-bottom:16px}
+#radio .cps-key p+p{margin-top:6px}
+#radio .cps-example{background:var(--paper);margin-top:16px;padding:12px 14px;break-inside:avoid}
+#radio .cps-example figcaption{margin:0 0 6px;font-size:inherit}
+#radio table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;line-height:1.5;margin:10px 0}
+#radio th,#radio td{border-top:1px solid var(--line);padding:5px 4px}
+#radio th{color:var(--ink);font-weight:600}
+#radio .cps-example caption{text-align:left;padding-bottom:4px;font-weight:600;color:var(--ink)}
+#radio .cps-example .fill{color:#0755a0;background:#eaf3ff;font-weight:600}
+#radio .cps-example .readback{background:#fff}
+#radio .cps-example p+p{margin-top:6px}
+@media(max-width:420px){#radio table{font-size:14px}}
+</style>
 <script type="module" src="../site.js?v=pages"></script>
 </head>
 <body>
@@ -39,7 +54,7 @@
     <img src="../art/field-radio.webp" width="1900" height="826" alt="" fetchpriority="high">
     <div class="wrap">
       <h1 id="numbers-heading">手台写频</h1>
-      <p>同一个话组，<span>海能达</span>和<span>摩托罗拉</span>填的组号可能不同。先在盒子管理页选好手台品牌。</p>
+      <p>先在盒子「手台写频」里选品牌。<span>海能达</span>填手台的基准频率，<span>摩托罗拉</span>填中继器的实际频率。</p>
       <div class="radio-brands">
         <a href="#radio">海能达 CPS <svg aria-hidden="true"><use href="#go"/></svg></a>
         <a href="#motorola">摩托罗拉 RM <svg aria-hidden="true"><use href="#go"/></svg></a>
@@ -50,7 +65,7 @@
     <summary>写频参数对照</summary>
     <dl>
       <dt>网络</dt><dd>以归属站管理页为准。已切到「巨网 / 1」的站，按所选品牌的参数填写。这里的网络类型和无线电覆盖距离无关。</dd>
-      <dt>站号和信道号</dt><dd>站号标识基站。信道号（LCN）对应频率计划中的收发频点。手台的接收频率要对准基站的发射频率。</dd>
+      <dt>站号和信道号</dt><dd>站号标识基站。信道号（LCN）决定用哪一对频率。基站发射时手台接收，手台发射时基站接收。</dd>
       <dt>个人 ID</dt><dd>每部手台用自己的号码，不能用呼号代替。</dd>
       <dt>话组</dt><dd>单呼拨个人号。收听组呼要在手台上加入相应话组。异地的两部手台可使用各自基站的频率，跨站通话不要求两地同频。</dd>
     </dl>
@@ -59,27 +74,78 @@
 <section class="radio-manual wrap" aria-labelledby="programming">
   <div class="radio-note">
     <h2 id="programming">按品牌写频</h2>
-    <p>用户 ID、站号和频率要用本站提供的参数。使用别人的基站时，请站主提供对应品牌的写频表，不需要管理账号。</p>
+    <p>同一个话组，不同品牌填的组号可能不同。使用别人的基站时，请站主确认你的个人号，提供对应品牌的写频表，不需要管理账号。</p>
     <a class="quiet" href="../guide/#first-call">写好后试呼 <svg aria-hidden="true"><use href="#go"/></svg></a>
   </div>
   <div class="chapters">
-    <details id="radio" data-keys="海能达写频 Hytera CPS-P3">
+    <details id="radio" data-keys="海能达写频 Hytera CPS-P3 收发写反 频率基准 基准频率 RX TX 载波">
       <summary>海能达 CPS 写频</summary>
       <div>
-        <p>先读出并备份配置。以下菜单在「DMR 集群设置」下，具体数值请看盒子管理页。</p>
+        <div class="cps-key">
+          <p><b>基准频率是信道 1 的频率。</b>本站实际收发频率只用来核对。只有本站用信道 1 时，两者才相同。</p>
+          <p><b>手台接收的是基站发出来的信号，手台发射的信号由基站接收。</b>盒子「手台写频 → 海能达 CPS」已按手台方向换算，照同名栏填，不要再对调。不要从基站设置页照抄。</p>
+        </div>
+        <p>以 PD980 和海能达 iM CPS 9.2.1.4 为例。接好写频线，点「读频」，另存原配置。展开左侧「DMR 集群设置」。如果只有常规或 PDT 菜单，先确认手台支持 DMR Tier III。</p>
+
+        <h3>1　选择固定控制信道</h3>
+        <p>打开「扫描 → 扫描设置 → 公共扫描参数」，把「控制信道计划」设为「固定控制信道」。再打开「扫描 → 固定信道」。只用本站时，「扫描模式」选「段 1」。</p>
+
+        <h3>2　上方填基准，下方填信道号</h3>
+        <p><b>上方「固定控制信道参数」：</b>照盒子同名项填写「接收基准频率」「发射基准频率」（MHz），再选「控制信道间隔」（kHz）。间隔是相邻信道的步进，不是收发频差。找不到相同的间隔，先向站主确认，别选近似值。</p>
+        <p><b>下方「固定控制信道列表」：</b>点「增加」，只填本站的「信道编号」（LCN）。别填进「序号」或「基站编号」。已有这一行就不用再加。填完点旁边的空白处。</p>
+        <p>看这一行由 CPS 自动算出的两列：<b>手台接收 = 基站发射，手台发射 = 基站接收。</b>RX 是接收，TX 是发射。任一列不符，先别写频。刚好反了就查两格基准；两列都偏了同样的数，先查间隔和信道编号。</p>
+        <figure class="cps-example">
+          <figcaption><b>假想算例</b> · 只演示计算，请勿照此写频或发射。</figcaption>
+          <table>
+            <caption>上方 · 按顺序填三格</caption>
+            <tbody>
+              <tr><th scope="row">接收基准频率</th><td class="fill">409 MHz</td></tr>
+              <tr><th scope="row">发射基准频率</th><td class="fill">400 MHz</td></tr>
+              <tr><th scope="row">控制信道间隔</th><td class="fill">12.5 kHz</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>下方 · 只填编号，右边两列只核对</caption>
+            <thead><tr><th scope="col">信道编号</th><th scope="col">接收频率</th><th scope="col">发射频率</th></tr></thead>
+            <tbody><tr><td class="fill">2001</td><td class="readback">434 MHz</td><td class="readback">425 MHz</td></tr></tbody>
+          </table>
+          <p>在这个例子里，基站发 434、收 425 MHz。若 CPS 下方显示接收 425、发射 434，就是收发写反了；应改上方两格基准，不要把 434 和 425 填进去。</p>
+          <p>为什么差了 25 MHz？从信道 1 起算，到信道 2001，两边各加 (2001 − 1) × 12.5 kHz = 25 MHz。CPS 会自动计算。</p>
+        </figure>
+
+        <h3>3　让手台扫描刚加的信道</h3>
+        <p>打开「扫描 → 段扫描列表 → 段 1」，从左侧选本站信道，点「增加」。<b>右侧「成员」才是手台会扫的信道。</b>只用本站时，右侧只留本站信道；需要漫游时按网络提供的扫描计划设置。</p>
+
+        <h3>4　核对归属网络</h3>
+        <p>打开「网络 → 网络 → 归属网络参数」，按归属站写频表填写。<b>本地站点标识</b>不是系统识别码（SIC），也不是信道编号。</p>
+        <p>只有盒子已切到<b>巨网 / 1</b>且不分区时才照下图设置：选巨网（Huge），网络标识填 1，区域码长度（LA）填 0，地级区域标识填 1。</p>
+        <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
+          <img src="../cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
+          <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成，控制信道类型保留本站方案。</figcaption>
+        </figure>
+
+        <h3>5　填个人号，把话组加到手台</h3>
+        <p><b>个人号：</b>进「拨号方案 → 拨号模式」，「拨号规则」选 CPS-P3，再填「对讲机 ID」。联网用本人已登记的个人号；单站每部手台用不同的号码。</p>
+        <p><b>组号：</b>进「联系人 → 组呼」，在「组呼联系人列表」找到或新增话组。类型可选时选「参与组」。联网公用组的「组呼 ID」填 <b>80020900</b>，不要改第一行的个人 ID。单站可自选组号，同组手台保持一致。</p>
+        <p><b>组附着：</b>在本页「增强」里关闭「当前组上报」，勾选「组附着」。两项互斥，「登记时组附着」不能替代它。</p>
+        <p>接着核对两张成员表。每次都从左侧选中，点「增加」，已在右侧的不用重复加。</p>
+        <ol>
+          <li>「联系人 → 组群 → 组群 1」：把刚才的<b>组呼</b>加入右侧「成员」。</li>
+          <li>「联系人 → 组群列表 → 组群列表」：把<b>组群 1</b>加入右侧「成员」。</li>
+        </ol>
+
+        <h3>6　检查兼容性，写入后读回</h3>
+        <p>到「开发参数」底部的「功能兼容性」，逐项选对应的 DMR 标准版本。此例的组附着和话语抢占（话音抢占）均选 DMR V1.7.1。只有海能达选项的保持原值。再回「组呼 → 增强」确认组附着仍已勾选。</p>
+        <p>另存新配置，点「写频」。完成后再点「读频」，核对两项基准、信道编号、段成员、网络、个人号和组附着。盒子升级或切网不会自动改写手台。</p>
+
+        <h3>7　先登记，再入组试呼</h3>
+        <p>等手台登记到本站，选刚加的组群和话组。确认组附着成功后，找同站同组的另一部手台。等话组空闲，按住 PTT，听到允许提示再讲话，松键听对方回话。对方松键约 3 秒后你再讲一句，最后挂机。两边都要能听清开头和结尾。</p>
         <dl>
-          <dt>对讲机 ID</dt><dd>「拨号方案 → 拨号模式」选 CPS-P3。单站各台用不同的个人号，联网用本人已登记的个人号。</dd>
-          <dt>话组与附着</dt><dd>「联系人 → 组呼」添加参与组 <b>80020900</b>。「组呼 → 增强」必须勾选<b>组附着</b>。单站可自选组号，同组手台保持一致。</dd>
-          <dt>归属网络</dt><dd>先在盒子管理页确认已切到<b>巨网 / 1</b>。在「网络 → 网络 → 归属网络参数」选巨网（Huge），网络标识填 1，不分区时区域码长度（LA）填 0，地级区域标识填 1。<b>本地站点标识</b>按归属站管理页填写，不要填系统识别码（SIC）或信道号。单站或尚未切网时按实际参数填写。
-            <figure style="max-width:422px;margin-top:12px;break-inside:avoid">
-              <img src="../cps-huge.svg" alt="海能达 CPS 归属网络示意图：巨网，网络标识 1，不分区时区域码长度 0、地级区域标识 1，本地站点标识看本站参数" width="422" height="324" style="display:block;width:100%;height:auto">
-              <figcaption>巨网 1 · 不分区示意图。系统码由 CPS 自动生成。</figcaption>
-            </figure>
-          </dd>
-          <dt>频率与扫描</dt><dd>频率基准、步进和频差与基站一致。手台接收对应基站发射。只用本站时，「扫描 → 段扫描列表 → 段 1」的右侧列表只保留本站信道号。盒子升级不会改写手台，改完记得写回手台。只切网络时不用改频率和个人号。</dd>
-          <dt>功能兼容性</dt><dd>把支持的版本选项改为对应的 DMR 标准版本，包括话音抢占和组附着。再检查一次组附着是否勾选。</dd>
+          <dt>一直没登记</dt><dd>请站主确认控制信道已启动，再查归属网络、个人号、段成员和列表里的收发频率。</dd>
+          <dt>已登记但找不到组或没入组</dt><dd>找不到组，查两张成员表；能选组但没附着，查组号和「组附着」勾选状态。</dd>
+          <dt>已入组但听不到回应</dt><dd>先确认双方在同一话组，轮流试讲。同站正常再查两站的跨站语音认证。<a href="../guide/#silent">排查单向无声</a></dd>
         </dl>
-        <a href="../guide/#first-call">先试本站</a>　<a href="../guide/#connect">申请跨站联网</a>
+        <a href="../guide/#first-call">跨站试呼</a>　<a href="../guide/#connect">申请跨站联网</a>
       </div>
     </details>
     <details id="motorola" data-keys="摩托写频 摩托罗拉写频 moto Motorola RM 写频 Capacity Max 信道计划">
@@ -88,7 +154,7 @@
         <p>适用于已开通 Capacity Max 的手台。用 RM 的「安排任务 → 读取」保存原配置。盒子上若提供「摩托罗拉 · RM」，用其中换算好的值，别直接复制海能达的网络、位置区域和组号。</p>
         <ol>
           <li>在「Capacity Max 功能 → Capacity Max 系统」选择或新建系统。系统类型选 <b>Capacity Max Open Radio</b>，核对网络 ID、位置区域长度，并勾选「通话组订阅」。</li>
-          <li>打开「信道计划列表」，在灵活信道计划中填写本站物理信道 ID（LCN）。<b>中继器 Rx 填基站接收频率，Tx 填基站发射频率，不要对调。</b></li>
+          <li>打开「信道计划列表」，在灵活信道计划中填写本站物理信道 ID（LCN）。这里用中继器的实际频率，不填海能达的基准。<b>中继器 Rx 填基站接收频率，Tx 填基站发射频率，不要对调。</b></li>
           <li>点「Show Capacity Max Sites」配置 RF 站点，站点 ID 不是信道号。关联刚保存的计划，添加集群信道，启用专用控制信道，分配到区域。</li>
           <li>核对本人 Radio ID 和话组，按序列号选中本机，验证通过后用「安排任务 → 写入」。等登记、入组成功。</li>
         </ol>
