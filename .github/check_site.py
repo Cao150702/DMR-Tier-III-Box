@@ -136,11 +136,34 @@ for page, document in pages.items():
 
 firmware = pages["firmware/index.html"]
 radio = documents["radio/index.html"].split('<details id="radio"')[1].split('</details>')[0]
+intro = radio.split("<h3>", 1)[0]
+for term in ("基准频率是信道 1 的频率", "手台写频 → 海能达 CPS", "手台接收的是基站发出来的信号",
+             "手台发射的信号由基站接收", "不要再对调"):
+    assert term in intro, term
+assert "频率基准、步进和频差与基站一致" not in radio
+parameters, divider, channels = radio.partition("下方「固定控制信道列表」")
+assert divider
+for term in ("控制信道计划", "扫描 → 固定信道", "上方「固定控制信道参数」",
+             "接收基准频率", "发射基准频率", "控制信道间隔"):
+    assert term in parameters, term
+for term in ("只填本站的「信道编号」（LCN）", "别填进「序号」或「基站编号」", "手台接收 = 基站发射", "手台发射 = 基站接收",
+             "扫描 → 段扫描列表 → 段 1", "联系人 → 组群 → 组群 1", "联系人 → 组群列表 → 组群列表",
+             "勾选「组附着」", "功能兼容性", "写入后读回"):
+    assert term in channels, term
+example = radio.split('<figure class="cps-example">', 1)[1].split("</figure>", 1)[0]
+example_text = " ".join(re.sub(r"<[^>]+>", " ", example).split())
+for term in ("假想算例", "请勿照此写频或发射", "(2001 − 1) × 12.5 kHz = 25 MHz",
+             "接收基准频率 409 MHz 发射基准频率 400 MHz 控制信道间隔 12.5 kHz",
+             "只填编号，右边两列只核对 信道编号 接收频率 发射频率 2001 434 MHz 425 MHz",
+             "基站发 434、收 425 MHz", "接收 425、发射 434，就是收发写反了"):
+    assert term in example_text, term
+motorola = documents["radio/index.html"].split('<details id="motorola"')[1].split('</details>')[0]
+assert "中继器的实际频率" in motorola and "中继器 Rx 填基站接收频率，Tx 填基站发射频率" in motorola
 assert '<img src="../cps-huge.svg"' in radio and "](cps-huge.svg)" in Path("README.md").read_text()
 diagram = ElementTree.parse("cps-huge.svg")
 assert [node.text for node in diagram.iter("{http://www.w3.org/2000/svg}text")][:15] == [
     "归属网络参数", "网络类型", "网络标识", "区域码长度（LA）", "地级区域标识",
-    "本地站点标识", "系统码", "控制信道类型", "巨网", "1", "0", "1", "看本站参数", "CPS 自动生成", "A"
+    "本地站点标识", "系统码", "控制信道类型", "巨网", "1", "0", "1", "看本站参数", "CPS 自动生成", "按原方案"
 ]
 assert all(name.removeprefix("firmware/") in firmware.urls
            for name in approved if name.startswith("firmware/previews/"))
